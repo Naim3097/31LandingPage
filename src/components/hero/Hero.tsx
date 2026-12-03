@@ -77,7 +77,7 @@ export function Hero() {
             </p>
             <p>
               {event.venue.short} ·{" "}
-              <a href="#visit" className="underline decoration-white/30 underline-offset-4 hover:text-white">
+              <a href="#visit" className="text-link">
                 Directions
               </a>{" "}
               · Walk-ins welcome

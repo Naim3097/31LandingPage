@@ -187,6 +187,12 @@
     padding: 0.95rem 1.9rem;
     font-size: 1.0625rem;
   }
+  .btn-sm {
+    min-height: 2.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: 0.625rem;
+    font-size: 0.9375rem;
+  }
   .btn-primary {
     background: var(--color-sun-500);
     color: var(--color-ink-950);
@@ -208,12 +214,12 @@
     border: 1px solid var(--color-line);
   }
 
+  /* Link inside a sentence: accent colour plus weight, no underline.
+     Standalone actions use .btn instead. */
   .text-link {
     font-weight: 600;
-    color: #fff;
-    text-decoration: underline;
-    text-decoration-color: rgb(249 184 9 / 0.6);
-    text-underline-offset: 4px;
+    color: var(--color-sun-400);
+    transition: color 150ms ease;
   }
   .text-link:hover { color: var(--color-sun-300); }
 }

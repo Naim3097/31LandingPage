@@ -129,7 +129,11 @@ export function Confirmation({
               <Row label="Registration ID">
                 <span className="flex flex-wrap items-baseline gap-x-3">
                   <span className="type-figure text-[1.75rem] text-ink-950 sm:text-[2rem]">{registration.registrationId}</span>
-                  <button type="button" onClick={copyId} className="text-sm font-semibold text-volt-600 underline underline-offset-4">
+                  <button
+                    type="button"
+                    onClick={copyId}
+                    className="rounded-md border border-ink-950/15 px-2.5 py-1 text-[0.8125rem] font-semibold text-ink-700 transition-colors hover:bg-ink-950/5"
+                  >
                     Copy
                   </button>
                 </span>
@@ -164,16 +168,17 @@ export function Confirmation({
         </div>
 
         <div className="space-y-2 px-5 pt-5 pb-6 sm:px-8 sm:pb-8">
-          <p className="text-[0.9375rem] text-mist">
-            Getting there:{" "}
-            <a href={event.venue.mapUrl} target="_blank" rel="noopener" className="text-link">
-              Google Maps
-            </a>{" "}
-            or{" "}
-            <a href={event.venue.wazeUrl} target="_blank" rel="noopener" className="text-link">
-              Waze
-            </a>
-          </p>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pb-2">
+            <p className="text-[0.9375rem] text-mist">Getting there</p>
+            <div className="flex gap-2">
+              <a href={event.venue.mapUrl} target="_blank" rel="noopener" className="btn btn-sm btn-secondary">
+                Google Maps
+              </a>
+              <a href={event.venue.wazeUrl} target="_blank" rel="noopener" className="btn btn-sm btn-secondary">
+                Waze
+              </a>
+            </div>
+          </div>
           <p className="type-label font-medium">
             No need to print or download anything. This pass stays saved in this browser, or just bring your registration ID.
           </p>
@@ -187,7 +192,7 @@ export function Confirmation({
       </div>
 
       <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <button type="button" onClick={onRegisterAnother} className="self-start text-link text-[0.9375rem]">
+        <button type="button" onClick={onRegisterAnother} className="btn btn-secondary self-start">
           Register another person
         </button>
         {passes.length > 1 ? (

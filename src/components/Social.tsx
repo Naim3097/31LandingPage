@@ -22,6 +22,15 @@ export function TikTokIcon({ size = 20, ...props }: IconProps) {
   );
 }
 
+export function GlobeIcon({ size = 20, ...props }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.9} aria-hidden focusable={false} {...props}>
+      <circle cx="12" cy="12" r="9.25" />
+      <path d="M2.75 12h18.5M12 2.75c2.6 2.6 3.9 5.7 3.9 9.25S14.6 18.65 12 21.25C9.4 18.65 8.1 15.55 8.1 12S9.4 5.35 12 2.75Z" />
+    </svg>
+  );
+}
+
 const icons = { Instagram: InstagramIcon, TikTok: TikTokIcon } as const;
 
 export function SocialIcon({ social, size = 20 }: { social: SocialLink; size?: number }) {
@@ -50,19 +59,18 @@ export function SocialIconLinks({ className }: { className?: string }) {
   );
 }
 
-/** Icon + handle links (footer and "Find us"). */
-export function SocialHandleLinks({ className }: { className?: string }) {
+const rowLink = "group inline-flex items-center gap-3 text-[0.9375rem] font-medium text-white transition-colors hover:text-sun-300";
+const rowIcon =
+  "grid size-9 place-items-center rounded-lg border border-line-strong text-mist transition-colors group-hover:border-sun-500/60 group-hover:text-sun-400";
+
+/** Icon + handle links (footer and "Find us"). Optionally ends with the website. */
+export function SocialHandleLinks({ className, withWebsite = false }: { className?: string; withWebsite?: boolean }) {
   return (
     <ul className={cx("space-y-2.5", className)}>
       {event.socials.map((s) => (
         <li key={s.url}>
-          <a
-            href={s.url}
-            target="_blank"
-            rel="noopener"
-            className="group inline-flex items-center gap-3 text-[0.9375rem] font-medium text-white"
-          >
-            <span className="grid size-9 place-items-center rounded-lg border border-line-strong text-mist transition-colors group-hover:border-sun-500/60 group-hover:text-sun-400">
+          <a href={s.url} target="_blank" rel="noopener" className={rowLink}>
+            <span className={rowIcon}>
               <SocialIcon social={s} size={17} />
             </span>
             <span>
@@ -72,6 +80,16 @@ export function SocialHandleLinks({ className }: { className?: string }) {
           </a>
         </li>
       ))}
+      {withWebsite ? (
+        <li>
+          <a href={event.website} className={rowLink}>
+            <span className={rowIcon}>
+              <GlobeIcon size={17} />
+            </span>
+            <span>31collectibles.com</span>
+          </a>
+        </li>
+      ) : null}
     </ul>
   );
 }
@@ -83,7 +101,7 @@ export function SocialText({ text }: { text: string }) {
       {text.split(/(Instagram|TikTok)/g).map((part, i) => {
         const social = event.socials.find((s) => s.label === part);
         return social ? (
-          <a key={i} href={social.url} target="_blank" rel="noopener" className="text-link font-medium">
+          <a key={i} href={social.url} target="_blank" rel="noopener" className="text-link">
             {part}
           </a>
         ) : (

@@ -183,7 +183,7 @@ export function RsvpForm({
           <p className="mt-1 type-label font-medium">Email is optional. Everything else is required.</p>
         </div>
         {passesCount > 0 ? (
-          <button type="button" onClick={onViewPass} className="shrink-0 text-link text-[0.9375rem]">
+          <button type="button" onClick={onViewPass} className="btn btn-sm btn-secondary shrink-0">
             View my pass
           </button>
         ) : null}

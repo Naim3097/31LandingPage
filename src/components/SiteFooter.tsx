@@ -21,28 +21,21 @@ export function SiteFooter() {
             <li>
               <address className="not-italic">{event.venue.address}</address>
             </li>
-            <li className="text-mist">
-              Directions:{" "}
-              <a href={event.venue.mapUrl} target="_blank" rel="noopener" className="text-link">
+            <li>Walk-ins welcome</li>
+            <li className="flex gap-2 pt-2">
+              <a href={event.venue.mapUrl} target="_blank" rel="noopener" className="btn btn-sm btn-secondary">
                 Google Maps
-              </a>{" "}
-              or{" "}
-              <a href={event.venue.wazeUrl} target="_blank" rel="noopener" className="text-link">
+              </a>
+              <a href={event.venue.wazeUrl} target="_blank" rel="noopener" className="btn btn-sm btn-secondary">
                 Waze
               </a>
             </li>
-            <li>Walk-ins welcome</li>
           </ul>
         </div>
 
         <div>
           <h2 className="type-label">Follow us</h2>
-          <SocialHandleLinks className="mt-3" />
-          <p className="mt-4 text-[0.9375rem]">
-            <a href={event.website} className="text-link">
-              31collectibles.com
-            </a>
-          </p>
+          <SocialHandleLinks className="mt-3" withWebsite />
         </div>
       </div>
 
