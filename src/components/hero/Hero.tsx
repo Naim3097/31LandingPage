@@ -69,10 +69,20 @@ export function Hero() {
             </a>
           </div>
 
-          <p className="mt-6 type-label">
-            {event.dateLong}
-            <DaysToGo target={event.countdownTarget} /> · Walk-ins welcome
-          </p>
+          <div className="mt-6 space-y-1 type-label">
+            <p>
+              {event.dateLong}
+              {event.hours ? `, ${event.hours}` : ""}
+              <DaysToGo date={event.date} />
+            </p>
+            <p>
+              {event.venue.short} ·{" "}
+              <a href="#visit" className="underline decoration-white/30 underline-offset-4 hover:text-white">
+                Directions
+              </a>{" "}
+              · Walk-ins welcome
+            </p>
+          </div>
         </div>
       </div>
     </section>

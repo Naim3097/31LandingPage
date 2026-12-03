@@ -21,18 +21,25 @@ export function downloadBlob(blob: Blob, filename: string) {
 
 const icsEscape = (s: string) => s.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
 
+/** ISO date-time → iCalendar UTC form, e.g. 20261212T020000Z */
+const icsUtc = (iso: string) => new Date(iso).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+
 export function buildIcs(reg: Registration) {
   const day = event.date.replace(/-/g, "");
   const next = new Date(`${event.date}T00:00:00Z`);
   next.setUTCDate(next.getUTCDate() + 1);
   const dayAfter = next.toISOString().slice(0, 10).replace(/-/g, "");
-  const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
-  const location = [event.venue.name, event.venue.address ?? event.venue.area].filter(Boolean).join(", ");
+  const stamp = icsUtc(new Date().toISOString());
+  const location = `${event.venue.name}, ${event.venue.address}`;
   const description = [
     `Registration ID: ${reg.registrationId}`,
     "Show your QR code or registration ID at check-in.",
+    `Directions: ${event.venue.mapUrl}`,
     event.website,
   ].join("\n");
+  // Timed event when the opening hours are known, otherwise all day
+  const start = event.startsAt ? `DTSTART:${icsUtc(event.startsAt)}` : `DTSTART;VALUE=DATE:${day}`;
+  const end = event.endsAt ? `DTEND:${icsUtc(event.endsAt)}` : `DTEND;VALUE=DATE:${dayAfter}`;
 
   return [
     "BEGIN:VCALENDAR",
@@ -43,11 +50,11 @@ export function buildIcs(reg: Registration) {
     "BEGIN:VEVENT",
     `UID:${reg.registrationId}@31collectibles.com`,
     `DTSTAMP:${stamp}`,
-    `DTSTART;VALUE=DATE:${day}`,
-    `DTEND;VALUE=DATE:${dayAfter}`,
+    start,
+    end,
     `SUMMARY:${icsEscape(event.name)}`,
     `DESCRIPTION:${icsEscape(description)}`,
-    location ? `LOCATION:${icsEscape(location)}` : "",
+    `LOCATION:${icsEscape(location)}`,
     `URL:${event.website}`,
     "END:VEVENT",
     "END:VCALENDAR",
@@ -141,15 +148,18 @@ export async function renderPassPng(reg: Registration): Promise<Blob> {
   ctx.fillStyle = "#f9b809";
   ctx.font = `800 92px ${display}`;
   ctx.fillText(event.dateDisplay, pad, 550);
-  ctx.fillStyle = "rgba(255,255,255,0.7)";
-  ctx.font = `600 36px ${body}`;
-  ctx.fillText(event.dateLong, pad, 615);
+  ctx.fillStyle = "rgba(255,255,255,0.75)";
+  ctx.font = `600 34px ${body}`;
+  ctx.fillText(`${event.dateLong}${event.hours ? `, ${event.hours}` : ""}`, pad, 612);
+  ctx.fillStyle = "rgba(255,255,255,0.55)";
+  ctx.font = `500 30px ${body}`;
+  ctx.fillText(event.venue.short, pad, 658);
 
   // White pass card
   const cardX = pad;
-  const cardY = 690;
+  const cardY = 712;
   const cardW = W - pad * 2;
-  const cardH = 1010;
+  const cardH = 990;
   roundRect(ctx, cardX, cardY, cardW, cardH, 36);
   ctx.fillStyle = "#ffffff";
   ctx.fill();

@@ -1,13 +1,11 @@
 import { event } from "@/content/event";
 import { Logo } from "./Logo";
+import { SocialHandleLinks } from "./Social";
 
 export function SiteFooter() {
-  const location = event.venue.address ?? event.venue.area;
-  const venue = [event.venue.name, location].filter(Boolean).join(", ");
-
   return (
     <footer className="border-t border-line bg-ink-950 pt-14 pb-32 md:pb-14">
-      <div className="container-x grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
+      <div className="container-x grid gap-10 md:grid-cols-[1.3fr_1.2fr_1fr]">
         <div>
           <Logo size="lg" />
           <p className="mt-4 max-w-xs type-small">A café and trading card spot for collectors, players and anyone who loves the hobby.</p>
@@ -21,34 +19,30 @@ export function SiteFooter() {
               {event.hours ? `, ${event.hours}` : ""}
             </li>
             <li>
-              {event.venue.mapUrl ? (
-                <a href={event.venue.mapUrl} target="_blank" rel="noopener" className="text-link">
-                  {venue}
-                </a>
-              ) : (
-                venue
-              )}
+              <address className="not-italic">{event.venue.address}</address>
+            </li>
+            <li className="text-mist">
+              Directions:{" "}
+              <a href={event.venue.mapUrl} target="_blank" rel="noopener" className="text-link">
+                Google Maps
+              </a>{" "}
+              or{" "}
+              <a href={event.venue.wazeUrl} target="_blank" rel="noopener" className="text-link">
+                Waze
+              </a>
             </li>
             <li>Walk-ins welcome</li>
           </ul>
         </div>
 
         <div>
-          <h2 className="type-label">Stay in touch</h2>
-          <ul className="mt-3 space-y-2 text-[0.9375rem]">
-            <li>
-              <a href={event.website} className="text-link">
-                31collectibles.com
-              </a>
-            </li>
-            {event.socials.map((s) => (
-              <li key={s.url}>
-                <a href={s.url} target="_blank" rel="noopener" className="text-link">
-                  {s.label} {s.handle}
-                </a>
-              </li>
-            ))}
-          </ul>
+          <h2 className="type-label">Follow us</h2>
+          <SocialHandleLinks className="mt-3" />
+          <p className="mt-4 text-[0.9375rem]">
+            <a href={event.website} className="text-link">
+              31collectibles.com
+            </a>
+          </p>
         </div>
       </div>
 

@@ -143,6 +143,7 @@ export function Confirmation({
                   {event.dateLong}
                   {event.hours ? `, ${event.hours}` : ""}
                 </span>
+                <span className="block font-medium text-ink-600/80">{event.venue.short}</span>
               </Row>
               <Row label="Activities">{acts.length ? acts.map(activityTitle).join(", ") : "None selected, just attending"}</Row>
               <Row label="Lucky draw">{registration.luckyDrawEligible ? "Eligible, 1 entry" : "Not eligible"}</Row>
@@ -163,6 +164,16 @@ export function Confirmation({
         </div>
 
         <div className="space-y-2 px-5 pt-5 pb-6 sm:px-8 sm:pb-8">
+          <p className="text-[0.9375rem] text-mist">
+            Getting there:{" "}
+            <a href={event.venue.mapUrl} target="_blank" rel="noopener" className="text-link">
+              Google Maps
+            </a>{" "}
+            or{" "}
+            <a href={event.venue.wazeUrl} target="_blank" rel="noopener" className="text-link">
+              Waze
+            </a>
+          </p>
           <p className="type-label font-medium">
             No need to print or download anything. This pass stays saved in this browser, or just bring your registration ID.
           </p>

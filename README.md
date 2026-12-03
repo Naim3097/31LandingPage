@@ -141,10 +141,25 @@ Backend must-haves (from the brief, plus the security points the client can't en
 - Keep service-role keys server-side only (Route Handlers / Server Actions). Nothing privileged ships to the browser.
 - Optional: email/WhatsApp the confirmation and set `emailSent: true`.
 
+## Venue and social accounts
+
+Set in `src/content/event.ts`, taken from 31's own listings (December 2026):
+
+- **Venue:** Level 1, Menara 8trium, Bandar Sri Damansara, 52200 Kuala Lumpur, from the
+  Google Maps listing "31 Cafe & Collectibles" (links to 31collectibles.com). "Google Maps"
+  opens that listing; "Waze" starts navigation to its coordinates (3.197978, 101.6098385).
+- **Launch-day hours:** 10am to 10pm, from the owner's "Opening Promo 12/12" post on the
+  same listing. Used on the page, the pass and the calendar file.
+- **Instagram:** [@31.collectibles](https://www.instagram.com/31.collectibles/) (with the dot).
+  `instagram.com/31collectibles` without the dot is an unrelated US account; don't link it.
+- **TikTok:** [@31collectibles](https://www.tiktok.com/@31collectibles)
+- No official Facebook page was found, so none is linked.
+
+Any mention of "Instagram" or "TikTok" in the content files is linked to these accounts
+automatically.
+
 ## Still to confirm with 31
 
-- Venue address + Google Maps link, opening hours (the countdown currently targets 00:00 on 12.12, MYT)
-- Instagram / TikTok handles (`event.socials`)
 - Which activities can also be joined on the day without pre-registering, plus timings, final rules and capacities
 - Final prize totals for Sip & Flip and Guess the Pokémon
 - Lucky draw T&Cs and privacy-notice wording

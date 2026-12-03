@@ -2,6 +2,7 @@ import { activities, type Activity } from "@/content/activities";
 import { MediaSlot } from "../MediaSlot";
 import { Section, SectionHeader } from "../Section";
 import { SelectActivityButton } from "../SelectActivityButton";
+import { SocialText } from "../Social";
 
 /**
  * All four cards share one structure. From tablet up, each card spans five rows of the
@@ -42,7 +43,9 @@ function ActivityCard({ activity }: { activity: Activity }) {
 
       <div className="mx-5 mt-4 border-t border-line pt-4 md:mx-6">
         <p className="type-label">How to join</p>
-        <p className="mt-1 type-small sm:min-h-[4.8em]">{activity.howToJoin}</p>
+        <p className="mt-1 type-small sm:min-h-[4.8em]">
+          <SocialText text={activity.howToJoin} />
+        </p>
       </div>
 
       <div className="p-5 md:px-6 md:pb-6">

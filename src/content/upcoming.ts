@@ -24,7 +24,7 @@ export const upcomingPromos: UpcomingPromo[] = [
       { label: "Minimum spend", value: "RM100 per receipt" },
       { label: "Runs for", value: "About 30 to 60 days" },
       { label: "Promotion dates", value: "Every 31st calendar day" },
-      { label: "How to join", value: "Follow, post and tag our Instagram or TikTok (to be confirmed)" },
+      { label: "How to join", value: "Follow, post and tag us on Instagram or TikTok (to be confirmed)" },
     ],
   },
 ];

@@ -1,4 +1,5 @@
 import { Logo } from "./Logo";
+import { SocialIconLinks } from "./Social";
 
 const links = [
   { href: "#deals", label: "Deals" },
@@ -22,9 +23,12 @@ export function SiteHeader() {
             </a>
           ))}
         </nav>
-        <a href="#rsvp" className="btn btn-primary min-h-10 px-5 py-2 text-[0.9375rem]">
-          RSVP
-        </a>
+        <div className="flex items-center gap-3">
+          <SocialIconLinks className="hidden lg:flex" />
+          <a href="#rsvp" className="btn btn-primary min-h-10 px-5 py-2 text-[0.9375rem]">
+            RSVP
+          </a>
+        </div>
       </div>
     </header>
   );
