@@ -37,7 +37,7 @@ releases, and its own guides are in `node_modules/next/dist/docs/`. `next dev` k
 | Environment variable | What it does |
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | The live URL, e.g. `https://launch.31collectibles.com`. Sets `metadataBase`, so the share image and the JSON-LD image are absolute URLs. Set it in production (without it the build warns and the JSON-LD image stays relative). |
-| `VERCEL_ENV` | Vercel sets it. `production` makes the Space section run `noPhoto` until 31's own photos are in (see below). Read at build time. **Not on Vercel? Set `VERCEL_ENV=production` for the production build**, or the live page shows the stock stand-ins. |
+| `VERCEL_ENV` | Vercel sets it. Used only if `standInsLive` in `assets.ts` is switched off: then `production` makes the Space section run `noPhoto` until 31's own photos are in (see below). Read at build time. Not on Vercel? Set `VERCEL_ENV=production` for the production build in that case. |
 
 ## Design
 
@@ -168,8 +168,8 @@ never graded or mirrored.
 | Mode | When | What shows |
 | --- | --- | --- |
 | `real` | as soon as `spaceReal` is set | 31's photos in all four slots, with captions |
-| `noPhoto` | production (`VERCEL_ENV=production`) until then | headline, body and one full-width rounded photo (fingertips on yellow sleeves) |
-| `standIn` | local and preview deployments only | stock photos with no captions, for client review. Production never runs it |
+| `standIn` | until then, everywhere, the live site included (`standInsLive = true`, the agency's call on 4 Dec 2026) | stock photos with no captions; the footer's "Some photographs are illustrative." covers them |
+| `noPhoto` | only if `standInsLive` is switched off: production (`VERCEL_ENV=production`) then runs it until `real` | headline, body and one full-width rounded photo (fingertips on yellow sleeves) |
 
 To go `real`, fill `spaceReal` in `assets.ts` with four slots: the main room (the large photo
 on the left from 768px), the display wall or cases and the counter (the two small photos side by
@@ -239,7 +239,7 @@ These stay off the page until 31 answers:
    The exact name and edition of the OP-18 Box.
 5. Does 31 buy cards from walk-ins? If yes, the Intro's Trade item (`intro.ts`) can say "Buy, sell
    or swap."
-6. 31's interior photos for the Space section (production runs `noPhoto` until then) and 31's own
+6. 31's interior photos for the Space section (the live site shows stock stand-ins until then) and 31's own
    footage (replace hero shot 3 and the Live Bidding photo first: both show Yu-Gi-Oh cards).
 7. 31's official logo file for `brandLogo` (the SVG wordmark stands in for it), and whether the
    page may use the site's licensed face, Euclid Circular A (Figtree stands in; swap it in
@@ -250,5 +250,5 @@ Also to decide before 12 December:
 - After 10pm on 12 December the Activities sub still reads "All five run on 12.12. Times and
   details to follow on @31.collectibles." It needs an after version (for example the spec's "All
   five ran on 12.12."), added to `activities.ts` with the `.when-after` / `.until-after` classes.
-- The `standIn` photos for the Space section (previews only) include framed Yu-Gi-Oh cards. Fine
-  for layout review, but say so when 31 reviews a preview.
+- The Space section's stock stand-ins, live since 4 Dec 2026, include framed Yu-Gi-Oh cards (the
+  large photo from 768px), a game 31 does not list. Replace that slot first when 31's photos arrive.

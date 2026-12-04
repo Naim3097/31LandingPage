@@ -168,15 +168,22 @@ const apertureNoPhoto: ImageSlot = {
   standIn: true,
 };
 
+/**
+ * Show the stock stand-ins on the live site too, until 31's own photos are in (the agency's call,
+ * 4 Dec 2026). The footer's "Some photographs are illustrative." covers them. Set false to have
+ * production run `noPhoto` (headline, body and the single aperture photo) instead.
+ */
+const standInsLive: boolean = true;
+
 const vercelEnv = process.env.VERCEL_ENV ?? process.env.NEXT_PUBLIC_VERCEL_ENV;
 
 /**
- * Space section mode (spec 4.4): `real` whenever 31's photos are set; otherwise `noPhoto` in
- * production and `standIn` everywhere else (previews, local). Production never runs `standIn`.
+ * Space section mode (spec 4.4): `real` whenever 31's photos are set. Otherwise `standIn`, on the
+ * live site too while `standInsLive` is on; with it off, production runs `noPhoto`.
  * Read this in a Server Component: VERCEL_ENV is a server-side variable.
  */
 export const space: { mode: SpaceMode; slots: SpaceSlots; apertureNoPhoto: ImageSlot } = {
-  mode: spaceReal ? "real" : vercelEnv === "production" ? "noPhoto" : "standIn",
+  mode: spaceReal ? "real" : vercelEnv === "production" && !standInsLive ? "noPhoto" : "standIn",
   slots: spaceReal ?? spaceStandIns,
   apertureNoPhoto,
 };
