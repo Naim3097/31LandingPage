@@ -63,7 +63,9 @@
     flex: none;
   }
 
-  /* The line under a section h2: body text, 8px under it, about 640px wide */
+  /* The line under a section h2, 8px under it, about 640px wide: a body paragraph (type-body:
+     Intro, Space, Discover) or the site's one-line note under a heading (type-note: Offers,
+     Activities, Prizes) */
   .section-sub {
     margin-top: 8px;
     max-width: 40rem;

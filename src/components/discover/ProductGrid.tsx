@@ -8,9 +8,9 @@ import { keepTogether } from "./keepTogether";
  * tile and 12px in from its edge. No prices, numerals or hover: these six are a sample of the
  * shelves, not links. Reading order 1 to 6.
  *
- * Two columns on phones and tablets, three from 1024px (two rows of three). Sizes are in
- * discover.css; the render shows at 218px from 640px (the site's 250px box with 16px inside it).
- * On phones it is half the row less the 20px gap, the tile's 10px and its own 4px each side.
+ * One column on phones (the site's New Arrivals), two from 640px, three from 1024px (two rows of
+ * three). Sizes are in discover.css; the render shows at 218px at every width (the site's 250px
+ * box in its 270px tile, with 16px inside it).
  */
 export function ProductGrid({ items }: { items: readonly ShelfItem[] }) {
   return (
@@ -22,7 +22,7 @@ export function ProductGrid({ items }: { items: readonly ShelfItem[] }) {
             <Render
               asset={item.render}
               alt=""
-              sizes="(min-width: 640px) 218px, calc(50vw - 58px)"
+              sizes="218px"
               className="discover-render"
             />
           </div>

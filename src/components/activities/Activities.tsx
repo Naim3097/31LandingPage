@@ -18,7 +18,7 @@ export function Activities() {
     <section id="activities" aria-labelledby="activities-title" className="activities section-band">
       <div className="container">
         <SectionHead id="activities-title" title={activitiesSection.title.text}>
-          <p className="section-sub type-body">
+          <p className="section-sub type-note">
             <RichText value={activitiesSection.sub} />
           </p>
         </SectionHead>

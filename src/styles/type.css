@@ -71,6 +71,15 @@
   font-weight: 400;
 }
 
+/* Note: 14/22 400, the site's one line under a section heading (the News page's "Shop stories,
+   past events, and TCG headlines.", the Price Drops note) and its blog cards' excerpt. Used for
+   the section subs (Offers, Activities, Prizes) and the text of the Activities cards. */
+@utility type-note {
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 400;
+}
+
 /* Caption and meta: 12.8/20 400 (the footer bar, fine print) */
 @utility type-caption {
   font-size: 0.8rem;

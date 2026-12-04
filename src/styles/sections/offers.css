@@ -79,21 +79,25 @@
   height: auto;
 }
 
-/* ---------- Tag, name: the product page's set tag, then the title 12px under it ---------- */
+/* ---------- Tag, name: the product page's set tag, then the title 12px under it, in its
+   title style (600 #606882: 24/33.6 on phones and tablets, 28/39.2 from 1280px) ---------- */
 .offer-tag {
   display: flex;
   margin-top: 24px;
 }
 .offer-name {
   margin-top: 12px;
-  font-size: 18px;
-  line-height: 28px;
+  font-size: 24px;
+  line-height: 33.6px;
   font-weight: 600;
+  color: var(--color-body);
   text-wrap: balance;
 }
 
 /* ---------- Price: the launch price large in navy, the normal price struck beside it in the
-   product page's price style (600 #606882), the saving in the site's green under it ---------- */
+   product page's price style (600 #606882), the saving in green under it: the site's green
+   (#22AD5C) darkened to #178048 so the line reads at 4.98:1 on white (the site's own is 2.92:1,
+   under the 4.5:1 that text this size needs) ---------- */
 .offer-price {
   margin-top: 20px;
 }
@@ -111,7 +115,7 @@
 .offer-saving {
   margin-top: 8px;
   font-weight: 500;
-  color: var(--color-green);
+  color: #178048;
 }
 
 /* ---------- Detail, units (the figure navy, its line on the baseline), tally, foot ---------- */
@@ -180,7 +184,7 @@
 }
 @media (width >= 80rem) {
   .offer-name {
-    font-size: 24px;
-    line-height: 32px;
+    font-size: 28px;
+    line-height: 39.2px;
   }
 }

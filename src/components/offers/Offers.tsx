@@ -17,7 +17,7 @@ export function Offers() {
     <section id="offers" aria-labelledby="offers-title" className="offers section until-after">
       <div className="container">
         <SectionHead id="offers-title" title={offersSection.title.text}>
-          <p className="section-sub type-body text-pretty">{offersSection.sub}</p>
+          <p className="section-sub type-note text-pretty">{offersSection.sub}</p>
         </SectionHead>
 
         <div className="offers-grid">

@@ -18,7 +18,7 @@ export function Coda() {
           <li key={link.url}>
             <ButtonLink href={link.url} external variant="subtle" block>
               <span>{link.label}</span>
-              <span className="coda-handle">{link.handle}</span>
+              <span>{link.handle}</span>
             </ButtonLink>
           </li>
         ))}

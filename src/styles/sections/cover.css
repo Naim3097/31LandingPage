@@ -86,7 +86,8 @@
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  padding: 32px 24px 32px 28px;
+  /* The site's phone banner: the copy starts 35px in */
+  padding: 32px 24px 32px 35px;
 }
 
 /* The site's "New Arrival" line: 12px on phones, 16px from 768px, yellow */
@@ -105,9 +106,12 @@
 }
 
 /* The impactful date: "12.12" with "2026" beside it, cap tops aligned. Both are trimmed to
-   cap height and baseline, so the row is exactly the cap height of "12.12" tall. */
+   cap height and baseline, so the row is exactly the cap height of "12.12" tall. Fixed steps,
+   as the site's type: 72 / 22px on phones (64 / 20px under 375px), 96 / 29px from 768px,
+   120 / 36px from 1280px. */
 .cover-date {
-  --date: clamp(56px, 18vw, 72px);
+  --date: 72px;
+  --year: 22px;
   --date-gap: 24px;
   display: flex;
   align-items: flex-start;
@@ -127,7 +131,13 @@
   font-size: var(--date);
 }
 .cover-date-year {
-  font-size: calc(var(--date) * 0.3);
+  font-size: var(--year);
+}
+@media (width < 375px) {
+  .cover-date {
+    --date: 64px;
+    --year: 20px;
+  }
 }
 /* Without text-box: at line-height 1 Figtree's cap top sits .13em under the box top and the
    box ends .15em under the baseline (ascent .95, descent .25, figures .72 tall). */
@@ -137,23 +147,24 @@
     margin-bottom: calc(var(--date) * -0.15);
   }
   .cover-date-year {
-    margin-top: calc(var(--date) * 0.091);
+    margin-top: calc((var(--date) - var(--year)) * 0.13);
   }
 }
 
-/* The cover line (white) and the EventClock meta line (the site's grey sub line, #D1D5DB) */
-.cover-line {
-  margin-top: 20px;
+/* The cover line and the EventClock meta line: the site's slide sub line, 14/21 400 white, at
+   every width */
+.cover-line,
+.cover-meta {
   font-size: 14px;
   line-height: 21px;
-  font-weight: 500;
+  font-weight: 400;
   color: var(--color-white);
+}
+.cover-line {
+  margin-top: 20px;
 }
 .cover-meta {
   margin-top: 4px;
-  font-size: 14px;
-  line-height: 21px;
-  color: #d1d5db;
   text-wrap: balance;
 }
 
@@ -177,7 +188,8 @@
 
 /* ---------- Film control (rendered by HeroVideo once the film plays) ----------
    A small dark pill, legible on every frame: top right on phones (the buttons fill the
-   bottom row), bottom right from 768px. 32px tall, with a 44px hit area. */
+   bottom row), bottom right from 768px. 32px tall, with a 44px hit area. The site's tag text
+   (500 12/16); one width for "Pause" and "Play", so the pill never moves under the pointer. */
 .cover-film-toggle {
   position: absolute;
   z-index: 4;
@@ -186,6 +198,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  min-width: 64px;
   height: 32px;
   padding: 0 14px;
   border: 0;
@@ -193,8 +206,8 @@
   background: rgb(0 0 0 / 0.45);
   color: var(--color-white);
   font-family: inherit;
-  font-size: 13px;
-  line-height: 20px;
+  font-size: 12px;
+  line-height: 16px;
   font-weight: 500;
   cursor: pointer;
   transition: background-color var(--dur) var(--ease-out);
@@ -255,9 +268,11 @@
   font-weight: 600;
 }
 
+/* The price in the site's price colour (600 #606882, as its product page): 24px stacked, 28px
+   beside the render */
 .cover-card-price {
   font-size: 24px;
-  color: var(--color-navy);
+  color: var(--color-body);
 }
 
 /* --render-scale (CoverCards) trims the canvas's transparent margin, so both products fill
@@ -286,7 +301,7 @@
     font-size: clamp(16px, 7.7cqi - 1.5px, 23px);
   }
   .cover-card-price {
-    font-size: clamp(24px, 9cqi, 32px);
+    font-size: 28px;
   }
   .cover-card-render {
     flex: none;
@@ -394,12 +409,11 @@
   }
   .cover-date {
     --date: 96px;
+    --year: 29px;
     --date-gap: 28px;
   }
   .cover-line {
     margin-top: 28px;
-    font-size: 16px;
-    line-height: 24px;
   }
   .cover-actions {
     margin-top: 38px;
@@ -466,6 +480,7 @@
 @media (width >= 80rem) {
   .cover-date {
     --date: 120px;
+    --year: 36px;
   }
   .cover-features {
     column-gap: 50px;

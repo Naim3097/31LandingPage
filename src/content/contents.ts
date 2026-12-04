@@ -37,7 +37,7 @@ export const contentsMenu = {
   /** The Menu button's label while the panel is open */
   close: "Close",
   foot: {
-    /** Under a hairline at the panel's foot: the date and the place */
+    /** The old Contents dialog's foot lines: the date and the place. The menu panel does not repeat them (brief section 1: links and the two buttons); the footer and the Space section carry the same lines. */
     lines: ["Saturday, 12 December 2026, 10am to 10pm.", "Level 1, Menara 8trium, Bandar Sri Damansara."],
     /** Google Maps (yellow) and Waze (navy), side by side. New tab, rel="noopener" */
     buttons: [event.maps, event.waze],

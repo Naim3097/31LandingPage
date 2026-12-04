@@ -26,21 +26,20 @@
 }
 
 /* ---------- Product cards: the site's "New Arrivals" grid and card ----------
-   Grid: 30px across and 36px down (gap-x-7.5 gap-y-9); two columns, three from 1024px.
-   Phones use 20px across, the site's own two-column phone grid (Price Drops, gap-5).
-   Tile (.tile): #F6F7FB, radius 8px, 270px tall from 640px (the site's h-[270px]); on two-column
-   phones it keeps the site's 297 : 270 proportion instead. The render is contained in the tile's
-   250px box with 16px inside it (218px), as the site's image; 4px inside on phones. */
+   Grid: 30px across and 36px down (gap-x-7.5 gap-y-9); one column on phones (the site's New
+   Arrivals at 390px: 358 x 270 tiles), two from 640px, three from 1024px.
+   Tile (.tile): #F6F7FB, radius 8px, 270px tall at every width (the site's h-[270px]). The
+   render is contained in the tile's 250px box with 16px inside it (218px), as the site's image. */
 .discover-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 20px;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 30px;
   row-gap: 36px;
   margin-top: 36px;
 }
 @media (width >= 40rem) {
   .discover-grid {
-    column-gap: 30px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 @media (width >= 64rem) {
@@ -49,17 +48,12 @@
   }
 }
 
-.discover-tile > .discover-render {
-  padding: 4px;
+.discover-tile {
+  aspect-ratio: auto;
+  height: 270px;
 }
-@media (width >= 40rem) {
-  .discover-tile {
-    aspect-ratio: auto;
-    height: 270px;
-  }
-  .discover-tile > .discover-render {
-    padding: 16px;
-  }
+.discover-tile > .discover-render {
+  padding: 16px;
 }
 
 /* The name: 16px under the tile, 12px in from its edge (the site's px-3), wraps fully (the site

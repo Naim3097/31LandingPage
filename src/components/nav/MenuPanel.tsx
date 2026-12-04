@@ -2,7 +2,6 @@ import { ButtonLink } from "@/components/ui/Button";
 import { RichText } from "@/components/ui/RichText";
 import { contentsMenu, contentsEntries } from "@/content/contents";
 import { nav } from "@/content/nav";
-import { Phrases } from "./Phrases";
 
 /** The popover's id: SiteHeader's Menu button opens it with popoverTarget. */
 export const MENU_ID = "menu";
@@ -11,17 +10,19 @@ export const MENU_ID = "menu";
  * The phone and tablet menu (below 1024px): the site's plain white panel under the header, a
  * native popover (popover="auto"), so opening, closing, Escape, tapping outside and focus return
  * are the browser's own. MotionDirector closes it when a section link is followed (and focuses that
- * section's heading) and when the layout reaches 1024px.
+ * section's heading), when keyboard focus leaves it, and when the layout reaches 1024px.
  *
+ * Brief section 1: the section links and the Google Maps / Waze buttons, nothing else.
  * - The section links, in page order: each section's headline (16px 500 navy, as the site's titles)
- *   with its one-line description under it (14px #606882). No numerals, no rules, no photo.
+ *   with its one-line description under it (14px #606882). The descriptions are approved copy
+ *   that appears nowhere else on the page, so they stay. No numerals, no rules, no photo.
  *   Offers leaves the list after the launch (.until-after).
- * - Then, under a hairline, the date and the place, and the Google Maps (yellow) and Waze (navy)
- *   buttons, the site's button pair.
+ * - Then the Google Maps (yellow) and Waze (navy) buttons, the site's button pair. The old
+ *   dialog's date and place lines are not repeated here: the footer and the Space section carry
+ *   them.
  */
 export function MenuPanel() {
   const [maps, waze] = contentsMenu.foot.buttons;
-  const [dateLine, placeLine] = contentsMenu.foot.lines;
 
   return (
     <div id={MENU_ID} popover="auto" className="menu-panel">
@@ -41,21 +42,13 @@ export function MenuPanel() {
           </ul>
         </nav>
 
-        <div className="menu-foot">
-          <p className="type-small font-medium text-navy">
-            <Phrases text={dateLine} />
-          </p>
-          <p className="type-small">
-            <Phrases text={placeLine} />
-          </p>
-          <div className="menu-buttons">
-            <ButtonLink href={maps.url} external>
-              {maps.label}
-            </ButtonLink>
-            <ButtonLink href={waze.url} external variant="navy">
-              {waze.label}
-            </ButtonLink>
-          </div>
+        <div className="menu-buttons">
+          <ButtonLink href={maps.url} external>
+            {maps.label}
+          </ButtonLink>
+          <ButtonLink href={waze.url} external variant="navy">
+            {waze.label}
+          </ButtonLink>
         </div>
       </div>
     </div>

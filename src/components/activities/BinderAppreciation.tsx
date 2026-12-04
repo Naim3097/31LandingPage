@@ -12,7 +12,7 @@ export function BinderAppreciation() {
   const { id, numeral, figure, title, line, prizes, takePart, photo } = binderAppreciation;
   return (
     <ActivityCard id={id} numeral={numeral} title={title} photo={photo}>
-      <p className="act-line type-body">{line}</p>
+      <p className="act-line type-note">{line}</p>
       <Figure
         value={figure.value}
         unit={figure.unit}
@@ -21,7 +21,7 @@ export function BinderAppreciation() {
         unitClassName="type-title text-navy"
       />
       <PrizeTally prizes={prizes} />
-      <p className="act-take type-small">
+      <p className="act-take type-note">
         <RichText value={takePart} />
       </p>
     </ActivityCard>

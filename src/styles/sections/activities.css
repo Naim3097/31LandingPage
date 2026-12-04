@@ -6,8 +6,9 @@
    30px across, 40px down) of five article.act-card.card. The cards in a row share its height.
 
    Card rhythm, measured on the News page: the photo (3:2, 6px frame), 16px, the meta line
-   (14/22 500 yellow), 12px, the title (type-card-title), 8px, the line (16/24 #606882), then
-   the facts 20px under it. No motion: the page is static, as the site is. */
+   (14/22 500 yellow), 12px, the title (type-card-title), 8px, the line (type-note: 14/22
+   #606882, the site's card excerpt), then the facts 20px under it. The prizes and take-part
+   lines share that one text size. No motion: the page is static, as the site is. */
 
 /* ==========================================================================
    Card
@@ -151,15 +152,18 @@
 }
 
 /* ==========================================================================
-   Inline links (the Instagram and TikTok handles in the sub and the take-part line): they keep
-   their place in the text but get a 44px tall target, centred on the line.
+   Inline links. The handle in the sub is the sub's only link, so it keeps its place in the text
+   but gets a 44px tall target, centred on its line. The two handles in Binder Appreciation's
+   take-part line can fall on consecutive lines, where a taller target would cover the other
+   handle, so they keep their own line box (links inside a sentence are exempt from the target
+   size rule).
    ========================================================================== */
 
-.activities .link-inline {
+.activities .section-sub .link-inline {
   position: relative;
 }
 
-.activities .link-inline::after {
+.activities .section-sub .link-inline::after {
   content: "";
   position: absolute;
   inset-inline: 0;

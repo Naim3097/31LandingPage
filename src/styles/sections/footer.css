@@ -70,6 +70,10 @@
 }
 .footer-links .link {
   margin-block: -3px;
+  /* The target also reaches 4px out on each side, so a short link ("Waze") is 44px wide; the
+     text does not move */
+  padding-inline: 4px;
+  margin-inline: -4px;
 }
 
 /* The fine print: 14/20 #606882 */

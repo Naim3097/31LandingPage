@@ -3,10 +3,15 @@ import type { SpaceSlots } from "@/content/assets";
 
 /** Rendered widths (space.css): from 768px the aperture is 851 of 1276px, the pair photos
  *  (405 - 20) / 2 and the café photo 405; below 768px the aperture and the café photo run the
- *  container's width and the pair photos half of it. */
+ *  container's width and the pair photos half of it.
+ *  `pairWide` is the back photo of the pair: its phone file is 3:2, so the 4:5 tile below 768px
+ *  (and the about 3:4 cell from 768px) crops it from a picture almost twice the tile's width
+ *  (1.875 x the tile below 768px, 1.5 x the cell's height above it); its desktop file is 4:5,
+ *  drawn at the 258px cell height from 1340px (206px wide). */
 const SIZES = {
   main: "(min-width: 1340px) 851px, (min-width: 768px) 63vw, calc(100vw - 40px)",
   pair: "(min-width: 1340px) 193px, (min-width: 768px) 14vw, calc(50vw - 26px)",
+  pairWide: "(min-width: 1340px) 206px, (min-width: 1024px) 15vw, (min-width: 768px) 28vw, calc(94vw - 49px)",
   cafe: "(min-width: 1340px) 405px, (min-width: 768px) 30vw, calc(100vw - 40px)",
 } as const;
 
@@ -31,7 +36,11 @@ export function SpaceGrid({ slots, cafeLine }: { slots: SpaceSlots; cafeLine: st
       <div className="space-pair">
         {[slots.pairBack, slots.pairFront].map((slot) => (
           <div key={slot.src} className="space-pair-tile">
-            <PhotoSlot slot={slot} sizes={SIZES.pair} className="frame space-pair-photo" />
+            <PhotoSlot
+              slot={slot}
+              sizes={slot === slots.pairBack ? SIZES.pairWide : SIZES.pair}
+              className="frame space-pair-photo"
+            />
             <SlotCaption slot={slot} className="space-caption" />
           </div>
         ))}

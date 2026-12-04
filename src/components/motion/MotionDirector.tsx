@@ -18,6 +18,8 @@ const DESKTOP = "(min-width: 1024px)";
  *    return are the browser's own. This adds what the browser does not do:
  *    - an in-page link (#offers) inside an open popover closes it, scrolls to the section
  *      (under the fixed header) and moves focus to the section's heading;
+ *    - keyboard focus leaving an open popover (Tab past its last item) closes it, unless focus
+ *      goes back to the button that opens it, so focus never lands on something under the panel;
  *    - any open popover closes when the layout reaches 1024px, where the desktop nav shows.
  */
 export function MotionDirector() {
@@ -58,6 +60,19 @@ export function MotionDirector() {
     };
     doc.addEventListener("click", onClick);
     cleanups.push(() => doc.removeEventListener("click", onClick));
+
+    // 2. Menu: focus moving out of an open popover closes it (its invoker excepted). With no
+    // next element (the window lost focus, or a click on plain text) it stays open: the
+    // browser's light dismiss already handles clicks outside.
+    const onFocusOut = (event: FocusEvent) => {
+      const host = event.target instanceof Element ? event.target.closest<HTMLElement>("[popover]") : null;
+      const next = event.relatedTarget instanceof Element ? event.relatedTarget : null;
+      if (!host || !next || host.contains(next)) return;
+      if (next.closest(`[popovertarget="${host.id}"]`)) return;
+      close(host);
+    };
+    doc.addEventListener("focusout", onFocusOut);
+    cleanups.push(() => doc.removeEventListener("focusout", onFocusOut));
 
     // 2. Menu: close on reaching the desktop layout
     const wide = window.matchMedia(DESKTOP);

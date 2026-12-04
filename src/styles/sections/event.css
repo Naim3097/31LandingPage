@@ -19,8 +19,8 @@
 }
 
 /* The backdrop (PhotoSlot fill: absolute, covering the panel) under a navy overlay. At .45 every
-   line keeps at least 5:1 over the file's brightest patches, the 72% white terms included
-   (measured on the rendered panel from 360 to 1440px). */
+   line keeps at least 5:1 over the file's brightest patches (measured on the rendered panel from
+   360 to 1440px). All the copy is white, as on the site's newsletter banner. */
 .event-backdrop {
   z-index: -1;
 }
@@ -49,8 +49,9 @@
   grid-area: head;
 }
 
+/* The newsletter heading: 18/28 on phones, 20/28 from 640px, 30/38 from 1280px */
 .event-title {
-  font-size: 20px;
+  font-size: 18px;
   line-height: 28px;
   font-weight: 700;
 }
@@ -78,10 +79,10 @@
   padding-block: 12px;
 }
 
+/* Terms 14px 400 against values 16px 500, both white */
 .event-term {
   font-size: 14px;
   line-height: 24px;
-  color: rgb(255 255 255 / 0.72);
 }
 
 .event-value {
@@ -129,7 +130,6 @@
 .event-recap {
   max-width: 30rem;
   margin-top: 12px;
-  color: rgb(255 255 255 / 0.8);
   text-wrap: balance;
 }
 
@@ -150,6 +150,10 @@
 @media (width >= 40rem) {
   .event-body {
     padding: 44px 30px;
+  }
+
+  .event-title {
+    font-size: 20px;
   }
 
   .event-row {

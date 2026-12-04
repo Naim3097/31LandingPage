@@ -7,7 +7,7 @@ export function SipAndFlip() {
   const { id, numeral, title, subtitle, copy, photo } = sipAndFlip;
   return (
     <ActivityCard id={id} numeral={numeral} title={title} subtitle={subtitle} photo={photo}>
-      <p className="act-line type-body">
+      <p className="act-line type-note">
         <KeepTogether text={copy} />
       </p>
     </ActivityCard>

@@ -90,14 +90,15 @@ export function Cover() {
 /**
  * Frame 0 of the film, per master, through getImageProps in a <picture>: the portrait source
  * wins on narrow phones (FILM_PORTRAIT_QUERY, the same rule HeroVideo uses). Eager with high
- * fetch priority at quality 60: it is the LCP image. Portrait sizes are 70vw on purpose (the
- * 828w file on 390-393px phones at 3x). Landscape sizes follow the banner: two thirds of the
- * row from 1024px, or the whole row once the server renders the after state (the side cards
- * are gone). Decorative, so the alt is empty.
+ * fetch priority at quality 60: it is the LCP image. Portrait sizes are the banner's width (the
+ * container's, less its 20px padding each side), so 3x phones get the 1080w file: reduced-motion
+ * and Save-Data visitors keep this poster for good. Landscape sizes follow the banner: two
+ * thirds of the row from 1024px, or the whole row once the server renders the after state (the
+ * side cards are gone). Decorative, so the alt is empty.
  */
 function CoverPoster() {
   const common = { alt: "", fill: true, quality: 60, loading: "eager", fetchPriority: "high" } as const;
-  const portrait = getImageProps({ ...common, src: heroMedia.portrait.poster, sizes: "70vw" }).props;
+  const portrait = getImageProps({ ...common, src: heroMedia.portrait.poster, sizes: "calc(100vw - 40px)" }).props;
   const landscape = getImageProps({
     ...common,
     src: heroMedia.landscape.poster,

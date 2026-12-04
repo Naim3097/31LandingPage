@@ -47,7 +47,8 @@ The main website is the only reference. Values were measured from the live site 
 - **Type:** Figtree stands in for the site's licensed Euclid Circular A (weights 400 to 700). Body
   16/24 in `#606882`, headings navy `#1C274C`: section h2 28/40 600 (20/28 below 1280px), card and
   block titles 18 to 20px 500, product names 16/24 500. No uppercase, letter-spacing or italics.
-  Scale: `src/styles/type.css` (`type-h1` … `type-small`, `type-figure` for the big numbers).
+  Scale: `src/styles/type.css` (`type-h1` … `type-small`, `type-note` for the site's 14/22 line
+  under a section heading and its card text, `type-figure` for the big numbers).
 - **Colour:** white page; `#F8F9FB` subtle fills (the "View All" style button, the Intro circles,
   the coda card, the footer bar); `#F6F7FB` product image tiles; `#F3F4F6` for the one grey band
   (Activities, as the site's News page); `#E5E7EB` hairlines. Yellow `#F9B809` for primary
@@ -89,7 +90,7 @@ Shared pieces: `src/app/layout.tsx` (the font, metadata, JSON-LD, the inline hea
 `src/app/page.tsx` (section order), `src/styles/` (tokens, base, type scale, layout, components,
 phases), `src/components/ui/` (Button, SectionHead, Figure, Tally, Rule, Render, RichText),
 `PhotoSlot.tsx`, `Logo.tsx` (the wordmark), `time/EventClock.tsx` and
-`motion/MotionDirector.tsx` (the phase clock and the menu's link handling).
+`motion/MotionDirector.tsx` (the phase clock and the menu's link and focus handling).
 
 ## Where the words live
 
@@ -101,7 +102,7 @@ content file and the page follows. Apostrophes are typographic (’) on purpose.
 | Page title, meta description (and its after-the-launch version), share image alt | `src/content/meta.ts` |
 | Event facts: name, date, hours, venue, address parts, Google Maps, Waze, website, Instagram, TikTok, calendar link, `launchOver` | `src/content/event.ts` |
 | Skip link, header nav labels, Menu, Explore Products, wordmark label, desktop running line | `src/content/nav.ts` |
-| Menu panel: the seven entries, Close, foot lines and buttons | `src/content/contents.ts` |
+| Menu panel: the seven entries, Close and the two buttons (the old dialog's foot lines stay in the file but are not shown: the footer and the Space section carry them) | `src/content/contents.ts` |
 | Hero: label, date, h1, cover lines (and after version), side card titles, buttons, film Pause/Play; the time-aware lines for the hero meta and the Find us standfirst (`clock`) | `src/content/cover.ts` |
 | Intro: headline, lead, paragraph, the five items | `src/content/intro.ts` |
 | Space: headline, body, café line | `src/content/space.ts` |

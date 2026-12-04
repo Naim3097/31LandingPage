@@ -7,11 +7,11 @@ export function GuessThePokemon() {
   const { id, numeral, title, line, prizes, takePart, photo } = guessThePokemon;
   return (
     <ActivityCard id={id} numeral={numeral} title={title} photo={photo}>
-      <p className="act-line type-body">{line}</p>
-      <p className="act-prize-line type-body">
+      <p className="act-line type-note">{line}</p>
+      <p className="act-prize-line type-note">
         <KeepTogether text={prizes} />
       </p>
-      <p className="act-take type-small">
+      <p className="act-take type-note">
         <KeepTogether text={takePart} />
       </p>
     </ActivityCard>

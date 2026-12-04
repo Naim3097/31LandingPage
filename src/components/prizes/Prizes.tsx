@@ -12,7 +12,7 @@ export function Prizes() {
     <section id="prizes" aria-labelledby="prizes-title" className="section">
       <div className="container">
         <SectionHead id="prizes-title" title={prizesSection.title.text}>
-          <p className="section-sub type-body">{prizesSub}</p>
+          <p className="section-sub type-note">{prizesSub}</p>
         </SectionHead>
         <Ledger />
         <Coda />

@@ -6,7 +6,7 @@ export function CardBattles() {
   const { id, numeral, title, line, pull, photo } = cardBattles;
   return (
     <ActivityCard id={id} numeral={numeral} title={title} photo={photo}>
-      <p className="act-line type-body">{line}</p>
+      <p className="act-line type-note">{line}</p>
       <p className="act-pull type-h3 text-navy">{pull}</p>
     </ActivityCard>
   );
