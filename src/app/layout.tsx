@@ -1,29 +1,26 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Figtree } from "next/font/google";
+import { Figtree } from "next/font/google";
 import { event } from "@/content/event";
+import { meta } from "@/content/meta";
+import { headScript } from "@/lib/time";
 import "./globals.css";
 
-// Body: geometric sans close to the brand site's Euclid Circular A.
+// Figtree, the free stand-in for the site's Euclid Circular A: the only face on the page.
 const figtree = Figtree({
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-figtree",
   display: "swap",
 });
 
-// Display: heavy grotesque with a width axis, close to the logo's "CAFE & COLLECTIBLES".
-const archivo = Archivo({
-  subsets: ["latin"],
-  axes: ["wdth"],
-  variable: "--font-archivo",
-  display: "swap",
-});
-
-const title = `${event.name} · ${event.dateDisplay}`;
-const description =
-  "Launch-day deals, live bidding, contests and giveaways. RSVP for 31 Cafe and Collectibles Launch Day on Saturday, 12.12.2026 and get a lucky draw entry. Walk-ins welcome.";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+const title = meta.title;
+// After the launch (event.launchOver) the snippet stops selling the launch-day offers
+const description = event.launchOver ? meta.descriptionAfter : meta.description;
+const ogImage = meta.ogImage;
 
 export const metadata: Metadata = {
-  ...(process.env.NEXT_PUBLIC_SITE_URL ? { metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL) } : {}),
+  ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
   title,
   description,
   openGraph: {
@@ -32,28 +29,66 @@ export const metadata: Metadata = {
     title,
     description,
     locale: "en_MY",
-    images: [{ url: "/og/launch-day.jpg", width: 1200, height: 630, alt: "31 Cafe and Collectibles Launch Day, 12.12.2026" }],
+    images: [ogImage],
   },
   twitter: {
     card: "summary_large_image",
     title,
     description,
-    images: ["/og/launch-day.jpg"],
+    images: [ogImage],
   },
-  formatDetection: { telephone: false },
+  formatDetection: { telephone: false, address: false, email: false },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#04050d",
-  colorScheme: "dark",
+  themeColor: "#FFFFFF",
+  colorScheme: "light",
   width: "device-width",
   initialScale: 1,
-  viewportFit: "cover",
+};
+
+/** One Event object (Appendix B). No `offers`: the ETB prices are not ticket offers. */
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Event",
+  name: event.name,
+  description,
+  startDate: event.startsAt,
+  endDate: event.endsAt,
+  eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+  eventStatus: "https://schema.org/EventScheduled",
+  location: {
+    "@type": "Place",
+    name: event.venue.name,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: event.venue.streetAddress,
+      addressLocality: event.venue.locality,
+      postalCode: event.venue.postalCode,
+      addressRegion: event.venue.region,
+      addressCountry: event.venue.country,
+    },
+  },
+  organizer: { "@type": "Organization", name: event.brand, url: event.website.url },
+  image: [siteUrl ? new URL(ogImage.url, siteUrl).href : ogImage.url],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-MY" className={`${figtree.variable} ${archivo.variable}`}>
+    <html
+      lang="en-MY"
+      className={figtree.variable}
+      // After the launch the server renders the after state, so it holds without JS too
+      data-phase={event.launchOver ? "after" : undefined}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: headScript }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+        />
+      </head>
       <body>{children}</body>
     </html>
   );

@@ -1,0 +1,79 @@
+/* discover.css: Discover (#discover) in 31collectibles.com's language (brief section 5).
+   Owned by the discover + offers agent. Imported after the foundation (unlayered), so it
+   overrides the shared layers. No motion: the site has none. */
+
+/* The heading row (h2 + Shop online), then the lead 8px under it (.section-sub), then 28px to
+   the banner: the same rhythm as a heading row with a sub line inside it. */
+.discover-head {
+  margin-bottom: 0;
+}
+
+/* ---------- The singles photo: a wide banner with the site's 10px corners (.frame) ----------
+   The slot is square in content; here it is cropped wide, at the slot's own focal point. */
+.discover-banner {
+  margin-top: var(--head-gap);
+  aspect-ratio: 3 / 2;
+}
+@media (width >= 40rem) {
+  .discover-banner {
+    aspect-ratio: 2 / 1;
+  }
+}
+@media (width >= 64rem) {
+  .discover-banner {
+    aspect-ratio: 12 / 5;
+  }
+}
+
+/* ---------- Product cards: the site's "New Arrivals" grid and card ----------
+   Grid: 30px across and 36px down (gap-x-7.5 gap-y-9); two columns, three from 1024px.
+   Phones use 20px across, the site's own two-column phone grid (Price Drops, gap-5).
+   Tile (.tile): #F6F7FB, radius 8px, 270px tall from 640px (the site's h-[270px]); on two-column
+   phones it keeps the site's 297 : 270 proportion instead. The render is contained in the tile's
+   250px box with 16px inside it (218px), as the site's image; 4px inside on phones. */
+.discover-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 20px;
+  row-gap: 36px;
+  margin-top: 36px;
+}
+@media (width >= 40rem) {
+  .discover-grid {
+    column-gap: 30px;
+  }
+}
+@media (width >= 64rem) {
+  .discover-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.discover-tile > .discover-render {
+  padding: 4px;
+}
+@media (width >= 40rem) {
+  .discover-tile {
+    aspect-ratio: auto;
+    height: 270px;
+  }
+  .discover-tile > .discover-render {
+    padding: 16px;
+  }
+}
+
+/* The name: 16px under the tile, 12px in from its edge (the site's px-3), wraps fully (the site
+   clamps to two lines; these names must never be cut). */
+.discover-name {
+  margin-top: 16px;
+  padding-inline: 12px;
+  text-wrap: pretty;
+}
+
+/* ---------- Closing: the line in body text, then the pull line (18/28 500 navy) ---------- */
+.discover-closing {
+  margin-top: 40px;
+}
+.discover-pull {
+  margin-top: 8px;
+}

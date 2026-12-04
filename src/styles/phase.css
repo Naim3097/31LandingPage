@@ -1,0 +1,17 @@
+/* ==========================================================================
+   Launch-day phases. The head script writes html[data-phase] (before | today | open | after)
+   before first paint and MotionDirector keeps it current. Render every variant in the server
+   HTML and tag each with the phase it belongs to:
+     .when-before  .when-today  .when-open  .when-after   shown only in that phase
+     .until-after                                         shown in every phase but "after"
+   Unlayered and !important so no display utility can bring a hidden variant back.
+   Without JS there is no data-phase, which reads as "before".
+   ========================================================================== */
+
+html:is([data-phase="today"], [data-phase="open"], [data-phase="after"]) .when-before,
+html:not([data-phase="today"]) .when-today,
+html:not([data-phase="open"]) .when-open,
+html:not([data-phase="after"]) .when-after,
+html[data-phase="after"] .until-after {
+  display: none !important;
+}

@@ -1,0 +1,186 @@
+/* offers.css: Offers (#offers) in 31collectibles.com's language (brief section 6): a white
+   section, as the site's product page (its product section is white with a #F6F7FB image tile,
+   and the grey band follows it, as Activities' band follows here), the two offers in the
+   product page's language, the closing row.
+   Imported after the foundation (unlayered), so it overrides the shared layers. No motion: the
+   site has none. */
+
+/* ---------- The two offers: stacked on phones, side by side from 768px (30px apart) ----------
+   Each offer is a grid of nine rows: tile, tag, name, price, saving, detail, units, tally, foot.
+   The DOM leads with the name (OfferPage.tsx); the rows put each piece in place. Side by side,
+   both offers share the nine rows (subgrid, below), so every row lines up across the two.
+   The grid is the query container for the tiles' height (cqi). It cannot be .offer itself: a
+   query container gets layout containment, and layout containment turns a subgrid off. */
+.offers-grid {
+  container-type: inline-size;
+  display: grid;
+  row-gap: 60px;
+}
+
+/* --box-h is the height of the product's own box in the render: 210px below 1024px, 270px from
+   1024px (the caps, see OfferPage.tsx). */
+.offer {
+  --box-h: 210px;
+  /* Contains the visually hidden price sentence */
+  position: relative;
+  display: grid;
+  /* One column that never grows past the offer (the canvas may be wider on small phones) */
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: repeat(9, auto);
+  align-content: start;
+  justify-items: start;
+}
+.offer-tile {
+  grid-row: 1;
+}
+.offer-tag {
+  grid-row: 2;
+}
+.offer-name {
+  grid-row: 3;
+}
+.offer-price {
+  grid-row: 4;
+}
+.offer-saving {
+  grid-row: 5;
+}
+.offer-detail {
+  grid-row: 6;
+}
+.offer-units {
+  grid-row: 7;
+}
+.offer-tally {
+  grid-row: 8;
+}
+.offer-foot {
+  grid-row: 9;
+}
+
+/* ---------- The image tile: the product page's (#F6F7FB from .tile, radius 10px, flat) ----------
+   The render is sized by its box (--box-h x the canvas ratio from OfferPage) and centred; both
+   renders have their box centred in the canvas. Only transparent canvas can reach the clip.
+   Below 1024px the tile is 5/6 of the offer's width tall (6 : 5), never under 250px: a height
+   from the grid's width (cqi), not aspect-ratio, which would let the canvas stretch the tile
+   past its column. Stacked, an offer is the grid's full width (100cqi); side by side it is
+   half of it less half the 30px gap. */
+.offer-tile {
+  justify-self: stretch;
+  aspect-ratio: auto;
+  height: max(250px, 100cqi * 5 / 6);
+  padding: 0;
+  border-radius: var(--radius-frame);
+}
+.offer-tile > .offer-render {
+  flex: none;
+  width: calc(var(--box-h) * var(--k-cw));
+  max-width: none;
+  height: auto;
+}
+
+/* ---------- Tag, name: the product page's set tag, then the title 12px under it ---------- */
+.offer-tag {
+  display: flex;
+  margin-top: 24px;
+}
+.offer-name {
+  margin-top: 12px;
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+/* ---------- Price: the launch price large in navy, the normal price struck beside it in the
+   product page's price style (600 #606882), the saving in the site's green under it ---------- */
+.offer-price {
+  margin-top: 20px;
+}
+.offer-now {
+  font-size: 44px;
+}
+.offer-was {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+}
+.offer-was s {
+  text-decoration-thickness: 2px;
+}
+.offer-saving {
+  margin-top: 8px;
+  font-weight: 500;
+  color: var(--color-green);
+}
+
+/* ---------- Detail, units (the figure navy, its line on the baseline), tally, foot ---------- */
+.offer-detail {
+  margin-top: 16px;
+}
+.offer-units {
+  margin-top: 20px;
+}
+.offer-units-num {
+  font-size: 32px;
+}
+.offer-tally {
+  margin-top: 12px;
+}
+.offer-foot {
+  justify-self: stretch;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-line);
+}
+
+/* ---------- Closing: the line, then Find us, on one row where they fit ---------- */
+.offers-closing {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  margin-top: 48px;
+}
+
+/* ---------- Tablet and up: side by side on shared rows ---------- */
+@media (width >= 48rem) {
+  .offers-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(9, auto);
+    column-gap: 30px;
+    row-gap: 0;
+  }
+  .offer {
+    grid-row: span 9;
+    grid-template-rows: subgrid;
+  }
+  .offer-tile {
+    height: max(250px, (100cqi - 30px) / 2 * 5 / 6);
+  }
+}
+
+/* ---------- Desktop: the bigger box (270px), tile and figures ---------- */
+@media (width >= 64rem) {
+  .offer {
+    --box-h: 270px;
+  }
+  .offer-tile {
+    height: 420px;
+  }
+  .offer-now {
+    font-size: 64px;
+  }
+  .offer-was {
+    font-size: 22px;
+  }
+  .offer-units-num {
+    font-size: 40px;
+  }
+}
+@media (width >= 80rem) {
+  .offer-name {
+    font-size: 24px;
+    line-height: 32px;
+  }
+}

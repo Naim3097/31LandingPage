@@ -1,0 +1,108 @@
+/* footer.css: Colophon, in the footer language of 31collectibles.com (measured from the live
+   site, Dec 2026). Owned by the nav + footer agent. Imported after the shared layers
+   (unlayered), so it overrides them. */
+
+.site-footer {
+  background: var(--color-white);
+}
+
+/* ---------- Columns: one on phones, two from 640px, four from 1024px ----------
+   70px above and 40px below (90px / 60px from 1280px), 40px between columns and rows
+   (76px between columns from 1280px), as the site's. */
+.footer-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+  padding-top: 70px;
+  padding-bottom: 40px;
+}
+@media (width >= 40rem) {
+  .footer-cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* The site's row: the first column up to 330px, the link columns as wide as their links, the
+   last one up to 300px, spread edge to edge */
+@media (width >= 64rem) {
+  .footer-cols {
+    grid-template-columns: minmax(0, 330px) auto auto minmax(0, 300px);
+    justify-content: space-between;
+  }
+}
+@media (width >= 80rem) {
+  .footer-cols {
+    column-gap: 76px;
+    padding-top: 90px;
+    padding-bottom: 60px;
+  }
+}
+
+/* First column: the wordmark (the site's 140 x 28) on the headings' line, then the event line
+   and the address level with the first link of the other columns (60px under the top) */
+.footer-about {
+  max-width: 330px;
+}
+.footer-logo {
+  margin-top: 1px;
+  margin-bottom: 31px;
+}
+.footer-address {
+  margin-top: 8px;
+}
+
+/* Column headings: 22/30 500 navy, 30px above the links */
+.footer-heading {
+  margin-bottom: 30px;
+  font-size: 22px;
+  line-height: 30px;
+  font-weight: 500;
+  color: var(--color-navy);
+}
+
+/* Links: 16/24 #606882, yellow on hover (.link), one every 38px as on the site (24px lines,
+   14px apart). Each is a 44px target that reaches 3px into its neighbours' gap; the list starts
+   7px higher so the first link's text sits 30px under the heading. */
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-top: -7px;
+}
+.footer-links .link {
+  margin-block: -3px;
+}
+
+/* The fine print: 14/20 #606882 */
+.footer-fine p {
+  text-wrap: pretty;
+}
+.footer-fine p + p {
+  margin-top: 8px;
+}
+
+/* ---------- Bottom bar: #F8F9FB, 20px above and below (30px from 1280px), 12.8/24 ---------- */
+.footer-bar {
+  padding-block: 20px;
+  background: var(--color-surface);
+}
+@media (width >= 80rem) {
+  .footer-bar {
+    padding-block: 30px;
+  }
+}
+.footer-bar-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  font-size: 0.8rem;
+  line-height: 24px;
+}
+.footer-copy {
+  color: var(--color-navy);
+}
+/* Back to top: a 44px target that takes the bar's 24px line */
+.footer-back {
+  margin-block: -10px;
+}

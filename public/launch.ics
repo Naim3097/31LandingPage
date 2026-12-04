@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//31 Collectibles//Official Launch 2026//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:official-launch-20261212@31collectibles.com
+DTSTAMP:20261204T000000Z
+DTSTART:20261212T020000Z
+DTEND:20261212T140000Z
+SUMMARY:31 Collectibles Official Launch
+LOCATION:Level 1\, Menara 8trium\, Bandar Sri Damansara\, 52200 Kuala Lumpu
+ r
+URL:https://www.31collectibles.com
+DESCRIPTION:Walk in. Nothing to book.
+END:VEVENT
+END:VCALENDAR

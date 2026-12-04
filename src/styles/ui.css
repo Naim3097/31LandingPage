@@ -1,0 +1,407 @@
+/* ==========================================================================
+   Shared UI in the site's component language: buttons, links, tag, product tile, rounded
+   frame, card, hairline rows and rules, the dark-panel helper, skip link, image slots,
+   renders, figures, tallies and the clock. Flat: no shadows except the card's 1px one,
+   no icons, no arrows, no underlines. Hovers are colour changes over 200ms.
+   ========================================================================== */
+
+@layer components {
+  /* ---------- Buttons ----------
+     .btn + one variant: .btn-primary (yellow, white text) / .btn-navy / .btn-subtle (the site's
+     "View All") / .btn-white and .btn-outline-white (on the hero film and the event panel) /
+     .btn-text (a text button, 44px target).
+     Sizes: default 48px (12px 28px, 500 16/24, radius 6px); .btn-sm 44px (10px 28px, 500 14/22,
+     the "View All" size). .btn-pill: the hero's pill (radius 9999px, 12px 35px, 400 14/24,
+     exactly the site's "Buy now"); use it on the hero only. .btn-block fills the width.
+     Every button has a 1px border (transparent unless the variant shows it) so all variants
+     share one box: the padding values above include it. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 11px 27px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--color-navy);
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 500;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    transition:
+      background-color var(--dur) var(--ease-out),
+      border-color var(--dur) var(--ease-out),
+      color var(--dur) var(--ease-out);
+  }
+
+  .btn-sm {
+    min-height: 44px;
+    padding: 10px 28px;
+    font-size: 14px;
+    line-height: 22px;
+  }
+
+  .btn-pill {
+    border-radius: 9999px;
+    padding-inline: 34px;
+    font-size: 14px;
+    line-height: 24px;
+    font-weight: 400;
+  }
+
+  .btn-block {
+    display: flex;
+    width: 100%;
+  }
+
+  .btn-primary {
+    background: var(--color-yellow);
+    color: var(--color-white);
+  }
+  .btn-navy {
+    background: var(--color-navy);
+    color: var(--color-white);
+  }
+  .btn-subtle {
+    background: var(--color-surface);
+    border-color: var(--color-line);
+    color: var(--color-navy);
+  }
+  .btn-white {
+    background: var(--color-white);
+    color: var(--color-navy);
+  }
+  .btn-outline-white {
+    border-color: rgb(255 255 255 / 0.7);
+    color: var(--color-white);
+  }
+  .btn-text {
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    color: inherit;
+  }
+
+  @media (hover: hover) {
+    .btn-primary:hover {
+      background: var(--color-yellow-dark);
+    }
+    .btn-navy:hover {
+      background: var(--color-navy-dark);
+    }
+    /* The site's "View All" hover: navy fill, white text */
+    .btn-subtle:hover {
+      background: var(--color-navy);
+      border-color: transparent;
+      color: var(--color-white);
+    }
+    .btn-white:hover {
+      background: var(--color-band);
+    }
+    .btn-outline-white:hover {
+      border-color: var(--color-white);
+      background: rgb(255 255 255 / 0.1);
+    }
+    .btn-text:hover {
+      color: var(--color-yellow);
+    }
+  }
+
+  /* ---------- Links ----------
+     .link: a standalone text link (footer columns, "Add to calendar"): inherits its colour,
+     turns yellow on hover like the site's footer links, 44px tall target.
+     .link-inline: a link inside a sentence (RichText): navy 500, yellow on hover. */
+  .link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: inherit;
+    transition: color var(--dur) var(--ease-out);
+  }
+  .link-inline {
+    font-weight: 500;
+    color: var(--color-navy);
+    transition: color var(--dur) var(--ease-out);
+  }
+  @media (hover: hover) {
+    .link:hover,
+    .link-inline:hover {
+      color: var(--color-yellow);
+    }
+  }
+
+  /* ---------- Tag pill (the product page's set tag) ----------
+     Pale yellow fill, yellow text, 500 12/16, 4px 12px, fully rounded. */
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    border-radius: 9999px;
+    background: var(--color-yellow-soft);
+    color: var(--color-yellow);
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  /* ---------- Product tile ----------
+     #F6F7FB, radius 8px, the image contained and centred. The site's tile is 297 x 270
+     (aspect 1.1) with a 250px image, so 10px of padding; override aspect-ratio or set a height
+     where needed. Put a <Render> (or any <img>) straight inside. */
+  .tile {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 297 / 270;
+    padding: 10px;
+    border-radius: 8px;
+    background: var(--color-tile);
+    overflow: clip;
+  }
+  .tile > :is(img, picture) {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  /* ---------- Rounded frame ----------
+     Clips its content (a photo, the film) to the site's 10px radius. Inside a .card it is
+     6px, as on the News page's cards. */
+  .frame {
+    border-radius: var(--frame-radius, var(--radius-frame));
+    overflow: clip;
+  }
+
+  /* ---------- Card (the News page's blog card) ----------
+     White, radius 6px, 20px padding (30px from 640px), the site's 1px card shadow. Use it on
+     the grey band. */
+  .card {
+    --frame-radius: 6px;
+    border-radius: 6px;
+    padding: 20px;
+    background: var(--color-white);
+    box-shadow: var(--shadow-card);
+  }
+  @media (width >= 40rem) {
+    .card {
+      padding: 30px;
+    }
+  }
+
+  /* ---------- Hairline rows and rules ----------
+     .rows: a 1px hairline between its children (#E5E7EB; white at 15% inside .on-dark).
+     Add border-y border-line for lines above and below the whole list.
+     .rule (<Rule>): one 1px line; .rule-strong is #D1D5DB, .rule-light white at 15%. */
+  .rows > * + * {
+    border-top: 1px solid var(--rule-color);
+  }
+  .rule {
+    display: block;
+    width: 100%;
+    height: 1px;
+    background: var(--rule-color);
+  }
+  .rule-strong {
+    background: var(--color-line-strong);
+  }
+  .rule-light {
+    background: rgb(255 255 255 / 0.15);
+  }
+
+  /* ---------- Dark panels (the hero banner, the event panel) ----------
+     White text, white headings, light hairlines. */
+  .on-dark {
+    --rule-color: rgb(255 255 255 / 0.15);
+    color: var(--color-white);
+  }
+  .on-dark :where(h1, h2, h3, h4, h5, h6) {
+    color: inherit;
+  }
+
+  /* ---------- Skip link: first in body, shown on focus only ---------- */
+  .skip-link {
+    position: fixed;
+    top: 8px;
+    left: 8px;
+    z-index: 100;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 10px 20px;
+    border-radius: 6px;
+    background: var(--color-navy);
+    color: var(--color-white);
+    font-size: 14px;
+    line-height: 24px;
+    font-weight: 500;
+    translate: 0 calc(-100% - 16px);
+  }
+  .skip-link:focus {
+    translate: 0 0;
+  }
+
+  /* ---------- Logo (<Logo>) ----------
+     The site's logo: the words black, "31" and "&" yellow (fixed in the SVG). Sized by width, as
+     the site's (140px, its height follows); nav.css sets the header's phone and tablet widths. */
+  .logo {
+    display: block;
+    width: 140px;
+    max-width: 100%;
+    height: auto;
+    color: #000;
+  }
+
+  /* ---------- Image slots (<PhotoSlot>) ----------
+     A fixed aspect-ratio box. --ar-p / --ar-d are the phone / desktop aspects and
+     --fp-p / --fp-d the focal points, set inline from content/assets.ts. Add .frame for the
+     site's rounded corners. */
+  .slot {
+    position: relative;
+    display: block;
+    aspect-ratio: var(--ar-p);
+    overflow: clip;
+  }
+  .slot-fill {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+  }
+  .slot :where(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--fp-p, 50% 50%);
+  }
+  .slot .slot-desktop {
+    display: none;
+  }
+  @media (width >= 64rem) {
+    .slot {
+      aspect-ratio: var(--ar-d, var(--ar-p));
+    }
+    .slot-fill {
+      aspect-ratio: auto;
+    }
+    .slot :where(img) {
+      object-position: var(--fp-d, var(--fp-p, 50% 50%));
+    }
+    .slot .slot-desktop {
+      display: block;
+    }
+    .slot .slot-phone {
+      display: none;
+    }
+  }
+
+  /* ---------- Product renders (<Render>) ---------- */
+  .render {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* ---------- Figures (<Figure>): a large Figtree 600 number, its unit on the baseline ---------- */
+  .figure {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: var(--figure-gap, 12px);
+  }
+  .figure-num,
+  .figure-unit {
+    display: block;
+  }
+
+  /* ---------- Tallies (<Tally>) ----------
+     Static unit ticks: one element per row, drawn with two repeating gradients over a group of
+     five: four short 2px ticks, then the taller fifth. The short layer leaves the fifth place
+     empty, so no tick is drawn twice and a translucent colour stays even. #606882 (the navy at
+     70% on white, as an opaque colour); white at 88% inside .on-dark.
+     Width = n x pitch - (pitch - 2). */
+  .tally {
+    --tick: var(--color-body);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .on-dark .tally {
+    --tick: rgb(255 255 255 / 0.88);
+  }
+  .tally[data-align="end"] {
+    align-items: flex-end;
+  }
+  .tally-row {
+    --pitch: 8px;
+    --tick-h: 14px;
+    --tick-tall: 22px;
+    display: block;
+    flex: none;
+    width: calc(var(--n) * var(--pitch) - (var(--pitch) - 2px));
+    height: var(--tick-tall);
+    background:
+      /* the fifth tick of each group: tall */
+      linear-gradient(to right, var(--tick) 2px, transparent 2px) calc(4 * var(--pitch)) 100% /
+        calc(5 * var(--pitch)) var(--tick-tall) repeat-x,
+      /* the first four of each group: short (a stop at 0 starts where the one before it ends) */
+      linear-gradient(
+          to right,
+          var(--tick) 0 2px,
+          transparent 0 var(--pitch),
+          var(--tick) 0 calc(var(--pitch) + 2px),
+          transparent 0 calc(2 * var(--pitch)),
+          var(--tick) 0 calc(2 * var(--pitch) + 2px),
+          transparent 0 calc(3 * var(--pitch)),
+          var(--tick) 0 calc(3 * var(--pitch) + 2px),
+          transparent 0
+        )
+        0 100% / calc(5 * var(--pitch)) var(--tick-h) repeat-x;
+  }
+  @media (width >= 64rem) {
+    .tally-row {
+      --pitch: 10px;
+      --tick-h: 20px;
+      --tick-tall: 28px;
+    }
+  }
+  /* A tally pinned to one geometry at every width */
+  .tally-phone .tally-row {
+    --pitch: 8px;
+    --tick-h: 14px;
+    --tick-tall: 22px;
+  }
+  .tally-desktop .tally-row {
+    --pitch: 10px;
+    --tick-h: 20px;
+    --tick-tall: 28px;
+  }
+
+  /* ---------- EventClock ----------
+     The live text and an invisible copy of the server default (::after, from data-reserve)
+     share one grid cell, so the box is sized for whichever is taller and the switch after
+     hydration shifts nothing. visibility: hidden keeps the copy out of the accessibility tree. */
+  .clock {
+    display: grid;
+  }
+  .clock > *,
+  .clock::after {
+    grid-area: 1 / 1;
+  }
+  .clock::after {
+    content: attr(data-reserve);
+    visibility: hidden;
+    pointer-events: none;
+  }
+}

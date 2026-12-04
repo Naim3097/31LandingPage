@@ -12,9 +12,10 @@ const nextConfig: NextConfig = {
     },
   },
   images: {
-    // Real product photos dropped into /public get served as AVIF/WebP at the right size.
+    // Photos and renders in /public are served as AVIF/WebP at the right size.
     formats: ["image/avif", "image/webp"],
-    qualities: [70, 75, 85],
+    // 60: cover posters and the event backdrop. 75: product renders and most photos.
+    qualities: [60, 70, 75, 85],
   },
 };
 

@@ -1,0 +1,204 @@
+/* event.css: Find us (#find-us), brief section 9. Owned by the prizes + event agent.
+   Loads after the foundation (globals.css), so plain rules here override its layers.
+
+   The site's newsletter banner (1276 x 200, radius 12px, an image under its copy; heading 700
+   30/38 white, the line 12px under it; padding 44px 56px 44px 50px at xl, 44px 30px from 640px),
+   made larger to hold the event:
+   - Phone and tablet (< 1024px): one column in the panel: h2, standfirst, details, buttons,
+     'Add to calendar', recap, then the closing '12.12'.
+   - From 1024px: the h2 and standfirst top left with the '12.12' at the bottom left; the details,
+     buttons, 'Add to calendar' and recap on the right.
+   Static: no motion. The backdrop is decorative and lazy; the panel is navy until it loads. */
+
+.event-panel {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  border-radius: 12px;
+  background: var(--color-navy);
+}
+
+/* The backdrop (PhotoSlot fill: absolute, covering the panel) under a navy overlay. At .45 every
+   line keeps at least 5:1 over the file's brightest patches, the 72% white terms included
+   (measured on the rendered panel from 360 to 1440px). */
+.event-backdrop {
+  z-index: -1;
+}
+
+.event-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(19 27 54 / 0.45);
+}
+
+.event-body {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "head"
+    "info"
+    "close";
+  padding: 40px 20px;
+}
+
+/* ---------- Head: the newsletter's heading and line ---------- */
+
+.event-head {
+  grid-area: head;
+}
+
+.event-title {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 700;
+}
+
+.event-standfirst {
+  margin-top: 12px;
+}
+
+/* ---------- Details: term / value rows between white 15% hairlines ---------- */
+
+.event-info {
+  grid-area: info;
+  margin-top: 28px;
+}
+
+.event-details {
+  border-block: 1px solid var(--rule-color);
+}
+
+.event-row {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  column-gap: 16px;
+  align-items: baseline;
+  padding-block: 12px;
+}
+
+.event-term {
+  font-size: 14px;
+  line-height: 24px;
+  color: rgb(255 255 255 / 0.72);
+}
+
+.event-value {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+/* The website: a 44px tall target centred on its line, so the row keeps its height */
+.event-link {
+  position: relative;
+  transition: color var(--dur) var(--ease-out);
+}
+
+.event-link::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: calc(50% - 22px);
+  bottom: calc(50% - 22px);
+}
+
+@media (hover: hover) {
+  .event-link:hover {
+    color: var(--color-yellow);
+  }
+}
+
+/* ---------- Buttons: full width and stacked on phones (as the newsletter's form), side by side
+   from 640px with 'Add to calendar' after them ---------- */
+
+.event-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.event-actions .btn {
+  flex: 1 1 100%;
+}
+
+.event-recap {
+  max-width: 30rem;
+  margin-top: 12px;
+  color: rgb(255 255 255 / 0.8);
+  text-wrap: balance;
+}
+
+/* ---------- The closing '12.12': yellow, Figtree 600, shown whole ----------
+   At line-height 1 the digits' ink runs from .15em to .86em down the line box, so nothing is
+   cropped. The '1' has .05em of side bearing: pulled back so the ink lines up with the h2. The
+   bottom margin lets the empty .15em under the baseline sit in the panel's padding, so the
+   figure's base keeps the panel's bottom padding (and, from 1024px, sits on the recap's baseline). */
+
+.event-close {
+  grid-area: close;
+  margin: 32px 0 -0.15em -0.05em;
+  color: var(--color-yellow);
+  font-size: 72px;
+  white-space: nowrap;
+}
+
+@media (width >= 40rem) {
+  .event-body {
+    padding: 44px 30px;
+  }
+
+  .event-row {
+    grid-template-columns: 96px minmax(0, 1fr);
+  }
+
+  .event-actions .btn {
+    flex: none;
+  }
+
+  .event-calendar {
+    margin-left: 12px;
+  }
+
+  .event-close {
+    font-size: 96px;
+  }
+}
+
+@media (width >= 64rem) {
+  .event-body {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "head info"
+      "close info";
+    column-gap: 64px;
+    padding: 56px 56px 56px 50px;
+  }
+
+  .event-info {
+    margin-top: 0;
+  }
+
+  .event-close {
+    align-self: end;
+    margin-top: 40px;
+    margin-bottom: calc(5px - 0.15em);
+    font-size: 120px;
+  }
+}
+
+@media (width >= 80rem) {
+  .event-title {
+    font-size: 30px;
+    line-height: 38px;
+  }
+
+  .event-close {
+    font-size: 160px;
+  }
+}

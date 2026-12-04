@@ -1,241 +1,26 @@
 @import "tailwindcss";
 
-/* ------------------------------------------------------------------
-   31 Cafe & Collectibles — Launch Day
-   Brand reference (31collectibles.com): yellow #F9B809, violet #7C3AED,
-   navy #1C274C. One accent (yellow) carries every call to action.
-------------------------------------------------------------------- */
-@theme {
-  --color-ink-950: #05060f;
-  --color-ink-900: #090c1d;
-  --color-ink-800: #0f1430;
-  --color-ink-700: #161c40;
-  --color-ink-600: #1c274c;
+/* ==========================================================================
+   31 Collectibles Official Launch, in the design language of 31collectibles.com.
+   Shared foundation (tokens, base, type, layout, UI, phases), then one file per area.
+   The foundation API is documented in scratchpad/build/foundation-api-v2.md.
+   ========================================================================== */
 
-  --color-sun-200: #fff1b8;
-  --color-sun-300: #ffe27a;
-  --color-sun-400: #ffc933;
-  --color-sun-500: #f9b809;
-  --color-sun-600: #d89800;
+@import "../styles/tokens.css";
+@import "../styles/base.css";
+@import "../styles/type.css";
+@import "../styles/layout.css";
+@import "../styles/ui.css";
+@import "../styles/phase.css";
 
-  --color-volt-500: #8b5cf6;
-  --color-volt-600: #7c3aed;
-
-  /* text tiers: white (primary) → mist (secondary) → dim (labels, captions) */
-  --color-mist: #aab0cc;
-  --color-dim: #7d839f;
-
-  --color-line: rgb(255 255 255 / 0.09);
-  --color-line-strong: rgb(255 255 255 / 0.18);
-}
-
-@theme inline {
-  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  --font-display: var(--font-archivo), "Arial Black", ui-sans-serif, system-ui, sans-serif;
-}
-
-@layer base {
-  :root {
-    --header-h: 64px;
-    color-scheme: dark;
-  }
-
-  html {
-    scroll-behavior: smooth;
-    -webkit-text-size-adjust: 100%;
-    text-size-adjust: 100%;
-  }
-
-  body {
-    background: var(--color-ink-950);
-    color: #f1f2f8;
-    font-family: var(--font-sans);
-    font-size: 1rem;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-  }
-
-  section[id] {
-    scroll-margin-top: var(--header-h);
-  }
-
-  ::selection {
-    background: var(--color-sun-500);
-    color: var(--color-ink-950);
-  }
-
-  :focus-visible {
-    outline: 2px solid var(--color-sun-400);
-    outline-offset: 3px;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    *, *::before, *::after {
-      animation-duration: 0.001ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.001ms !important;
-    }
-  }
-}
-
-/* ---------- layout ---------- */
-
-@utility container-x {
-  width: 100%;
-  max-width: 1200px;
-  margin-inline: auto;
-  padding-inline: 20px;
-  @media (width >= 48rem) {
-    padding-inline: 32px;
-  }
-}
-
-/* ---------- type scale (the only text styles used on the page) ----------
-   display  → hero headline
-   h2       → section headlines
-   h3       → card + form headings
-   figure   → prices, percentages, dates
-   lead     → section intros
-   small    → card copy, supporting text
-   label    → field labels, list labels, captions
-*/
-
-@utility type-display {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-stretch: 108%;
-  text-transform: uppercase;
-  letter-spacing: -0.02em;
-  line-height: 0.9;
-  font-size: clamp(3.6rem, 16vw, 7.25rem);
-}
-
-@utility type-h2 {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-stretch: 106%;
-  text-transform: uppercase;
-  letter-spacing: -0.015em;
-  line-height: 0.98;
-  font-size: clamp(2.15rem, 8vw, 3.5rem);
-  text-wrap: balance;
-}
-
-@utility type-h3 {
-  font-family: var(--font-sans);
-  font-weight: 700;
-  font-size: 1.25rem;
-  line-height: 1.3;
-  letter-spacing: -0.01em;
-}
-
-@utility type-figure {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-stretch: 100%;
-  letter-spacing: -0.02em;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-}
-
-@utility type-lead {
-  font-size: 1.0625rem;
-  line-height: 1.65;
-  color: var(--color-mist);
-  text-wrap: pretty;
-  @media (width >= 48rem) {
-    font-size: 1.1875rem;
-  }
-}
-
-@utility type-small {
-  font-size: 0.9375rem;
-  line-height: 1.6;
-  color: var(--color-mist);
-  text-wrap: pretty;
-}
-
-@utility type-label {
-  font-size: 0.8125rem;
-  font-weight: 600;
-  line-height: 1.45;
-  color: var(--color-dim);
-}
-
-/* ---------- components ---------- */
-
-@layer components {
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 3rem;
-    padding: 0.75rem 1.4rem;
-    border-radius: 0.75rem;
-    font-weight: 700;
-    font-size: 1rem;
-    line-height: 1.2;
-    text-align: center;
-    white-space: nowrap;
-    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
-    -webkit-tap-highlight-color: transparent;
-  }
-  .btn-lg {
-    min-height: 3.5rem;
-    padding: 0.95rem 1.9rem;
-    font-size: 1.0625rem;
-  }
-  .btn-sm {
-    min-height: 2.5rem;
-    padding: 0.5rem 1rem;
-    border-radius: 0.625rem;
-    font-size: 0.9375rem;
-  }
-  .btn-primary {
-    background: var(--color-sun-500);
-    color: var(--color-ink-950);
-  }
-  .btn-secondary {
-    color: #fff;
-    border: 1px solid var(--color-line-strong);
-    background: rgb(255 255 255 / 0.02);
-  }
-  .btn:disabled { opacity: 0.7; cursor: progress; }
-  @media (hover: hover) {
-    .btn-primary:hover { background: var(--color-sun-400); }
-    .btn-secondary:hover { background: rgb(255 255 255 / 0.07); border-color: rgb(255 255 255 / 0.3); }
-  }
-
-  .card {
-    border-radius: 1rem;
-    background: var(--color-ink-800);
-    border: 1px solid var(--color-line);
-  }
-
-  /* Link inside a sentence: accent colour plus weight, no underline.
-     Standalone actions use .btn instead. */
-  .text-link {
-    font-weight: 600;
-    color: var(--color-sun-400);
-    transition: color 150ms ease;
-  }
-  .text-link:hover { color: var(--color-sun-300); }
-}
-
-/* Header turns solid once the page scrolls (no JS; progressive enhancement) */
-@supports (animation-timeline: scroll()) {
-  .site-header-bg {
-    animation: header-solid linear both;
-    animation-timeline: scroll(root);
-    animation-range: 0 200px;
-  }
-  @keyframes header-solid {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
-}
-@supports not (animation-timeline: scroll()) {
-  .site-header-bg { opacity: 0.95; }
-}
+/* Section files: owned by the section agents */
+@import "../styles/sections/nav.css";
+@import "../styles/sections/cover.css";
+@import "../styles/sections/intro.css";
+@import "../styles/sections/space.css";
+@import "../styles/sections/discover.css";
+@import "../styles/sections/offers.css";
+@import "../styles/sections/activities.css";
+@import "../styles/sections/prizes.css";
+@import "../styles/sections/event.css";
+@import "../styles/sections/footer.css";

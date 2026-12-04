@@ -1,0 +1,81 @@
+/* ==========================================================================
+   Tokens: the design language of 31collectibles.com, measured from the live site (Dec 2026).
+   Tailwind utilities come from @theme:
+     bg-white bg-surface bg-tile bg-band, border-line border-line-strong,
+     text-navy text-body text-yellow, bg-yellow bg-yellow-soft bg-navy, bg-teal bg-beige,
+     text-green text-red, font-sans, rounded-frame, shadow-card shadow-panel, ease-out.
+   The default palette, fonts, shadows, easings and animations are cleared on purpose: only
+   these exist. Tailwind's default radii (rounded-md = 6px, rounded-lg = 8px, rounded-xl = 12px,
+   rounded-full) and its spacing scale (py-15 = 60px, mb-7 = 28px, gap-7.5 = 30px) are the
+   site's own, so they stay.
+   ========================================================================== */
+
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-surface: #f8f9fb; /* subtle fill: "View All", inputs, category circles, footer bar */
+  --color-tile: #f6f7fb; /* product image tiles */
+  --color-band: #f3f4f6; /* grey band sections (the News page) */
+  --color-line: #e5e7eb; /* hairlines and borders */
+  --color-line-strong: #d1d5db; /* a slightly stronger rule */
+  --color-navy: #1c274c; /* headings, navy buttons */
+  --color-navy-dark: #131b36; /* navy button hover */
+  --color-body: #606882; /* body text */
+  --color-yellow: #f9b809; /* primary buttons, labels, the focus ring */
+  --color-yellow-dark: #e5a908; /* primary button hover */
+  --color-yellow-soft: rgb(249 184 9 / 0.1); /* tag fill */
+  --color-teal: #d8edf1; /* hero side card */
+  --color-beige: #edeae2; /* hero side card */
+  --color-green: #22ad5c;
+  --color-red: #f23030;
+
+  --font-*: initial;
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  /* The hero banner and every rounded photo */
+  --radius-frame: 10px;
+
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --text-shadow-*: initial;
+  --shadow-card: 0 1px 2px 0 rgb(166 175 195 / 0.25); /* white cards on the grey band */
+  --shadow-panel: 0 10px 15px 0 rgb(0 0 0 / 0.067); /* the phone menu panel */
+
+  --blur-*: initial;
+  --animate-*: initial;
+  --ease-*: initial;
+  --ease-out: cubic-bezier(0, 0, 0.2, 1); /* every hover: 200ms ease-out */
+}
+
+:root {
+  /* The fixed header's height (the site: 111px on phones and tablets, 161px from 1024px).
+     main reserves it at the top and anchors stop under it. nav.css sets it again if the
+     header's real height differs. */
+  --header-h: 111px;
+
+  /* Layout */
+  --container-max: 1340px; /* the site's c31-container, padding included */
+  --container-pad: 20px; /* 32px from 768px */
+  --section-y: 60px; /* section padding top and bottom (py-15), at every width */
+  --band-y: 80px; /* grey band padding top and bottom (py-20, the News page) */
+  --head-gap: 28px; /* heading row to content (mb-7) */
+
+  /* Hairlines: #E5E7EB on white, white at 15% inside .on-dark */
+  --rule-color: var(--color-line);
+
+  /* Hover and focus */
+  --dur: 200ms;
+}
+
+@media (width >= 48rem) {
+  :root {
+    --container-pad: 32px;
+  }
+}
+
+@media (width >= 64rem) {
+  :root {
+    --header-h: 161px;
+  }
+}

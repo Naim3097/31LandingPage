@@ -1,166 +1,254 @@
-# 31 Cafe and Collectibles — Launch Day landing page
+# 31 Collectibles Official Launch: landing page
 
-Single-page, mobile-first landing page for the 12.12.2026 launch, built from
-`../31_cafe_collectibles_landing_page_master_prompt.md`.
+One page for the **31 Collectibles Official Launch**, Saturday 12 December 2026, 10am to 10pm
+(Malaysia time), at Level 1, Menara 8trium, Bandar Sri Damansara, 52200 Kuala Lumpur.
 
-**Scope of this build:** the public landing page and the full visitor RSVP journey
-(form → confirmation → QR pass). The backend and admin dashboard (brief §8–9) are
-**not built yet**. The RSVP form runs in *preview mode* until they are (see below).
+The page is **awareness only**: it tells people what is on and how to get there. There is no
+RSVP, registration, ticket, sign-up, form or lucky draw anywhere on it. People just walk in.
 
-Stack: Next.js 16 (App Router, static output) · React 19 · Tailwind CSS 4 · `qrcode`.
-Deploys to Vercel as-is.
+It is presented in the UI language of the main website, **31collectibles.com**, so it reads as
+part of that site: the same header and footer, the same container, type, colours, buttons, cards
+and image tiles (see [Design](#design)). The words, photos, renders, the film and the big figures
+(12.12, RM279 and RM299, 50 and 10 units, 21 winners, the prize ledger) are the approved ones.
+
+Two client revisions from 4 December still hold: Discover shows its six products on one even grid
+(`ProductGrid.tsx`), and the closing "12.12" in Find us is shown whole.
+
+Stack: Next.js 16.5 (App Router, `cacheComponents`, Turbopack), React 19.3, Tailwind CSS 4.3
+(tokens in CSS, `@theme`). The page prerenders as static HTML. No JS libraries: one small client
+island (`MotionDirector`) plus the film player and the clock. One font, Figtree, through
+`next/font`.
 
 ## Run it
 
 ```bash
 npm install
-npm run dev      # http://localhost:3000
-npm run build    # production build (the page prerenders as static HTML)
-npm run lint
+npm run dev          # http://localhost:3000
+npx tsc --noEmit     # types
+npm run lint         # eslint, including the React Compiler rules
+npm run build        # production build (the page prerenders as static HTML)
+npm start            # serve the production build
 ```
 
-## Where things live
+Before changing framework code, read `AGENTS.md`: this Next.js version differs from older
+releases, and its own guides are in `node_modules/next/dist/docs/`. `next dev` keeps its state in
+`.next/dev` and `next build` writes `.next`, so a build does not disturb a running dev server.
 
-| What | File |
+| Environment variable | What it does |
 | --- | --- |
-| Event name, date, tagline, venue, socials, lucky draw note | `src/content/event.ts` |
-| Launch-day deals (prices, units) | `src/content/promotions.ts` |
-| Activities, prizes, how to join | `src/content/activities.ts` |
-| Post-launch promos, Collect 'Em All steps, café intro | `src/content/upcoming.ts` |
-| Every photo and video slot (one place to add visuals) | `src/content/assets.ts` |
-| Page sections | `src/components/sections/*`, `src/components/hero/*` |
-| RSVP form, pass, QR | `src/components/rsvp/*` |
-| RSVP data layer (demo + live adapters, validation) | `src/lib/rsvp/*` |
-| Type scale, colours, buttons, cards | `src/app/globals.css`, `src/app/layout.tsx` |
+| `NEXT_PUBLIC_SITE_URL` | The live URL, e.g. `https://launch.31collectibles.com`. Sets `metadataBase`, so the share image and the JSON-LD image are absolute URLs. Set it in production (without it the build warns and the JSON-LD image stays relative). |
+| `VERCEL_ENV` | Vercel sets it. `production` makes the Space section run `noPhoto` until 31's own photos are in (see below). Read at build time. **Not on Vercel? Set `VERCEL_ENV=production` for the production build**, or the live page shows the stock stand-ins. |
 
-Page order: hero → launch-day deals → activities → Collect 'Em All → the café → RSVP → after launch day.
+## Design
 
-**Design rules** (keep these when editing): text uses only the type styles in
-`globals.css` (`type-display`, `type-h2`, `type-h3`, `type-figure`, `type-lead`,
-`type-small`, `type-label`). Yellow is reserved for calls to action and key figures.
-No eyebrow labels above headings, no icons in buttons, no pill badges. Cards in the same
-row are equal height (activity cards use CSS subgrid).
+The main website is the only reference. Values were measured from the live site (Edge, December
+2026); where the site and the written brief differed, the site won.
 
-Unconfirmed details are left empty in the content files (`null` / empty list) and the
-page hides or softens them automatically. Nothing was invented: no timings, rules,
-capacities or terms.
+- **Type:** Figtree stands in for the site's licensed Euclid Circular A (weights 400 to 700). Body
+  16/24 in `#606882`, headings navy `#1C274C`: section h2 28/40 600 (20/28 below 1280px), card and
+  block titles 18 to 20px 500, product names 16/24 500. No uppercase, letter-spacing or italics.
+  Scale: `src/styles/type.css` (`type-h1` … `type-small`, `type-figure` for the big numbers).
+- **Colour:** white page; `#F8F9FB` subtle fills (the "View All" style button, the Intro circles,
+  the coda card, the footer bar); `#F6F7FB` product image tiles; `#F3F4F6` for the one grey band
+  (Activities, as the site's News page); `#E5E7EB` hairlines. Yellow `#F9B809` for primary
+  buttons (white text), labels and the focus ring; the hero cards in the site's teal `#D8EDF1` and
+  beige `#EDEAE2`. Tokens: `src/styles/tokens.css`.
+- **Layout:** the site's container (1340px wide including its padding, 32px from 768px, 20px on
+  phones). Sections are 60px top and bottom, the grey band 80px; the h2 row has an optional action
+  on the right (Discover's "Shop online", as the site's "View All"), 28px above the content.
+  `src/styles/layout.css` and `ui/SectionHead.tsx`.
+- **Components** (`src/styles/ui.css`, `src/components/ui/`): yellow, navy and "View All" style
+  buttons (radius 6px, 48px and 44px tall), the hero's pill buttons, the product tile, the News
+  card (Activities), the set tag ("Launch day only"), rounded photo frames (10px), hairline rows,
+  figures and static tally ticks.
+- **Header and footer:** the site's white fixed header (logo row, then the text nav with Explore
+  Products at the right; a plain menu panel on phones and tablets) and its four-column footer with
+  the `#F8F9FB` bottom bar.
+- **Logo:** `Logo.tsx` is an outlined SVG wordmark drawn to the size and weight of the logo on the
+  site (140px wide, words in black, "31" and "&" in yellow) until 31's own file is set (see
+  Other assets).
+- **Motion:** none on scroll, as on the site. Only colour hovers (200ms) and the hero film, with its
+  Pause control.
 
-## Swapping in real assets
+## What is where
 
-**Photos (café, products, prizes).** Every image on the page is a slot in
-`src/content/assets.ts`. Until a photo is added, the slot shows a dashed frame saying what
-belongs there (e.g. "Café photo: drinks bar"). Put the photo in `public/` (any size
-JPG/PNG/WebP) and set that slot's `src`. Photos are cropped to fill the slot, served as
-AVIF/WebP at the right size, and lazy-loaded. Slots:
+| Section (id) | Components | Styles |
+| --- | --- | --- |
+| Header and menu panel | `src/components/nav/` | `src/styles/sections/nav.css` |
+| Hero (`#top`) | `src/components/cover/` | `cover.css` |
+| Intro (`#intro`) | `src/components/intro/` | `intro.css` |
+| Space (`#space`) | `src/components/space/` | `space.css` |
+| Discover (`#discover`) | `src/components/discover/` | `discover.css` |
+| Offers (`#offers`) | `src/components/offers/` | `offers.css` |
+| Activities (`#activities`) | `src/components/activities/` | `activities.css` |
+| Prizes (`#prizes`) | `src/components/prizes/` | `prizes.css` |
+| Find us (`#find-us`) | `src/components/event/` | `event.css` |
+| Footer | `src/components/footer/` | `footer.css` |
 
-- Deals: 30th Celebration ETB, Delta ETB, singles display, food and drinks (4:3)
-- Activities: one photo per activity (16:10)
-- Collect 'Em All: the special drinks or the stamp card (4:5)
-- The café: one wide shot plus drinks bar, product wall, singles showcase, seating
+Shared pieces: `src/app/layout.tsx` (the font, metadata, JSON-LD, the inline head script),
+`src/app/page.tsx` (section order), `src/styles/` (tokens, base, type scale, layout, components,
+phases), `src/components/ui/` (Button, SectionHead, Figure, Tally, Rule, Render, RichText),
+`PhotoSlot.tsx`, `Logo.tsx` (the wordmark), `time/EventClock.tsx` and
+`motion/MotionDirector.tsx` (the phase clock and the menu's link handling).
 
-**Hero video.** The hero currently has no footage and shows a typographic layout. To add a
-clip (real café footage is best; a commercially licensed stock clip works as a stand-in),
-export two crops and a poster frame:
+## Where the words live
+
+Every visible word comes from a file in `src/content/`. Components never hold copy, so edit the
+content file and the page follows. Apostrophes are typographic (’) on purpose.
+
+| Words | File |
+| --- | --- |
+| Page title, meta description (and its after-the-launch version), share image alt | `src/content/meta.ts` |
+| Event facts: name, date, hours, venue, address parts, Google Maps, Waze, website, Instagram, TikTok, calendar link, `launchOver` | `src/content/event.ts` |
+| Skip link, header nav labels, Menu, Explore Products, wordmark label, desktop running line | `src/content/nav.ts` |
+| Menu panel: the seven entries, Close, foot lines and buttons | `src/content/contents.ts` |
+| Hero: label, date, h1, cover lines (and after version), side card titles, buttons, film Pause/Play; the time-aware lines for the hero meta and the Find us standfirst (`clock`) | `src/content/cover.ts` |
+| Intro: headline, lead, paragraph, the five items | `src/content/intro.ts` |
+| Space: headline, body, café line | `src/content/space.ts` |
+| Discover: headline, Shop online, lead, the six product names, closing, pull line | `src/content/discover.ts` |
+| Offers: headline, sub, tag, both offers (prices, savings, details, units, feet), closing | `src/content/offers.ts` |
+| Activities: sub, the five listings, lot table, prizes, take-part lines | `src/content/activities.ts` |
+| Prizes: sub, ledger rows, lots, footnote, coda | `src/content/prizes.ts` |
+| Find us: headline, details, buttons, recap, closing figure | `src/content/backcover.ts` |
+| Footer: column headings, event line, address, links, fine print, Back to top | `src/content/colophon.ts` |
+| Alt text, captions, image flags | `src/content/assets.ts` |
+| Calendar file (the "Add to calendar" link) | `public/launch.ics` |
+
+Headlines wrap on their own, as on the site. If you change a line of copy, check it at 320, 360
+and 390px wide.
+
+Rules the copy keeps (spec section 5): numerals everywhere except headlines; no em dashes; no
+hype words; no auction words (lot, bid, hammer) near the offers; no "exclusive", "free",
+"contests", "while units last" or per-customer limits; never instagram.com/31collectibles
+(without the dot), which is an unrelated account. Never add timings, rules, prizes or contents
+that 31 has not confirmed.
+
+## Time-aware text and the after state
+
+Malaysia time (`Asia/Kuala_Lumpur`), whatever the visitor's own time zone.
+
+- An inline script in `<head>` sets `html[data-phase]` before the first paint: `before`, `today`
+  (12 Dec, midnight to 10am), `open` (10am to 10pm) or `after` (from 10pm on 12 December).
+  `MotionDirector` switches it live at each boundary. CSS classes `.when-before`, `.when-today`,
+  `.when-open`, `.when-after` and `.until-after` show the right version of a line with no layout
+  shift. Without JS the page shows the `before` state.
+- `EventClock` writes the hero's meta line and the Find us standfirst ("Doors open in 8 days.",
+  "Doors open tomorrow at 10am.", and so on).
+- From 10pm on 12 December the page stops selling the deal: the Offers section, the header's
+  Offers link and the menu's Offers entry disappear, the hero's side cards go (the banner takes
+  the full width), the cover line and the hero buttons switch to their after versions, and the
+  recap and "Add to calendar" (Find us and the footer) go.
+- **On Sunday 13 December set `launchOver: true` in `src/content/event.ts` and redeploy.** The
+  server then renders the after state too, so visitors without JS, search engines and link
+  previews see it, and the meta description switches to `meta.descriptionAfter`.
+
+## Swapping in 31's own photos and footage
+
+Every image is a slot in `src/content/assets.ts`:
+
+```ts
+{ src, desktopSrc?, alt, desktopAlt?, aspect: { phone, desktop? }, focal: { phone, desktop? }, caption?, standIn }
+```
+
+1. Put the file in `public/media/...` (any JPG; it is served as AVIF/WebP at the right size).
+2. Set `src` (and `desktopSrc` if the desktop crop is a different file), and write `alt` from what
+   the photo shows.
+3. Set `standIn: false`. A `caption` renders only then: write it from what the photo shows and
+   have 31 approve it. Stand-ins are never captioned or described as 31's.
+4. Keep `aspect` as it is. Most frames on the page now set their own shape (the Intro circles, the
+   Space grid, the Discover banner, the 3:2 Activities photos), so use `focal` (an
+   `object-position`, e.g. `"44% 46%"`) to keep the subject in frame.
+
+The current photos share one grade: lifted blacks, teal-navy shadows, warm gold highlights, 10 to
+20% less saturation. Grade 31's photos the same way so they sit with the rest. Product renders are
+never graded or mirrored.
+
+**The Space section** has three modes (`space.mode`, decided in `assets.ts`):
+
+| Mode | When | What shows |
+| --- | --- | --- |
+| `real` | as soon as `spaceReal` is set | 31's photos in all four slots, with captions |
+| `noPhoto` | production (`VERCEL_ENV=production`) until then | headline, body and one full-width rounded photo (fingertips on yellow sleeves) |
+| `standIn` | local and preview deployments only | stock photos with no captions, for client review. Production never runs it |
+
+To go `real`, fill `spaceReal` in `assets.ts` with four slots: the main room (the large photo
+on the left from 768px), the display wall or cases and the counter (the two small photos side by
+side), and the café bar (the photo above the café line).
+
+**The cover film** is `heroMedia` in `assets.ts`: a portrait and a landscape version, each with
+an AV1 WebM, an H.264 MP4 and a poster (frame 0 as PNG). Replace the files in
+`public/media/hero/` (same names) and nothing else changes. What the page expects:
+
+- 14s loop at 24fps, no audio. Portrait 720x1280 (WebM 1.0MB or less, MP4 1.2MB or less),
+  landscape 1280x720 (1.1MB / 1.3MB). Export clean, without grain.
+- The banner crops the film from its centre (`object-fit: cover`): the landscape version at 3:2
+  to 16:10 from 480px wide (a little off the sides), the portrait version at 4:5 below 480px (the
+  middle 70% of its height). The copy sits on the left of the banner over a dark left-to-right
+  gradient, so keep the landscape version's subjects right of centre (about x 55 to 85%). On
+  phones the copy covers the whole banner, so keep the portrait version calm and dark.
+- Encodes, for example:
 
 ```bash
-# landscape 16:9 (desktop/tablet)
-ffmpeg -i stock.mp4 -t 10 -vf "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720" -an -c:v libx264 -crf 27 -preset slow -pix_fmt yuv420p -movflags +faststart hero-landscape.mp4
-ffmpeg -i stock.mp4 -t 10 -vf "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720" -an -c:v libvpx-vp9 -crf 40 -b:v 0 -row-mt 1 hero-landscape.webm
-# portrait 9:16 (phones) — adjust the crop x-offset to keep the subject in frame
-ffmpeg -i stock.mp4 -t 10 -vf "scale=-2:1280,crop=720:1280" -an -c:v libx264 -crf 27 -preset slow -pix_fmt yuv420p -movflags +faststart hero-portrait.mp4
-ffmpeg -i stock.mp4 -t 10 -vf "scale=-2:1280,crop=720:1280" -an -c:v libvpx-vp9 -crf 40 -b:v 0 -row-mt 1 hero-portrait.webm
-# posters = first frame of each crop (shown instantly, and to reduced-motion users)
-ffmpeg -i hero-landscape.mp4 -frames:v 1 -c:v libwebp -quality 75 hero-landscape-poster.webp
-ffmpeg -i hero-portrait.mp4 -frames:v 1 -c:v libwebp -quality 75 hero-portrait-poster.webp
+ffmpeg -i master-portrait.mov -an -vf "fps=24,scale=720:1280" -c:v libx264 -profile:v high -crf 27 -preset slow -pix_fmt yuv420p -movflags +faststart film-portrait.mp4
+ffmpeg -i master-portrait.mov -an -vf "fps=24,scale=720:1280" -c:v libsvtav1 -crf 40 -preset 6 -pix_fmt yuv420p film-portrait.webm
+ffmpeg -i film-portrait.mp4 -frames:v 1 poster-portrait.png
 ```
 
-Put the files in `public/media/hero/` and fill in `heroMedia` in `src/content/assets.ts`
-(the commented example there matches these file names). Aim for 8–15 seconds, no audio,
-≤1.5 MB per file. For stock footage, check the licence allows use in paid ads: clips that
-show recognisable Pokémon or other branded products are often "editorial use only".
+  (the same for landscape at 1280x720). The film loads after the page, never for reduced motion,
+  Save-Data or 2G, pauses off screen, and has a Pause control.
 
-How the video behaves: the poster paints first; the video is attached only once the
-browser is idle, picks the portrait or landscape crop, never loads for
-reduced-motion or Data Saver users, pauses off-screen, and has a pause button.
+Replace hero shot 3 and the Live Bidding photo first: both show Yu-Gi-Oh cards, a game 31 does
+not list. The Find us backdrop also shows another game's cards, but it is blurred to texture.
 
-**Logo.** Set `brandLogo` in `src/content/assets.ts` to a light (dark-background) version
-of the logo. Until then a text wordmark in the brand colours is used.
+**Other assets**
 
-**Social share image.** `public/og/launch-day.jpg` (1200×630). Set `NEXT_PUBLIC_SITE_URL`
-to the live URL so share previews resolve absolute links (Vercel sets this automatically).
+- Logo: set `brandLogo` in `assets.ts` to 31's official logo file (the one in the main site's
+  header: black words on white) to replace the SVG wordmark in `Logo.tsx`. It shows at the same
+  width (140px; the header uses the site's 154px on phones and 172px on tablets).
+- Share image: `public/og/launch.jpg`, 1200x630, under 150KB: the film's poster under the hero
+  banner's gradient, with the wordmark, "Official Launch", the h1, 12.12 2026 and the address in
+  Figtree, as on the hero.
+- Favicon: `src/app/icon.svg`, the yellow "31" on a clear background, as the site's.
+- Product renders (`renders` in `assets.ts`): 31's own shop renders. Each has a `box` (the
+  product's rectangle inside the file, in pixels) that the Offers tiles and the hero cards size
+  the product by; measure it again if you swap a file.
+- No longer shown, kept in `public/media/`: `contents.jpg` (the old Contents dialog's photo) and
+  `grain.png` (the old cover grain).
 
-## RSVP: preview mode vs live
+## Flags
 
-| Env var | Default | Meaning |
-| --- | --- | --- |
-| `NEXT_PUBLIC_RSVP_MODE` | `demo` | `demo` stores RSVPs in the visitor's own browser only. `live` calls the API below. |
-| `NEXT_PUBLIC_RSVP_API_BASE` | `/api` | Base URL of the RSVP API |
-| `NEXT_PUBLIC_SITE_URL` | – | Canonical site URL for share previews |
+| Flag | File | Now | Turn it when |
+| --- | --- | --- | --- |
+| `standIn` (per slot) | `src/content/assets.ts` | `true` everywhere | that slot holds 31's own photo |
+| `illustrativePhotos` | `src/content/assets.ts` | `true` | 31's photos have replaced the stock; it removes "Some photographs are illustrative." from the footer |
+| `binderPrizeImage` | `src/content/assets.ts` | `false` | 31 confirms the Binder Appreciation prize is the 30th Celebration Binder Collection; it shows the render in the Prizes ledger |
+| `prizeTotalConfirmed` | `src/content/prizes.ts` | `false` | 31 confirms the Sip & Flip and Guess the Pokémon totals; the Prizes sub becomes "88 prizes across three activities, plus 15 lots to bid on." |
+| `launchOver` | `src/content/event.ts` | `false` | Sunday 13 December, then redeploy |
+| `space.mode` | `src/content/assets.ts` | automatic | see the Space section above |
 
-In **demo mode** the full journey works (validation, duplicate-number check, registration
-ID, QR code, saved pass, PNG pass, calendar file), but nothing reaches the 31 team, and
-the form and pass say so. **Do not run paid ads against demo mode.**
+## Open questions for 31
 
-What already works without a backend:
-- Optional, multi-select activity pre-registration; "Pre-register" buttons on activity cards tick the activity and jump to the form.
-- Lucky draw entry is automatic and shown on the pass. There is no separate sign-up.
-- The pass shows status, registration ID, QR, event, date, activities and lucky-draw eligibility. Nothing has to be downloaded: the pass is kept in the browser (several passes per device are supported). Optional extras: phone-sized PNG pass, `.ics` calendar file, share link.
-- Walk-ins are welcome throughout. RSVP is never presented as mandatory.
+These stay off the page until 31 answers:
 
-## Connecting the backend (contract for brief §8–9)
+1. 30th Celebration ETB normal price: the brief says RM399, 31's shop lists RM649. "You save
+   RM120, or 30%" depends on it.
+2. Which product "UPC Celebration" is (its official full name).
+3. Sip & Flip: how it works, and the total prize count. Guess the Pokémon total. The "88" line
+   stays off until both are confirmed.
+4. Is the Binder Appreciation prize the 30th Celebration Binder Collection shown in the render?
+   The exact name and edition of the OP-18 Box.
+5. Does 31 buy cards from walk-ins? If yes, the Intro's Trade item (`intro.ts`) can say "Buy, sell
+   or swap."
+6. 31's interior photos for the Space section (production runs `noPhoto` until then) and 31's own
+   footage (replace hero shot 3 and the Live Bidding photo first: both show Yu-Gi-Oh cards).
+7. 31's official logo file for `brandLogo` (the SVG wordmark stands in for it), and whether the
+   page may use the site's licensed face, Euclid Circular A (Figtree stands in; swap it in
+   `layout.tsx` and `--font-sans` in `tokens.css`).
 
-The page expects two endpoints. Types are in `src/lib/rsvp/types.ts`.
+Also to decide before 12 December:
 
-**`GET {API_BASE}/activities`** → `200`
-```json
-{ "activities": [ { "id": "binder-appreciation", "status": "open", "capacity": 40, "remaining": 12 } ] }
-```
-`status` is `open | full | closed`. `capacity`/`remaining` may be `null` (no cap). Full or
-closed activities are disabled in the form. Activity IDs: `live-bidding`,
-`binder-appreciation`, `sip-and-flip`, `guess-the-pokemon`.
-
-**`POST {API_BASE}/rsvp`** (header `Idempotency-Key: <uuid>`)
-```json
-{ "fullName": "Aisyah Rahman", "phone": "+60123456789", "email": "", "activityIds": ["binder-appreciation"], "company": "" }
-```
-| Response | Body |
-| --- | --- |
-| `201` | `{ "registration": { "registrationId": "31-12026-0088", "qrPayload": "<opaque token>", "fullName": "…", "activityIds": [], "luckyDrawEligible": true, "createdAt": "ISO", "emailSent": false } }` |
-| `400` | `{ "error": "VALIDATION", "fieldErrors": { "phone": "…" } }` |
-| `409` | `{ "error": "DUPLICATE", "message": "…" }` |
-| `409` | `{ "error": "ACTIVITY_FULL", "activityIds": ["…"], "message": "…" }` |
-| `429` | rate limited |
-
-Backend must-haves (from the brief, plus the security points the client can't enforce):
-- Re-validate everything server-side. The client normalises phones to `+60…`; mirror `normalizePhone()` in `src/lib/rsvp/validation.ts`.
-- Issue registration IDs server-side (`31-12026-` + zero-padded sequence) and make `qrPayload` a random, unguessable token tied to the record. Never encode personal data in the QR.
-- Duplicates: reject with `DUPLICATE` and **do not return the existing registration**, so typing someone's number never reveals their details. Staff retrieve by phone or ID in the admin dashboard instead.
-- Check activity capacity inside the same transaction as the insert, so slots can't oversell.
-- Create one lucky draw entry per successful RSVP automatically. Track attendance separately.
-- Treat a non-empty `company` field (honeypot) as a bot. Rate-limit by IP/phone. Honour `Idempotency-Key` so double taps don't create two RSVPs.
-- Keep service-role keys server-side only (Route Handlers / Server Actions). Nothing privileged ships to the browser.
-- Optional: email/WhatsApp the confirmation and set `emailSent: true`.
-
-## Venue and social accounts
-
-Set in `src/content/event.ts`, taken from 31's own listings (December 2026):
-
-- **Venue:** Level 1, Menara 8trium, Bandar Sri Damansara, 52200 Kuala Lumpur, from the
-  Google Maps listing "31 Cafe & Collectibles" (links to 31collectibles.com). "Google Maps"
-  opens that listing; "Waze" starts navigation to its coordinates (3.197978, 101.6098385).
-- **Launch-day hours:** 10am to 10pm, from the owner's "Opening Promo 12/12" post on the
-  same listing. Used on the page, the pass and the calendar file.
-- **Instagram:** [@31.collectibles](https://www.instagram.com/31.collectibles/) (with the dot).
-  `instagram.com/31collectibles` without the dot is an unrelated US account; don't link it.
-- **TikTok:** [@31collectibles](https://www.tiktok.com/@31collectibles)
-- No official Facebook page was found, so none is linked.
-
-Any mention of "Instagram" or "TikTok" in the content files is linked to these accounts
-automatically.
-
-## Still to confirm with 31
-
-- Which activities can also be joined on the day without pre-registering, plus timings, final rules and capacities
-- Final prize totals for Sip & Flip and Guess the Pokémon
-- Lucky draw T&Cs and privacy-notice wording
-- Café, product and prize photos, hero footage, and a logo version for dark backgrounds
+- After 10pm on 12 December the Activities sub still reads "All five run on 12.12. Times and
+  details to follow on @31.collectibles." It needs an after version (for example the spec's "All
+  five ran on 12.12."), added to `activities.ts` with the `.when-after` / `.until-after` classes.
+- The `standIn` photos for the Space section (previews only) include framed Yu-Gi-Oh cards. Fine
+  for layout review, but say so when 31 reviews a preview.

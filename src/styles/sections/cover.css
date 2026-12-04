@@ -1,0 +1,493 @@
+/* cover.css: the hero (#top): Cover, CoverCards, CoverFeatures, HeroVideo.
+   Owned by the hero agent. Imported after the foundation and unlayered, so it overrides the
+   shared layers; it never sets a property that a utility in the markup sets.
+
+   The layout of the main site's home hero (measured on 31collectibles.com, Dec 2026):
+   - The banner and the two side cards in a 2.1fr / 1fr grid with a 20px gap from 1024px
+     (851 x 532 and 405 x 256 at 1440). Below 1024px the banner takes the full width and the
+     cards sit side by side under it, 20px down (12px apart on phones, as the site's, 20px
+     from 768px): the banner's copy and the price cards need more room than the site's
+     768px row gives them.
+   - The banner: radius 10px, the film behind a dark left-to-right gradient, the copy on the
+     left (9.5% in from 1024px), vertically centred.
+   - The feature row: 40px under, at most 1060px wide and centred, 4 columns from 1024px.
+   - 43px under the header from 1024px, 20px below it; 20px at the bottom. */
+
+/* ---------- Section ---------- */
+
+.cover {
+  padding-block: 20px;
+}
+
+/* ---------- Grid: the banner, then the two side cards ---------- */
+
+.cover-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+
+/* ---------- The banner ---------- */
+
+.cover-banner {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  /* The column's width, always: when the row stretches it, an aspect-ratio box would otherwise
+     take its width from the stretched height and run into the cards */
+  width: 100%;
+  /* Portrait on narrow phones (it takes the portrait film, film.ts); the copy can make it taller */
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-frame);
+  overflow: clip;
+  background: var(--color-navy-dark);
+}
+
+/* Media layers, bottom to top: poster, film, gradient */
+.cover-media {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.cover-poster {
+  z-index: 0;
+}
+/* The poster and the film share one crop, so the film never shifts the picture */
+.cover-poster-img,
+.cover-film {
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+.cover-film {
+  z-index: 1;
+  opacity: 0;
+}
+.cover-film.is-shown {
+  opacity: 1;
+}
+
+/* The legibility gradient. On narrow phones the copy spans the whole banner, so it stays
+   dark across; on landscape banners it fades out towards the right. */
+.cover-scrim {
+  z-index: 2;
+  background: linear-gradient(90deg, rgb(0 0 0 / 0.72) 0%, rgb(0 0 0 / 0.5) 100%);
+}
+
+/* ---------- Copy ---------- */
+
+.cover-copy {
+  position: relative;
+  z-index: 3;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 32px 24px 32px 28px;
+}
+
+/* The site's "New Arrival" line: 12px on phones, 16px from 768px, yellow */
+.cover-label {
+  font-size: 12px;
+  line-height: 24px;
+  color: var(--color-yellow);
+}
+
+/* type-h1 sets the size; the copy column keeps it to two balanced lines. The site's margins:
+   16px under the label on phones, 24px on desktop. */
+.cover-h1 {
+  max-width: 26rem;
+  margin-top: 16px;
+  text-wrap: balance;
+}
+
+/* The impactful date: "12.12" with "2026" beside it, cap tops aligned. Both are trimmed to
+   cap height and baseline, so the row is exactly the cap height of "12.12" tall. */
+.cover-date {
+  --date: clamp(56px, 18vw, 72px);
+  --date-gap: 24px;
+  display: flex;
+  align-items: flex-start;
+  gap: calc(var(--date) * 0.07);
+  margin-top: var(--date-gap);
+  color: var(--color-white);
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: lining-nums;
+  white-space: nowrap;
+}
+.cover-date > span {
+  display: block;
+  text-box: trim-both cap alphabetic;
+}
+.cover-date-day {
+  font-size: var(--date);
+}
+.cover-date-year {
+  font-size: calc(var(--date) * 0.3);
+}
+/* Without text-box: at line-height 1 Figtree's cap top sits .13em under the box top and the
+   box ends .15em under the baseline (ascent .95, descent .25, figures .72 tall). */
+@supports not (text-box: trim-both cap alphabetic) {
+  .cover-date {
+    margin-top: calc(var(--date-gap) - var(--date) * 0.13);
+    margin-bottom: calc(var(--date) * -0.15);
+  }
+  .cover-date-year {
+    margin-top: calc(var(--date) * 0.091);
+  }
+}
+
+/* The cover line (white) and the EventClock meta line (the site's grey sub line, #D1D5DB) */
+.cover-line {
+  margin-top: 20px;
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 500;
+  color: var(--color-white);
+}
+.cover-meta {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 21px;
+  color: #d1d5db;
+  text-wrap: balance;
+}
+
+/* Breaks only between phrases (CoverFeatures <Phrases>): after a comma or a full stop */
+.cover-phrase {
+  white-space: nowrap;
+}
+
+/* The site's pill: 44px on phones (10px 23px), 48px from 768px (ui.css .btn-pill), 22px under
+   the copy on phones and 38px from 768px */
+.cover-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+.cover-actions .btn {
+  min-height: 44px;
+  padding: 9px 22px;
+}
+
+/* ---------- Film control (rendered by HeroVideo once the film plays) ----------
+   A small dark pill, legible on every frame: top right on phones (the buttons fill the
+   bottom row), bottom right from 768px. 32px tall, with a 44px hit area. */
+.cover-film-toggle {
+  position: absolute;
+  z-index: 4;
+  top: 14px;
+  right: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 9999px;
+  background: rgb(0 0 0 / 0.45);
+  color: var(--color-white);
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--dur) var(--ease-out);
+}
+.cover-film-toggle::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+}
+@media (hover: hover) {
+  .cover-film-toggle:hover {
+    background: rgb(0 0 0 / 0.7);
+  }
+}
+
+/* ---------- Side cards (CoverCards) ----------
+   The site's hero cards: pale teal and beige, radius 10px, the title in 600 #606882, the
+   render contained. Each card is a size container: narrow cards (under 228px of content,
+   phones) stack the title, the price and the render; wider ones put the render on the right,
+   with the title at the top and the price at the foot of the text column. The title is
+   sized to the card so "30th Celebration ETB." never breaks into three lines: its longest
+   line ("30th Celebration") is 7.72em, and the text column is the card's content width
+   (100cqi) less the render and the 10px gap. */
+.cover-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.cover-card {
+  container-type: inline-size;
+  display: flex;
+  padding: 16px;
+  border-radius: var(--radius-frame);
+  overflow: clip;
+  color: var(--color-body);
+}
+
+.cover-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+
+.cover-card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Stacked: the whole content width, 17px (the site's phone size) down to 15px at 360px */
+.cover-card-title {
+  font-size: clamp(15px, 12.7cqi, 17px);
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.cover-card-price {
+  font-size: 24px;
+  color: var(--color-navy);
+}
+
+/* --render-scale (CoverCards) trims the canvas's transparent margin, so both products fill
+   90% of the image column; the card clips nothing it shows */
+.cover-card-render {
+  align-self: center;
+  width: min(100%, 128px);
+  height: auto;
+  margin-top: auto;
+  scale: var(--render-scale, 1);
+}
+
+@container (width >= 228px) {
+  .cover-card-body {
+    flex-direction: row;
+    align-items: center;
+  }
+  .cover-card-text {
+    flex: 1;
+    align-self: stretch;
+    justify-content: space-between;
+    min-width: 0;
+  }
+  /* Render 40%: text column 60cqi - 10px, so at most 7.7cqi - 1.3px */
+  .cover-card-title {
+    font-size: clamp(16px, 7.7cqi - 1.5px, 23px);
+  }
+  .cover-card-price {
+    font-size: clamp(24px, 9cqi, 32px);
+  }
+  .cover-card-render {
+    flex: none;
+    width: 40%;
+    max-height: 210px;
+    margin-top: 0;
+    object-fit: contain;
+  }
+}
+/* Wide cards (the desktop column from about 1280px): the site's 45% image, the site's 23px
+   title (text column 55cqi - 10px, so at most 7.1cqi - 1.3px) */
+@container (width >= 330px) {
+  .cover-card-title {
+    font-size: min(23px, 7.1cqi - 1.5px);
+  }
+  .cover-card-render {
+    width: 45%;
+  }
+}
+
+/* ---------- Feature row (CoverFeatures) ----------
+   The site's row: 40px icons in navy, 16px to the text, title 18/28 500 navy, line 14/20.
+   One column on phones (the facts are longer than the site's lines), two from 480px, four
+   from 1024px; 30px apart, 50px across from 1280px. The facts run to one or two lines, so
+   the items align at the top (the site's all run to two and centre): the titles share a
+   line, and each icon sits centred on its title and first line (28 + 20 = 48px). */
+.cover-features {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px 30px;
+  max-width: 1060px;
+  margin: 40px auto 0;
+}
+
+.cover-feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.cover-feature-icon {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  margin-top: 4px;
+  color: var(--color-navy);
+}
+
+.cover-feature-text {
+  min-width: 0;
+}
+
+/* ---------- 360px: the two side cards side by side ---------- */
+
+@media (width >= 22.5rem) {
+  .cover-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* Up to 479px the cards are narrow and stacked, and only the first title wraps: both keep two
+   lines for it, so the prices and the renders line up across the row */
+@media (22.5rem <= width < 30rem) {
+  .cover-card-title {
+    min-height: 2.8em;
+  }
+}
+
+/* ---------- 480px: landscape banner (the landscape film), two feature columns ---------- */
+
+@media (width >= 30rem) {
+  .cover-banner {
+    aspect-ratio: 3 / 2;
+  }
+  /* The copy ends within about 400px of the banner's left edge at every width (its inset plus
+     the 309px meta line, or the 120px date), so the gradient holds its strength to there and
+     fades over the rest of the banner, whatever its width */
+  .cover-scrim {
+    background: linear-gradient(
+      90deg,
+      rgb(0 0 0 / 0.72) 0px,
+      rgb(0 0 0 / 0.6) 400px,
+      rgb(0 0 0 / 0.1) 100%
+    );
+  }
+  .cover-features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+  }
+}
+
+/* ---------- 768px ---------- */
+
+@media (width >= 48rem) {
+  .cover-banner {
+    aspect-ratio: 16 / 10;
+  }
+  .cover-copy {
+    padding: 48px 7.5%;
+  }
+  .cover-label {
+    font-size: 16px;
+  }
+  .cover-h1 {
+    margin-top: 20px;
+  }
+  .cover-date {
+    --date: 96px;
+    --date-gap: 28px;
+  }
+  .cover-line {
+    margin-top: 28px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+  .cover-actions {
+    margin-top: 38px;
+  }
+  .cover-actions .btn {
+    min-height: 48px;
+    padding: 11px 34px;
+  }
+  .cover-film-toggle {
+    top: auto;
+    bottom: 16px;
+    right: 16px;
+  }
+  .cover-cards {
+    gap: 20px;
+  }
+  .cover-card {
+    padding: 20px;
+  }
+}
+
+/* ---------- 1024px: the banner and the cards side by side ---------- */
+
+@media (width >= 64rem) {
+  .cover {
+    padding-top: 43px;
+  }
+  .cover-grid {
+    grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr);
+  }
+  /* The site's slide ratio. No min-height: an explicit one would switch off the content-based
+     minimum of an aspect-ratio box, and the copy is always taller than the site's 390px. */
+  .cover-banner {
+    align-self: stretch;
+    aspect-ratio: 758 / 474;
+  }
+  /* The site's 9.5% inset (60px at 1024px, 81px at 1440px), held there on the wider banner
+     of the after state */
+  .cover-copy {
+    padding: 40px 40px 40px clamp(60px, 9.5%, 81px);
+  }
+  .cover-h1 {
+    margin-top: 24px;
+  }
+  .cover-cards {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+  }
+  .cover-features {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ---------- 1100px (the site's own step): card padding 24px 28px ---------- */
+
+@media (width >= 68.75rem) {
+  .cover-card {
+    padding: 24px 28px;
+  }
+}
+
+/* ---------- 1280px ---------- */
+
+@media (width >= 80rem) {
+  .cover-date {
+    --date: 120px;
+  }
+  .cover-features {
+    column-gap: 50px;
+  }
+}
+
+/* ---------- After the launch ----------
+   The side cards hide with the Offers section (.until-after), so the banner takes the whole
+   row, at the height it had beside them. */
+html[data-phase="after"] .cover-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (width >= 64rem) {
+  html[data-phase="after"] .cover-banner {
+    aspect-ratio: 1276 / 536;
+  }
+}
+
+/* ---------- Motion: only the film replacing its poster ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .cover-film {
+    transition: opacity 400ms var(--ease-out);
+  }
+}

@@ -1,0 +1,75 @@
+/* intro.css: Intro (#intro) in the site's language (brief section 3).
+   Owned by the intro + space agent. Imported after the foundation (unlayered), so it overrides
+   the shared layers.
+
+   A standard section (.section, .container, SectionHead) with the site's Browse by Category top
+   padding (30px, pt-7.5 in Intro.tsx: on the site that section follows the hero the same way):
+   the h2, the lead 8px under it (.section-sub), the second paragraph 16px under the lead, then
+   28px down (the heading row's gap) the five items in the site's Browse by Category pattern,
+   measured on 31collectibles.com: 130px circles on #F8F9FB, the label (16/24 500 navy) 16px
+   under the circle. Here the circle holds the item's photo (object-fit: cover) and the item's
+   line sits under its label. */
+
+.intro-body {
+  margin-top: 16px;
+}
+
+/* ---------- The five items ----------
+   Phone (<640): three to a row with 12px between them, 96px circles; the last two centred
+   under the first three. Tablet (640-1023): the same 3 + 2 with the site's 130px circles and
+   20px gaps. Desktop (1024+): one row of five across the container. */
+
+.intro-items {
+  --intro-cols: 3;
+  --intro-gap: 12px;
+  --intro-circle: 96px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: var(--intro-gap);
+  row-gap: 36px;
+}
+
+.intro-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: calc((100% - (var(--intro-cols) - 1) * var(--intro-gap)) / var(--intro-cols));
+  text-align: center;
+}
+
+/* The circle: the slot is square here (its card-shaped 63:88 photo is cropped round at the
+   slot's focal point). It never grows wider than its column, so nothing overflows at 320px. */
+.intro-circle {
+  width: min(var(--intro-circle), 100%);
+  aspect-ratio: 1 / 1;
+  border-radius: 9999px;
+  background: var(--color-surface);
+}
+
+.intro-label {
+  margin-top: 16px;
+}
+
+.intro-line {
+  margin-top: 4px;
+  text-wrap: balance;
+}
+
+/* A sentence moves to the next line whole; one longer than the column still wraps inside itself */
+.intro-sentence {
+  display: inline-block;
+}
+
+@media (width >= 40rem) {
+  .intro-items {
+    --intro-gap: 20px;
+    --intro-circle: 130px;
+  }
+}
+
+@media (width >= 64rem) {
+  .intro-items {
+    --intro-cols: 5;
+  }
+}

@@ -1,0 +1,74 @@
+/* ==========================================================================
+   Base: the site's page defaults (white page, Figtree 16/24 in #606882, navy headings),
+   the fixed header's offset, anchors, focus, reduced-motion backstop.
+   ========================================================================== */
+
+@layer base {
+  html {
+    background: var(--color-white);
+    color: var(--color-body);
+    font-family: var(--font-sans);
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    /* In-page links stop under the fixed header */
+    scroll-padding-top: var(--header-h);
+  }
+
+  body {
+    background: var(--color-white);
+    color: var(--color-body);
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* The header is position: fixed (as on the site), so the page starts under it.
+     overflow-x: clip (never hidden: it would break sticky) stops anything wider than the
+     viewport from adding a horizontal scroll. */
+  main {
+    padding-top: var(--header-h);
+    overflow-x: clip;
+  }
+
+  /* Headings are navy, body text #606882. Zero specificity, so any class can recolour them. */
+  :where(h1, h2, h3, h4, h5, h6) {
+    color: var(--color-navy);
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* Programmatic focus targets (headings reached from the menu) show no ring on mouse use */
+  [tabindex="-1"]:focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  /* The site's focus ring: 2px yellow, 4px out. It follows each element's radius. */
+  :focus-visible {
+    outline: 2px solid var(--color-yellow);
+    outline-offset: 4px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  /* Global backstop: hovers keep their colour change, without the fade */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}

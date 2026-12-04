@@ -1,0 +1,71 @@
+/* ==========================================================================
+   Layout: the site's container, section rhythm and heading row.
+
+   <section id="offers" aria-labelledby="offers-title" class="section">       60px top and bottom
+     <div class="container">                                                  1340px, 20px / 32px padding
+       <div class="section-head"> h2 left, optional action right </div>       28px to the content
+       ...
+   <section class="section-band"> is the grey band (#F3F4F6, 80px top and bottom).
+   ========================================================================== */
+
+/* The site's c31-container: max-width 1340px including its padding (content 1276px at 1440),
+   centred; padding 20px, 32px from 768px. It extends Tailwind's own `container` utility, so
+   every breakpoint's max-width is restated: whatever order the nested rules end up in, the
+   built-in breakpoint widths never win. */
+@utility container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+  @media (width >= 40rem) {
+    max-width: var(--container-max);
+  }
+  @media (width >= 48rem) {
+    max-width: var(--container-max);
+  }
+  @media (width >= 64rem) {
+    max-width: var(--container-max);
+  }
+  @media (width >= 80rem) {
+    max-width: var(--container-max);
+  }
+  @media (width >= 96rem) {
+    max-width: var(--container-max);
+  }
+}
+
+@layer components {
+  /* A standard section: 60px top and bottom at every width (the site's py-15) */
+  .section {
+    padding-block: var(--section-y);
+  }
+
+  /* The grey band (the News page): #F3F4F6, 80px top and bottom. White cards sit on it. */
+  .section-band {
+    padding-block: var(--band-y);
+    background: var(--color-band);
+  }
+
+  /* The heading row: h2 left, an optional action (a "View All" button) right, centred on one
+     line, 28px above the content. The heading wraps inside its own column; the action never
+     wraps. A sub line can sit under the h2 inside .section-head-text. */
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: var(--head-gap);
+  }
+  .section-head-text {
+    min-width: 0;
+  }
+  .section-head-action {
+    flex: none;
+  }
+
+  /* The line under a section h2: body text, 8px under it, about 640px wide */
+  .section-sub {
+    margin-top: 8px;
+    max-width: 40rem;
+  }
+}

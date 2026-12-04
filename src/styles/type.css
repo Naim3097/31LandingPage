@@ -1,0 +1,92 @@
+/* ==========================================================================
+   Type scale: Figtree (the free stand-in for the site's Euclid Circular A), measured from
+   31collectibles.com. No uppercase, no letter-spacing, no italics, no serif.
+   Each utility sets size, line height and weight only. Colour comes from the base styles
+   (headings navy, text #606882) or a text-* utility (text-white on dark panels).
+   Breakpoints are the site's own: sm 640, md 768, xl 1280.
+   ========================================================================== */
+
+/* Page and hero h1: 27/32.4 phone, 30/42 from 768px, 38/53.2 from 1280px */
+@utility type-h1 {
+  font-size: 27px;
+  line-height: 1.2;
+  font-weight: 600;
+  @media (width >= 48rem) {
+    font-size: 30px;
+    line-height: 1.4;
+  }
+  @media (width >= 80rem) {
+    font-size: 38px;
+    line-height: 1.4;
+  }
+}
+
+/* Section h2: 20/28 below 1280px, 28/40 from 1280px */
+@utility type-h2 {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+  @media (width >= 80rem) {
+    font-size: 28px;
+    line-height: 40px;
+  }
+}
+
+/* Feature and block h3: 18/28 500 */
+@utility type-h3 {
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 500;
+}
+
+/* Card titles (the News page's blog cards): 18/24.75 phone, 20/28 from 640px, 500 */
+@utility type-card-title {
+  font-size: 18px;
+  line-height: 1.375;
+  font-weight: 500;
+  @media (width >= 40rem) {
+    font-size: 20px;
+    line-height: 28px;
+  }
+}
+
+/* Product titles under a tile: 16/24 500 */
+@utility type-title {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+}
+
+/* Body: 16/24 400 */
+@utility type-body {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+}
+
+/* Small: 14/20 400 (feature lines, "Available", notes) */
+@utility type-small {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+}
+
+/* Caption and meta: 12.8/20 400 (the footer bar, fine print) */
+@utility type-caption {
+  font-size: 0.8rem;
+  line-height: 20px;
+  font-weight: 400;
+}
+
+/* The impactful numbers ("12.12", RM279, 50, 21, the ledger): Figtree 600, lining figures,
+   line height 1. Size and colour are set where it is used. */
+@utility type-figure {
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: lining-nums;
+}
+
+/* Reading measure for body copy (about 640px) */
+@utility measure {
+  max-width: 40rem;
+}

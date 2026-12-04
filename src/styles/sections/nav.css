@@ -1,0 +1,226 @@
+/* nav.css: SiteHeader and MenuPanel, in the header language of 31collectibles.com (measured
+   from the live site, Dec 2026). Owned by the nav + footer agent. Imported after the shared
+   layers (unlayered), so it overrides them.
+
+   No motion: the panel opens and closes at once, as the site's does; hovers are the shared
+   200ms colour changes. */
+
+/* ==========================================================================
+   Header: white, fixed, no shadow, never hides.
+   Row 1 64px (90px from 1024px) + row 2 47px (71px from 1024px, its 1px #EEEEEE hairlines
+   included) = --header-h: 111px / 161px (tokens.css). Text is the site's 14/24 #606882.
+   ========================================================================== */
+
+.site-header {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  z-index: 50;
+  background: var(--color-white);
+  color: var(--color-body);
+  font-size: 14px;
+  line-height: 24px;
+}
+
+/* ---------- Row 1: the wordmark left, the actions right ---------- */
+.header-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 64px;
+}
+
+/* The wordmark link: the glyphs sit on the container edge; 44px target. The wordmark takes the
+   site's header sizes: 154px wide on phones (124px under 375px), 172px from 768px, 140px from
+   1024px. On a row too narrow for it, it shrinks rather than push the buttons out. */
+.header-home {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  min-width: 0;
+  min-height: 44px;
+  margin-right: auto;
+}
+.header-home .logo {
+  width: 154px;
+}
+@media (width >= 48rem) {
+  .header-home .logo {
+    width: 172px;
+  }
+}
+
+/* Desktop only: the running line after the wordmark (where the site has its category and
+   search controls) */
+.header-running {
+  display: none;
+  white-space: nowrap;
+}
+
+.header-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+}
+
+/* 31collectibles.com: desktop only, as the site's "Sign In / Register" text */
+.header-site {
+  display: none;
+}
+
+/* Menu / Close: a text button, navy 500; its target runs 10px into the right padding so the
+   text sits on the container edge. Both labels share one grid cell, so the button keeps one
+   width and nothing moves when it switches. */
+.header-toggle {
+  display: inline-grid;
+  place-items: center;
+  padding-inline: 10px;
+  margin-right: -10px;
+  font-size: 14px;
+  line-height: 24px;
+  font-weight: 500;
+  color: var(--color-navy);
+}
+.header-toggle > span {
+  grid-area: 1 / 1;
+}
+.header-toggle-close {
+  visibility: hidden;
+}
+.site-header:has(.menu-panel:popover-open) .header-toggle-menu {
+  visibility: hidden;
+}
+.site-header:has(.menu-panel:popover-open) .header-toggle-close {
+  visibility: visible;
+}
+
+/* The narrowest phones (320px): a smaller wordmark (the site's at 360px) and button so row 1 fits */
+@media (width < 375px) {
+  .header-home .logo {
+    width: 124px;
+  }
+  .header-find {
+    padding-inline: 16px;
+  }
+}
+
+/* ---------- Row 2: the text nav and Explore Products, between hairlines ---------- */
+.header-row {
+  height: 47px;
+  border-block: 1px solid #eeeeee;
+}
+.header-row-inner {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 24px;
+  height: 100%;
+}
+
+/* The text nav shows from 1024px; below it the Menu panel carries the sections */
+.header-nav {
+  display: none;
+}
+.header-nav-list {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+@media (width >= 64rem) {
+  .header-main {
+    gap: 38px;
+    height: 90px;
+  }
+  .header-home {
+    margin-right: 0;
+  }
+  .header-home .logo {
+    width: 140px;
+  }
+  .header-running {
+    display: block;
+    margin-right: auto;
+  }
+  .header-actions {
+    gap: 24px;
+  }
+  .header-site {
+    display: inline-flex;
+  }
+  .header-toggle {
+    display: none;
+  }
+
+  .header-row {
+    height: 71px;
+  }
+  .header-row-inner {
+    justify-content: space-between;
+  }
+  .header-nav {
+    display: block;
+  }
+}
+
+/* ==========================================================================
+   Menu panel (below 1024px): the site's phone menu, a white panel straight under the header,
+   full width, its soft shadow below (shadow-panel). A native popover in the top layer; it
+   scrolls on its own when taller than the space under the header.
+   ========================================================================== */
+
+.menu-panel {
+  inset: var(--header-h) 0 auto 0;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  max-height: calc(100dvh - var(--header-h));
+  margin: 0;
+  padding: 16px 0 20px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  background: var(--color-white);
+  color: var(--color-body);
+  font-size: 16px;
+  line-height: 24px;
+  box-shadow: var(--shadow-panel);
+}
+.menu-panel::backdrop {
+  background: transparent;
+}
+
+/* Section links: the headline over its description, 10px above and below (a 64px row) */
+.menu-link {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-block: 10px;
+}
+.menu-link-title {
+  color: var(--color-navy);
+  transition: color var(--dur) var(--ease-out);
+}
+@media (hover: hover) {
+  .menu-link:hover .menu-link-title {
+    color: var(--color-yellow);
+  }
+}
+
+/* The date, the place and the two buttons, under a hairline */
+.menu-foot {
+  margin-top: 12px;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-line);
+}
+.menu-foot p + p {
+  margin-top: 4px;
+}
+.menu-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 480px;
+  margin-top: 16px;
+}

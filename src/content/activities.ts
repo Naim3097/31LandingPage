@@ -1,99 +1,91 @@
-import { media, type MediaAsset } from "./assets";
+import { activityPhotos, type ImageSlot } from "./assets";
+import { event } from "./event";
+import type { Rich } from "./types";
 
 /**
- * Launch-day activities. Only details confirmed in the brief are listed.
- * Timings, final rules and capacities are still to be confirmed, so the cards say so
- * plainly instead of inventing them.
- *
- * `id` is the key the RSVP backend stores for contest selections. Keep it stable.
+ * Activities (#activities): five listings. Only confirmed details. No timings, rules or
+ * judging criteria; the sub says details follow on Instagram.
  */
 
-export type Activity = {
-  id: string;
-  title: string;
-  /** Shown in brackets after the title in lists, e.g. "Under the Cup" */
-  subtitle?: string;
-  /** One sentence: what it is */
-  description: string;
-  itemsLabel: string;
-  items: { label: string; qty: number }[];
-  /** Short total shown next to the list label */
-  total: string;
-  /** How to take part, including anything still to be confirmed */
-  howToJoin: string;
-  /** Can be pre-selected in the RSVP form */
-  selectable: boolean;
-  image: MediaAsset;
-};
+const instagram = { text: event.instagram.handle, href: event.instagram.url, external: true } as const;
+const tiktok = { text: event.tiktok.handle, href: event.tiktok.url, external: true } as const;
 
-export const activities: Activity[] = [
-  {
-    id: "live-bidding",
-    title: "Live Bidding",
-    description: "Bid live for sealed boxes on the day.",
-    itemsLabel: "Up for bidding",
-    items: [
-      { label: "UPC Celebration", qty: 4 },
-      { label: "Storm Emeralda Box", qty: 5 },
-      { label: "Random Booster Boxes", qty: 6 },
-    ],
-    total: "15 lots",
-    howToJoin: "Bidding format and timing will be announced before the day.",
-    selectable: true,
-    image: media.liveBidding,
-  },
-  {
-    id: "binder-appreciation",
-    title: "Binder Appreciation",
-    description: "Show the community what you collect.",
-    itemsLabel: "Prizes",
-    items: [
-      { label: "Delta Packs", qty: 10 },
-      { label: "Pitch Black Packs", qty: 10 },
-      { label: "Celebration Binder Collection", qty: 1 },
-    ],
-    total: "21 winners",
-    howToJoin: "Follow, post and tag us on Instagram or TikTok. Final requirements to be confirmed.",
-    selectable: true,
-    image: media.binderAppreciation,
-  },
-  {
-    id: "sip-and-flip",
-    title: "Sip & Flip",
-    subtitle: "Under the Cup",
-    description: "Flip your cup to see what's underneath.",
-    itemsLabel: "Prizes",
-    items: [
-      { label: "Funpacks", qty: 50 },
-      { label: "Delta Packs", qty: 3 },
-      { label: "OP18 Box", qty: 1 },
-      { label: "Celebration Pack", qty: 1 },
-    ],
-    total: "Total to be confirmed",
-    howToJoin: "Details will be announced before the day.",
-    selectable: true,
-    image: media.sipAndFlip,
-  },
-  {
-    id: "guess-the-pokemon",
-    title: "Guess the Pokémon",
-    description: "Put your Pokémon knowledge to the test.",
-    itemsLabel: "Prizes",
-    items: [
-      { label: "Delta Packs", qty: 5 },
-      { label: "Random model blocks", qty: 7 },
-    ],
-    total: "About 12 prizes",
-    howToJoin: "Follow, post and tag us on Instagram or TikTok. Final requirements to be confirmed.",
-    selectable: true,
-    image: media.guessThePokemon,
-  },
-];
+export const activitiesSection = {
+  title: { text: "Your move." },
+  sub: ["All five run on 12.12. Times and details to follow on ", instagram, "."] satisfies Rich,
+} as const;
 
-export const selectableActivities = activities.filter((a) => a.selectable);
+export type LotRow = { name: string; count: number };
+export type PrizeRow = { count: number; label: string };
 
-export const activityTitle = (id: string) => {
-  const a = activities.find((x) => x.id === id);
-  if (!a) return id;
-  return a.subtitle ? `${a.title} (${a.subtitle})` : a.title;
-};
+export const liveBidding = {
+  id: "live-bidding",
+  numeral: "01",
+  title: "Live Bidding",
+  line: "Bid live on 15 lots.",
+  table: {
+    /** Visually hidden <caption> */
+    caption: "Lots up for bidding",
+    rows: [
+      { name: "UPC Celebration", count: 4 },
+      { name: "Storm Emeralda Box", count: 5 },
+      { name: "Random Booster Boxes", count: 6 },
+    ] satisfies LotRow[],
+    /** Total row, below a strong rule */
+    total: { label: "Total", value: "15 lots", count: 15 },
+  },
+  photo: activityPhotos.liveBidding as ImageSlot,
+} as const;
+
+export const binderAppreciation = {
+  id: "binder-appreciation",
+  numeral: "02",
+  /** The '21' as a large navy figure, 'winners' on its baseline */
+  figure: { value: "21", unit: "winners" },
+  title: "Binder Appreciation",
+  line: "Show us the binder you’re proudest of.",
+  /** Prize rows, each with a tick group of `count` ticks */
+  prizes: [
+    { count: 10, label: "Delta Packs" },
+    { count: 10, label: "Pitch Black Packs" },
+    { count: 1, label: "Celebration Binder Collection" },
+  ] satisfies PrizeRow[],
+  takePart: ["To enter, follow, post and tag ", instagram, " on Instagram or ", tiktok, " on TikTok."] satisfies Rich,
+  photo: activityPhotos.binder as ImageSlot,
+} as const;
+
+export const sipAndFlip = {
+  id: "sip-and-flip",
+  numeral: "03",
+  title: "Sip & Flip",
+  subtitle: "Under the Cup",
+  copy: "Prizes: 50 Funpacks, 3 Delta Packs, an OP-18 Box and a Celebration Pack.",
+  photo: activityPhotos.sipFlip as ImageSlot,
+} as const;
+
+export const guessThePokemon = {
+  id: "guess-the-pokemon",
+  numeral: "04",
+  title: "Guess the Pokémon",
+  line: "Who’s that Pokémon?",
+  prizes: "Prizes: 5 Delta Packs and 7 random model blocks.",
+  takePart: "Enter the same way as Binder Appreciation.",
+  photo: activityPhotos.guess as ImageSlot,
+} as const;
+
+export const cardBattles = {
+  id: "card-battles",
+  numeral: "05",
+  title: "Card battles and casual play",
+  line: "Bring a deck and find a game.",
+  /** The section's last words */
+  pull: "Good game. Again?",
+  photo: activityPhotos.battles as ImageSlot,
+} as const;
+
+/** The five activities in order. Prizes keeps their names whole in its source lines (prizes/Unbroken.tsx). */
+export const activityIndex = [liveBidding, binderAppreciation, sipAndFlip, guessThePokemon, cardBattles].map((a) => ({
+  id: a.id,
+  numeral: a.numeral,
+  title: a.title,
+}));

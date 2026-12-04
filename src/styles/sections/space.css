@@ -1,0 +1,135 @@
+/* space.css: The space (#space) in the site's language (brief section 4).
+   Owned by the intro + space agent. Imported after the foundation (unlayered), so it overrides
+   the shared layers (the slots' own aspect ratios among them).
+
+   A standard section (.section, .container, SectionHead: the h2 and the body), then the photos
+   28px down in the site's rounded frame (.frame, radius 10px), in a grid that mirrors the hero's
+   proportions as measured on 31collectibles.com:
+   - Below 768px: the hero banner's shape full width (350 x 330 on phones, 3:2 from 640px), then
+     two pieces side by side 12px apart and 20px under it (the hero's two side cards there).
+   - From 768px, where the site's hero turns into its bento: the banner 851 of 1276px on the
+     left, 20px gap, the right column split in two equal rows 20px apart (the hero's two
+     405 x 258 side cards).
+
+   standIn and real (SpaceGrid): the aperture photo is the banner; the pair is the first side
+   piece (two photos side by side), the café photo the second; the café line sits under the
+   café photo. noPhoto (.space-solo): the aperture alone, full width, as tall as the grid.
+   Captions (real mode only) sit under their photo. */
+
+/* ---------- Below 768px: one column ---------- */
+
+.space-grid {
+  display: flex;
+  flex-direction: column;
+}
+
+.space-main,
+.space-solo {
+  aspect-ratio: 35 / 33;
+}
+
+.space-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 12px;
+  margin-top: 20px;
+}
+
+/* The pair photos keep the photographs' own 4:5 */
+.space-pair-photo {
+  aspect-ratio: 4 / 5;
+}
+
+/* The café photo keeps its slot's phone shape (3:2) */
+.space-cafe {
+  margin-top: 20px;
+}
+
+.space-cafe-text {
+  margin-top: 16px;
+}
+
+/* Real mode only: a photo's caption, 12px under it (SlotCaption sets type-small) */
+.space-main-caption,
+.space-caption {
+  margin-top: 12px;
+}
+.space-cafe-text .space-caption {
+  margin-top: 4px;
+}
+
+/* 640-767px: the hero banner's shape there (600 x 400) */
+@media (width >= 40rem) {
+  .space-main,
+  .space-solo {
+    aspect-ratio: 3 / 2;
+  }
+}
+
+/* ---------- From 768px: the hero's bento ----------
+   Rows 1 and 2 are equal and the aperture spans both, so its 851:536 shape sets their height
+   and every photo edge lines up. Row 3 holds the café line (and, in real mode, the aperture's
+   caption). Photos in the right column fill their cell.
+   Real mode: the pair's captions sit inside row 1. When they need more room than the pair
+   photos can give (120px is the least a pair photo keeps), both rows grow together and the
+   aperture stretches with them, so the edges still line up. */
+
+@media (width >= 48rem) {
+  .space-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 851fr) minmax(0, 405fr);
+    grid-template-rows: 1fr 1fr auto;
+    gap: 20px;
+  }
+
+  /* The 851:536 shape sizes the rows; stretched both ways, the photo then fills its whole area
+     (its width never follows the ratio past the column when the rows grow) */
+  .space-main {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    place-self: stretch;
+    aspect-ratio: 851 / 536;
+  }
+
+  .space-main-caption {
+    grid-column: 1;
+    grid-row: 3;
+    margin-top: -8px;
+  }
+
+  .space-pair {
+    grid-column: 2;
+    grid-row: 1;
+    column-gap: 20px;
+    margin-top: 0;
+  }
+
+  .space-pair-tile {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .space-pair-photo {
+    flex: 1 1 0;
+    min-height: 120px;
+    aspect-ratio: auto;
+  }
+
+  .space-cafe {
+    grid-column: 2;
+    grid-row: 2;
+    aspect-ratio: auto;
+    margin-top: 0;
+  }
+
+  .space-cafe-text {
+    grid-column: 2;
+    grid-row: 3;
+    margin-top: 0;
+  }
+
+  /* noPhoto: the full container width, as tall as the grid's photos (536 at 1276) */
+  .space-solo {
+    aspect-ratio: 1276 / 536;
+  }
+}
