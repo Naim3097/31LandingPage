@@ -23,12 +23,12 @@ export const guessSection = {
 } as const;
 
 /**
- * Whether the form takes guesses before the picture is up. false (now): until `guessImage` is set
- * in assets.ts the section shows the "?" tile and `waiting` instead of the form, because only a
- * person's first guess counts and a guess at a "?" would use it up. true: the form shows with the
- * "?" tile (to try the form on a preview before the picture arrives).
+ * Whether the form takes guesses before the picture is up. true (now, the agency's call on 6 Dec
+ * 2026): the form shows with the "?" tile until `guessImage` is set in assets.ts. Only a person's
+ * first guess counts, so a guess sent before the picture uses it up. false: until the picture is
+ * set the section shows the "?" tile and `waiting` instead of the form.
  */
-export const guessesBeforePicture: boolean = false;
+export const guessesBeforePicture: boolean = true;
 
 /** The form takes guesses: the picture is up (or guessesBeforePicture). Read by GuessSection and BackCover */
 export const guessesOpen = guessImage !== null || guessesBeforePicture;

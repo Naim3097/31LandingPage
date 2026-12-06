@@ -119,7 +119,7 @@ content file and the page follows. Apostrophes are typographic (’) on purpose.
 | Discover: headline, Shop online, lead, the six product names, closing, pull line | `src/content/discover.ts` |
 | Offers: headline, sub, tag, both offers (prices, savings, details, units, feet), closing | `src/content/offers.ts` |
 | Activities: sub, the five listings, lot table, prizes, take-part lines (card 04's links to the Guess section) | `src/content/activities.ts` |
-| Guess the Pokémon section: h2, sub, prizes line, the label of the "?" tile, the "The picture isn’t up yet." panel shown in the form's place until the picture is set, and the `guessesBeforePicture` flag | `src/content/guess.ts` |
+| Guess the Pokémon section: h2, sub, prizes line, the label of the "?" tile, the "The picture isn’t up yet." panel (shown in the form's place only while `guessesBeforePicture` is `false`), and that flag | `src/content/guess.ts` |
 | Prizes: sub, ledger rows, lots, footnote, coda | `src/content/prizes.ts` |
 | Find us: headline, details (Entry has a before-doors version), buttons, recap, closing figure | `src/content/backcover.ts` |
 | Footer: column headings, event line, address, links, fine print, Back to top | `src/content/colophon.ts` |
@@ -359,11 +359,12 @@ pixel width and height. Keep the alt as it is: it must not give the answer away.
 without metadata (for example Photoshop's Export As with Metadata: None, or `exiftool -all=
 pokemon.png`), and never use the answer as a layer or document name: the original file is public
 at its URL, and its metadata can carry those names. Until the picture is set the section shows a
-"?" tile everywhere (localhost, previews and the live site) and, in the form's place, "The picture
-isn’t up yet. Come back here to send your guess.": only a person's first guess counts, so the
-form waits for the picture. The form appears with it. To try the form before the picture
-arrives (on a preview, never live), set `guessesBeforePicture` in `src/content/guess.ts` to
-`true`.
+"?" tile everywhere (localhost, previews and the live site). The form is open beside it
+(`guessesBeforePicture` is `true` in `src/content/guess.ts`, the agency's call on 6 December
+2026). Only a person's first guess counts, so anyone who guesses before the picture is up has used
+their guess. To make the form wait for the picture instead, set `guessesBeforePicture` to
+`false`: the form's place then shows "The picture isn’t up yet. Come back here to send your
+guess." until the picture is set.
 
 **Other assets**
 
@@ -386,8 +387,8 @@ arrives (on a preview, never live), set `guessesBeforePicture` in `src/content/g
 | --- | --- | --- | --- |
 | `standIn` (per slot) | `src/content/assets.ts` | `true` everywhere | that slot holds 31's own photo |
 | `illustrativePhotos` | `src/content/assets.ts` | `true` | 31's photos have replaced the stock; it removes "Some photographs are illustrative." from the footer |
-| `guessImage` | `src/content/assets.ts` | `null`: a "?" tile in the Guess the Pokémon section, and no form yet | 31 supplies the picture (see Swapping in); the form appears with it |
-| `guessesBeforePicture` | `src/content/guess.ts` | `false`: the guess form waits for the picture | only to try the form before the picture is in (never live: a guess at a "?" would use up that person's one guess) |
+| `guessImage` | `src/content/assets.ts` | `null`: a "?" tile in the Guess the Pokémon section | 31 supplies the picture (see Swapping in); it replaces the "?" |
+| `guessesBeforePicture` | `src/content/guess.ts` | `true`: the guess form is open before the picture is up | `false` makes the form wait for the picture (a guess at the "?" uses up that person's one guess) |
 | `binderPrizeImage` | `src/content/assets.ts` | `false` | 31 confirms the Binder Appreciation prize is the 30th Celebration Binder Collection; it shows the render in the Prizes ledger |
 | `prizeTotalConfirmed` | `src/content/prizes.ts` | `false` | 31 confirms the Sip & Flip and Guess the Pokémon totals; the Prizes sub becomes "88 prizes across three activities, plus 15 lots to bid on." |
 | `launchOver` | `src/content/event.ts` | `false` | Sunday 13 December, then redeploy |
@@ -416,10 +417,10 @@ These stay off the page until 31 answers:
 
 About the RSVP and Guess the Pokémon:
 
-8. The picture: will it be supplied before the page goes live? Until it is set, the section shows
-   the "?" tile and "The picture isn’t up yet. Come back here to send your guess." instead of the
-   form, so nobody uses up their one guess on a "?". If 31 wants guesses open before the picture,
-   set `guessesBeforePicture` to `true` in `src/content/guess.ts`.
+8. The picture: when will it be supplied? Guesses are open now beside the "?" tile, and only a
+   person's first guess counts, so anyone who guesses before the picture is up has used their
+   guess. To close the form until the picture is in, set `guessesBeforePicture` to `false` in
+   `src/content/guess.ts`.
 9. Card 04's photo is a stand-in gold Pikachu card ("A gold metal Pikachu card catching the
    light"), right above the challenge. It reads as a hint or a red herring. Replace it with a
    neutral photo?
