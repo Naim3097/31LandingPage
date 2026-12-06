@@ -4,10 +4,11 @@
    The site's newsletter banner (1276 x 200, radius 12px, an image under its copy; heading 700
    30/38 white, the line 12px under it; padding 44px 56px 44px 50px at xl, 44px 30px from 640px),
    made larger to hold the event:
-   - Phone and tablet (< 1024px): one column in the panel: h2, standfirst, details, buttons,
-     'Add to calendar', recap, then the closing '12.12'.
-   - From 1024px: the h2 and standfirst top left with the '12.12' at the bottom left; the details,
-     buttons, 'Add to calendar' and recap on the right.
+   - Phone and tablet (< 1024px): one column in the panel: h2, standfirst (and the countdown
+     until doors open), details, buttons, 'Add to calendar', recap, the RSVP, then the closing
+     '12.12'.
+   - From 1024px: the h2, standfirst and countdown top left with the '12.12' at the bottom left;
+     the details, buttons, 'Add to calendar', recap and the RSVP on the right.
    Static: no motion. The backdrop is decorative and lazy; the panel is navy until it loads. */
 
 .event-panel {
@@ -58,6 +59,152 @@
 
 .event-standfirst {
   margin-top: 12px;
+}
+
+/* ---------- Countdown (Countdown.tsx): before and today only ----------
+   The standfirst becomes the lead "Doors open in" over four white figures in the page's figure
+   style (Figtree 600, line height 1, lining and tabular numerals), each unit on its figure's
+   baseline (14/20 500 white). The yellow stays with the closing '12.12', the panel's one accent.
+   The EventClock line stays in the standfirst, visually hidden, as the screen-reader summary.
+   Without JS (no data-phase) neither the lead nor the row shows, and the EventClock line reads
+   the server default, "Doors open at 10am.". */
+.count-lead,
+.count {
+  display: none;
+}
+
+html:is([data-phase="before"], [data-phase="today"]) .count-lead {
+  display: block;
+}
+
+html:is([data-phase="before"], [data-phase="today"]) .count {
+  display: flex;
+}
+
+html:is([data-phase="before"], [data-phase="today"]) .event-standfirst > .clock {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* One row of four parts in two pairs (days and hours, min and sec). Where the row does not fit
+   (below 360px, or with very large text) the pairs go onto two rows, and then each pair wraps
+   too, so nothing is ever cut off. On launch day the first pair holds the hours only. */
+.count {
+  --count-gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.count,
+.count-pair {
+  column-gap: var(--count-gap);
+  row-gap: 12px;
+}
+
+.count-pair {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+/* The box is reserved until the live figures arrive, right after hydration */
+.count[data-live="false"] {
+  visibility: hidden;
+}
+
+.count-part {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.count-num {
+  font-size: 28px;
+  color: var(--color-white);
+}
+
+.count-unit {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+
+/* Reduced motion: no seconds, so the row changes once a minute */
+@media (prefers-reduced-motion: reduce) {
+  .count-sec {
+    display: none;
+  }
+}
+
+/* Below 360px: 2 + 2. Each pair's first part takes the width of the wider one ("00 min"), so
+   the second column lines up; in em, so it grows with the text */
+@media (width < 22.5rem) {
+  .count {
+    --count-gap: 24px;
+  }
+
+  .count-pair > .count-part:first-child {
+    min-width: 3.75em;
+  }
+}
+
+@media (width >= 23.4375rem) {
+  .count {
+    --count-gap: 12px;
+  }
+}
+
+@media (width >= 25rem) {
+  .count {
+    --count-gap: 16px;
+  }
+
+  .count-num {
+    font-size: 32px;
+  }
+}
+
+@media (width >= 48rem) {
+  .count {
+    --count-gap: 24px;
+  }
+
+  .count-part {
+    gap: 6px;
+  }
+
+  .count-num {
+    font-size: 40px;
+  }
+
+  .count-unit {
+    font-size: 16px;
+    line-height: 24px;
+  }
+}
+
+/* 1024 to 1279: the 5fr column is 329 to 445px */
+@media (width >= 64rem) and (width < 80rem) {
+  .count {
+    --count-gap: 16px;
+  }
+
+  .count-part {
+    gap: 4px;
+  }
+
+  .count-num {
+    font-size: 32px;
+  }
+
+  .count-unit {
+    font-size: 14px;
+    line-height: 20px;
+  }
 }
 
 /* ---------- Details: term / value rows between white 15% hairlines ---------- */
@@ -131,6 +278,25 @@
   max-width: 30rem;
   margin-top: 12px;
   text-wrap: balance;
+}
+
+/* ---------- RSVP (#rsvp, RsvpForm.tsx): before and today only (.until-open) ----------
+   Under the recap, after a white 15% hairline, in the info column. The fields and buttons are
+   the shared Forms block (ui.css): 2 x 2 from 640px, one column below. */
+.rsvp {
+  margin-top: 32px;
+  padding-top: 32px;
+  border-top: 1px solid var(--rule-color);
+}
+
+.rsvp-line {
+  margin-top: 4px;
+  max-width: 34rem;
+  text-wrap: pretty;
+}
+
+.rsvp form {
+  margin-top: 24px;
 }
 
 /* ---------- The closing '12.12': yellow, Figtree 600, shown whole ----------

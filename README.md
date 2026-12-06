@@ -3,8 +3,10 @@
 One page for the **31 Collectibles Official Launch**, Saturday 12 December 2026, 10am to 10pm
 (Malaysia time), at Level 1, Menara 8trium, Bandar Sri Damansara, 52200 Kuala Lumpur.
 
-The page is **awareness only**: it tells people what is on and how to get there. There is no
-RSVP, registration, ticket, sign-up, form or lucky draw anywhere on it. People just walk in.
+The page tells people what is on and how to get there. It also takes two kinds of entry: an RSVP
+(in the Find us panel, until doors open at 10am) and Guess the Pokémon (its own section after
+Activities). Walking in is still fine. Entries go to a Google Sheet; see
+[Submissions](#submissions-rsvp-and-guess-the-pokémon).
 
 It is presented in the UI language of the main website, **31collectibles.com**, so it reads as
 part of that site: the same header and footer, the same container, type, colours, buttons, cards
@@ -16,8 +18,8 @@ Two client revisions from 4 December still hold: Discover shows its six products
 
 Stack: Next.js 16.5 (App Router, `cacheComponents`, Turbopack), React 19.3, Tailwind CSS 4.3
 (tokens in CSS, `@theme`). The page prerenders as static HTML. No JS libraries: one small client
-island (`MotionDirector`) plus the film player and the clock. One font, Figtree, through
-`next/font`.
+island (`MotionDirector`) plus the film player, the clock, the countdown and the two forms. One
+font, Figtree, through `next/font`.
 
 ## Run it
 
@@ -82,8 +84,9 @@ The main website is the only reference. Values were measured from the live site 
 | Discover (`#discover`) | `src/components/discover/` | `discover.css` |
 | Offers (`#offers`) | `src/components/offers/` | `offers.css` |
 | Activities (`#activities`) | `src/components/activities/` | `activities.css` |
+| Guess the Pokémon (`#guess`) | `src/components/guess/` (`GuessSection`, `GuessTile`, `GuessForm`) | `guess.css` |
 | Prizes (`#prizes`) | `src/components/prizes/` | `prizes.css` |
-| Find us (`#find-us`) | `src/components/event/` | `event.css` |
+| Find us (`#find-us`) | `src/components/event/` (the RSVP is `RsvpForm.tsx`) | `event.css` |
 | Footer | `src/components/footer/` | `footer.css` |
 
 Shared pieces: `src/app/layout.tsx` (the font, metadata, JSON-LD, the inline head script),
@@ -91,6 +94,13 @@ Shared pieces: `src/app/layout.tsx` (the font, metadata, JSON-LD, the inline hea
 phases), `src/components/ui/` (Button, SectionHead, Figure, Tally, Rule, Render, RichText),
 `PhotoSlot.tsx`, `Logo.tsx` (the wordmark), `time/EventClock.tsx` and
 `motion/MotionDirector.tsx` (the phase clock and the menu's link and focus handling).
+
+The two forms share `src/components/forms/` (fields, the submit button, the hidden fields, the
+confirmation panel and its placeholder, focus handling) and the Forms block in
+`src/styles/ui.css`. `time/Countdown.tsx` is the Find us countdown, and `src/lib/useNow.ts` holds
+the second and minute clocks it and the forms read. Client islands: `MotionDirector`,
+`EventClock`, `Countdown`, `RsvpForm`, `GuessForm` and the film player; everything else renders
+on the server.
 
 ## Where the words live
 
@@ -101,19 +111,21 @@ content file and the page follows. Apostrophes are typographic (’) on purpose.
 | --- | --- |
 | Page title, meta description (and its after-the-launch version), share image alt | `src/content/meta.ts` |
 | Event facts: name, date, hours, venue, address parts, Google Maps, Waze, website, Instagram, TikTok, calendar link, `launchOver` | `src/content/event.ts` |
-| Skip link, header nav labels, Menu, Explore Products, wordmark label, desktop running line | `src/content/nav.ts` |
-| Menu panel: the seven entries, Close and the two buttons (the old dialog's foot lines stay in the file but are not shown: the footer and the Space section carry them) | `src/content/contents.ts` |
-| Hero: label, date, h1, cover lines (and after version), side card titles, buttons, film Pause/Play; the time-aware lines for the hero meta and the Find us standfirst (`clock`) | `src/content/cover.ts` |
+| Skip link, header nav labels (the Guess the Pokémon link among them; `phase: "until-after"` takes a link out of the nav after 10pm on 12 December), Menu, Explore Products, the header's yellow button (RSVP until 10am on 12 December, then Find us), wordmark label, desktop running line | `src/content/nav.ts` |
+| Menu panel: the eight entries (Find us has a before-doors description), Close and the two buttons (the old dialog's foot lines stay in the file but are not shown: the footer and the Space section carry them) | `src/content/contents.ts` |
+| Hero: label, date, h1, cover lines (and after version), side card titles, buttons, film Pause/Play; the time-aware lines for the hero meta and the Find us standfirst (`clock`); the Find us countdown (`countdown`) | `src/content/cover.ts` |
 | Intro: headline, lead, paragraph, the five items | `src/content/intro.ts` |
 | Space: headline, body, café line | `src/content/space.ts` |
 | Discover: headline, Shop online, lead, the six product names, closing, pull line | `src/content/discover.ts` |
 | Offers: headline, sub, tag, both offers (prices, savings, details, units, feet), closing | `src/content/offers.ts` |
-| Activities: sub, the five listings, lot table, prizes, take-part lines | `src/content/activities.ts` |
+| Activities: sub, the five listings, lot table, prizes, take-part lines (card 04's links to the Guess section) | `src/content/activities.ts` |
+| Guess the Pokémon section: h2, sub, prizes line, the label of the "?" tile, the "The picture isn’t up yet." panel shown in the form's place until the picture is set, and the `guessesBeforePicture` flag | `src/content/guess.ts` |
 | Prizes: sub, ledger rows, lots, footnote, coda | `src/content/prizes.ts` |
-| Find us: headline, details, buttons, recap, closing figure | `src/content/backcover.ts` |
+| Find us: headline, details (Entry has a before-doors version), buttons, recap, closing figure | `src/content/backcover.ts` |
 | Footer: column headings, event line, address, links, fine print, Back to top | `src/content/colophon.ts` |
-| Alt text, captions, image flags | `src/content/assets.ts` |
-| Calendar file (the "Add to calendar" link) | `public/launch.ics` |
+| Alt text, captions, image flags, the Guess the Pokémon picture (`guessImage`) | `src/content/assets.ts` |
+| Calendar file (the "Add to calendar" links in Find us and the footer; the RSVP confirmation sits under the Find us one). If you change it, raise `SEQUENCE` and update `DTSTAMP`, so calendars that already have it take the change | `public/launch.ics` |
+| RSVP and Guess the Pokémon forms: the RSVP heading and line, field labels, errors, button and sending labels, privacy lines, confirmations, the cross-links between the two forms, closed, retry and reload messages, the no-JS lines, and when each form closes (`submissionWindows`) | `src/content/forms.ts` |
 
 Headlines wrap on their own, as on the site. If you change a line of copy, check it at 320, 360
 and 390px wide.
@@ -132,16 +144,154 @@ Malaysia time (`Asia/Kuala_Lumpur`), whatever the visitor's own time zone.
   (12 Dec, midnight to 10am), `open` (10am to 10pm) or `after` (from 10pm on 12 December).
   `MotionDirector` switches it live at each boundary. CSS classes `.when-before`, `.when-today`,
   `.when-open`, `.when-after` and `.until-after` show the right version of a line with no layout
-  shift. Without JS the page shows the `before` state.
+  shift, and so do `.until-open` (shown until 10am on 12 December: `before` and `today`) and
+  `.from-open` (from 10am on: `open` and `after`). Without JS the page shows the `before` state.
 - `EventClock` writes the hero's meta line and the Find us standfirst ("Doors open in 8 days.",
   "Doors open tomorrow at 10am.", and so on).
+- Until 10am on 12 December the Find us standfirst shows a countdown to the doors opening (days,
+  hours, minutes and seconds, in Malaysia time; no days part on the day itself, and no seconds
+  for visitors who ask for reduced motion). Screen readers skip it and read the `EventClock` line
+  instead, which stays in the page as its summary. Without JS the standfirst reads "Doors open at
+  10am." and there is no countdown.
+- At 10am on 12 December the countdown goes and the `EventClock` line shows again, the RSVP in
+  Find us goes (people just walk in; an RSVP someone is filling in at that moment stays until they
+  send it, and the server takes it until 10pm), the header's yellow button changes from RSVP to Find us, the
+  Entry lines (hero and Find us) change from "Walk in. RSVP if you can." to "Walk in. Nothing to
+  book.", and the menu's Find us entry drops "and RSVP" from its description.
 - From 10pm on 12 December the page stops selling the deal: the Offers section, the header's
   Offers link and the menu's Offers entry disappear, the hero's side cards go (the banner takes
   the full width), the cover line and the hero buttons switch to their after versions, and the
-  recap and "Add to calendar" (Find us and the footer) go.
+  recap and "Add to calendar" (Find us and the footer) go. The Guess the Pokémon section, its
+  header link, its menu entry and card 04's link to it go too.
+- The head script also reads what this device remembers (see Submissions) and sets
+  `html[data-rsvp="done"]` and `html[data-guess="done"]` for a visitor who has already RSVP'd or
+  guessed. Until the page's JS takes over, such a form shows as a blank box the size of its
+  confirmation, so a returning visitor never sees the form flash before the confirmation.
 - **On Sunday 13 December set `launchOver: true` in `src/content/event.ts` and redeploy.** The
   server then renders the after state too, so visitors without JS, search engines and link
   previews see it, and the meta description switches to `meta.descriptionAfter`.
+
+## Submissions (RSVP and Guess the Pokémon)
+
+Every RSVP and every guess becomes a row in a Google Sheet that only 31 and the agency can see.
+The site posts each one to a small Apps Script web app bound to that sheet
+(`apps-script/Code.gs`); there is no database and no other service.
+
+**How it works**
+
+- The forms call two Server Actions (`submitRsvp`, `submitGuess` in
+  `src/lib/submissions/actions.ts`) through the browser wrappers `sendRsvp` and `sendGuess`
+  (`client.ts`). The browser checks each field with the shared rules (`validate.ts`) and shows
+  the message under the field at once; the server checks again and has the last word.
+- The server also checks the hidden honeypot field (filled by bots: it pretends all went well and
+  stores nothing) and the submission window (`submissionWindows` in `src/content/forms.ts`).
+  RSVPs close when the doors close, 10pm on 12 December (the page itself stops showing the RSVP
+  at 10am, when the doors open). Guesses close at
+  `submissionWindows.guess` (10pm on 12 December for now). After that a submission gets the
+  closed message, and once `launchOver` is set nothing is accepted.
+- Mobile numbers are stored as `+60123456789` (Malaysian numbers typed as `012-345 6789`,
+  `+60 12-345 6789` and so on, or any international number starting with `+`). Emails are
+  stored in lower case.
+- Each fill of a form carries a random submission ID made in the browser, so a retry after a
+  network problem never adds a second row. If the visitor changes anything before retrying, the
+  retry gets a new ID (the first try may have reached the sheet after all, and the sheet then
+  answers honestly that this person is already on the list).
+- A page left open across a new deployment can no longer reach the server's form handling (each
+  build has its own). Its visitors see "This page has been updated since you opened it. Reload the
+  page to send your RSVP." (or guess) instead of the retry message. Expect this after every
+  redeploy in launch week (the picture, the draw time, the variables, `launchOver`). If the Vercel
+  plan has Skew Protection (Settings > Advanced), turning it on lets those open pages keep working. One entry per person: a second RSVP or guess with the
+  same mobile number or email is recognised. RSVP then says "You’re already on the list", and
+  Guess says "You’ve already entered" (the first guess stands).
+- This device remembers that it RSVP'd or guessed, and the visitor's name, mobile and email, so
+  the confirmation shows again on a return visit and the other form is prefilled (`device.ts`,
+  localStorage only).
+- The correct answer is never in the site's code. It lives in the sheet's Settings tab, so it
+  never reaches a browser.
+- Server logs carry the form, the submission ID and the result only: never a name, number,
+  email or answer.
+- **On localhost without the two variables below**, entries go to `web/.data/submissions.json`
+  (git-ignored) with the same rules, so the forms work before the sheet exists. A production or
+  preview deployment without them saves nothing: visitors see the retry message and the server
+  log names the missing variable.
+
+| Environment variable | What it does |
+| --- | --- |
+| `SHEETS_WEBHOOK_URL` | The Apps Script web app URL (ends in `/exec`). Server only. |
+| `SHEETS_WEBHOOK_SECRET` | The shared password, the same as the script's `SHARED_SECRET` property. Server only. Never prefix either with `NEXT_PUBLIC_`. |
+
+**Setting up the sheet (once, about 5 minutes).** The same steps are at the top of `Code.gs`.
+
+1. Create a Google Sheet with the account that should own the entries, for example "31 Launch
+   entries". Share it only with the people who need to see it.
+2. In the sheet: Extensions > Apps Script. Delete what is in `Code.gs`, paste the whole of
+   `web/apps-script/Code.gs`, and Save.
+3. Make a password of at least 32 random letters and numbers. In Apps Script: Project Settings >
+   Script Properties > Add script property: `SHARED_SECRET` = the password.
+4. In the editor, choose `setup` in the function list and click Run. Google asks you to authorise
+   the script: pick your account, then Allow (the script can only open this one spreadsheet). If it
+   says "Google hasn’t verified this app", click Advanced, then "Go to …": it is your own script.
+   The sheet now has three tabs: RSVPs, Guesses and Settings, with frozen bold headers, in
+   Malaysia time.
+5. Deploy > New deployment > Select type (the gear) > Web app. Execute as: Me. Who has access:
+   Anyone. Deploy, and copy the Web app URL (it ends in `/exec`).
+6. In Vercel: Settings > Environment Variables, for **Production and Preview**:
+   `SHEETS_WEBHOOK_URL` = the Web app URL, `SHEETS_WEBHOOK_SECRET` = the password. Redeploy.
+7. For localhost, put the same two lines in `web/.env.local` and restart `npm run dev` (or leave
+   them out to use the local file).
+8. Check: open the Web app URL in a browser; it shows `{"ok":true,...,"secretSet":true}`. Send a
+   test RSVP from the page, find its row in RSVPs, then delete that row.
+
+`apps-script/appsscript.json` is the matching manifest (Malaysia time zone, web app as above). It
+is optional: Apps Script makes its own unless "Show appsscript.json" is turned on in Project
+Settings.
+
+**Reviewing entries.** RSVPs: Submitted at, Name, Mobile, Email, People, Submission ID. Guesses:
+Submitted at, Name, Mobile, Email, Answer, Correct, Winner, Submission ID. Newest at the bottom.
+Sorting, filtering and extra columns of your own to the right are fine; keep row 1 as it is.
+Values that a spreadsheet would read as a formula are stored with a leading apostrophe, so they
+show as typed and never run.
+
+**On the day (Guess the Pokémon).** The sheet gets a "31 Launch" menu (reload the sheet after
+setup to see it).
+
+- **Set the answer:** Settings tab, A2: the correct answer. B2: other names or spellings to accept,
+  separated by commas. Capitals, accents, spaces and punctuation never matter.
+- **Check answers** writes Yes or No in Correct for every guess. Guesses that arrive once A2 is
+  set get it straight away. To accept another spelling later, add it to B2 and run Check answers
+  again (it rewrites the Correct column, so do not edit Correct by hand).
+- **Draw a winner** checks the answers, then picks one correct guess at random that has not won
+  yet, writes "Draw 1, 2026-12-12 20:15" in its Winner cell and shows the name. Run it once per
+  winner.
+- **When guesses close:** set `submissionWindows.guess` in `src/content/forms.ts` to the draw time
+  once 31 confirms it (for example `"2026-12-12T20:00:00+08:00"`) and redeploy.
+
+**Changing `Code.gs` later:** paste the new version, Save, then Deploy > Manage deployments > Edit
+(pencil) > Version: New version > Deploy. The URL stays the same. A new deployment would make a
+new URL, which Vercel would then need.
+
+**After the launch**
+
+- From 10pm on 12 December the forms stop taking entries (the server checks the time), and the
+  page's after state hides them. Setting `launchOver: true` on 13 December closes both for good.
+- Once the winners have their prizes, archive the web app (Deploy > Manage deployments > Archive)
+  so its URL stops accepting posts, and remove the two variables from Vercel.
+- The sheet holds people's contact details. Keep it private, and delete the entries when 31 no
+  longer needs them for the launch (PDPA).
+
+| File | What it does |
+| --- | --- |
+| `src/content/forms.ts` | Every word of both forms, and `submissionWindows` |
+| `src/lib/submissions/validate.ts` | The shared field rules and messages (browser and server) |
+| `src/lib/submissions/client.ts` | `sendRsvp` / `sendGuess`: what the forms give `useActionState` |
+| `src/lib/submissions/actions.ts` | The two Server Actions |
+| `src/lib/submissions/submit.ts` | What the actions do: window, validation, honeypot, store, result |
+| `src/lib/submissions/sheets.ts` | Posts to the Apps Script web app (server only) |
+| `src/lib/submissions/dev-store.ts` | `.data/submissions.json` on localhost |
+| `src/lib/submissions/store.ts` | Picks the sheet or the local file from the environment |
+| `src/lib/submissions/device.ts` | What this browser remembers (localStorage) |
+| `src/lib/submissions/windows.ts`, `types.ts` | When each form closes; the shared types |
+| `apps-script/Code.gs` | The Google Sheet side: saving, duplicates, the 31 Launch menu |
 
 ## Swapping in 31's own photos and footage
 
@@ -201,6 +351,20 @@ ffmpeg -i film-portrait.mp4 -frames:v 1 poster-portrait.png
 Replace hero shot 3 and the Live Bidding photo first: both show Yu-Gi-Oh cards, a game 31 does
 not list. The Find us backdrop also shows another game's cards, but it is blurred to texture.
 
+**The Guess the Pokémon picture** is `guessImage` in `assets.ts`. Put the file at
+`public/media/guess/pokemon.png` (any name that does not give the answer away; PNG or JPG; square
+or landscape, at least 1200px on the long side). Then set `guessImage` to
+`{ src: "/media/guess/pokemon.png", alt: "The Pokémon to guess", width, height }` with the file's
+pixel width and height. Keep the alt as it is: it must not give the answer away. Export the file
+without metadata (for example Photoshop's Export As with Metadata: None, or `exiftool -all=
+pokemon.png`), and never use the answer as a layer or document name: the original file is public
+at its URL, and its metadata can carry those names. Until the picture is set the section shows a
+"?" tile everywhere (localhost, previews and the live site) and, in the form's place, "The picture
+isn’t up yet. Come back here to send your guess.": only a person's first guess counts, so the
+form waits for the picture. The form appears with it. To try the form before the picture
+arrives (on a preview, never live), set `guessesBeforePicture` in `src/content/guess.ts` to
+`true`.
+
 **Other assets**
 
 - Logo: set `brandLogo` in `assets.ts` to 31's official logo file (the one in the main site's
@@ -222,10 +386,14 @@ not list. The Find us backdrop also shows another game's cards, but it is blurre
 | --- | --- | --- | --- |
 | `standIn` (per slot) | `src/content/assets.ts` | `true` everywhere | that slot holds 31's own photo |
 | `illustrativePhotos` | `src/content/assets.ts` | `true` | 31's photos have replaced the stock; it removes "Some photographs are illustrative." from the footer |
+| `guessImage` | `src/content/assets.ts` | `null`: a "?" tile in the Guess the Pokémon section, and no form yet | 31 supplies the picture (see Swapping in); the form appears with it |
+| `guessesBeforePicture` | `src/content/guess.ts` | `false`: the guess form waits for the picture | only to try the form before the picture is in (never live: a guess at a "?" would use up that person's one guess) |
 | `binderPrizeImage` | `src/content/assets.ts` | `false` | 31 confirms the Binder Appreciation prize is the 30th Celebration Binder Collection; it shows the render in the Prizes ledger |
 | `prizeTotalConfirmed` | `src/content/prizes.ts` | `false` | 31 confirms the Sip & Flip and Guess the Pokémon totals; the Prizes sub becomes "88 prizes across three activities, plus 15 lots to bid on." |
 | `launchOver` | `src/content/event.ts` | `false` | Sunday 13 December, then redeploy |
 | `space.mode` | `src/content/assets.ts` | automatic | see the Space section above |
+| `submissionWindows.guess` | `src/content/forms.ts` | `2026-12-12T22:00:00+08:00` | 31 confirms the draw time: guesses close then (redeploy) |
+| `SHEETS_WEBHOOK_URL`, `SHEETS_WEBHOOK_SECRET` | Vercel (Production and Preview), `web/.env.local` | not set: localhost saves to `.data/submissions.json`, deployments save nothing | the Google Sheet is set up (see Submissions) |
 
 ## Open questions for 31
 
@@ -245,6 +413,29 @@ These stay off the page until 31 answers:
 7. 31's official logo file for `brandLogo` (the SVG wordmark stands in for it), and whether the
    page may use the site's licensed face, Euclid Circular A (Figtree stands in; swap it in
    `layout.tsx` and `--font-sans` in `tokens.css`).
+
+About the RSVP and Guess the Pokémon:
+
+8. The picture: will it be supplied before the page goes live? Until it is set, the section shows
+   the "?" tile and "The picture isn’t up yet. Come back here to send your guess." instead of the
+   form, so nobody uses up their one guess on a "?". If 31 wants guesses open before the picture,
+   set `guessesBeforePicture` to `true` in `src/content/guess.ts`.
+9. Card 04's photo is a stand-in gold Pikachu card ("A gold metal Pikachu card catching the
+   light"), right above the challenge. It reads as a hint or a red herring. Replace it with a
+   neutral photo?
+10. When do guesses close? Set `submissionWindows.guess` to the draw time. For now it is 10pm on
+    12 December.
+11. Winners: are they drawn from correct answers only? Must they be at the launch, and how are
+    they contacted (call, WhatsApp, email)?
+12. Instagram and TikTok entries: card 04 used to say "Enter the same way as Binder
+    Appreciation." (follow, post, tag). Is the page form now the only way to enter, or do social
+    entries still count?
+13. "All five run on 12.12." (the Activities sub): is that still right now that guesses open
+    online before the day?
+14. PDPA: is there a privacy policy URL to link from the two privacy lines, and what is the data
+    user's legal name (31 Collectibles or the company)?
+15. RSVPs stop at 10am on the day (the page hides the form, except for someone filling it in at
+    that moment; the server still accepts until 10pm). Is that acceptable?
 
 Also to decide before 12 December:
 

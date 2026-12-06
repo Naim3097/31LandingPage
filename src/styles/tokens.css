@@ -3,7 +3,7 @@
    Tailwind utilities come from @theme:
      bg-white bg-surface bg-tile bg-band, border-line border-line-strong,
      text-navy text-body text-yellow, bg-yellow bg-yellow-soft bg-navy, bg-teal bg-beige,
-     text-green text-red, font-sans, rounded-frame, shadow-card shadow-panel, ease-out.
+     text-green text-red text-red-ink, font-sans, rounded-frame, shadow-card shadow-panel, ease-out.
    The default palette, fonts, shadows, easings and animations are cleared on purpose: only
    these exist. Tailwind's default radii (rounded-md = 6px, rounded-lg = 8px, rounded-xl = 12px,
    rounded-full) and its spacing scale (py-15 = 60px, mb-7 = 28px, gap-7.5 = 30px) are the
@@ -28,6 +28,7 @@
   --color-beige: #edeae2; /* hero side card */
   --color-green: #22ad5c;
   --color-red: #f23030;
+  --color-red-ink: #d42020; /* error text on white: 5.21:1 on #fff, 4.95:1 on #f8f9fb (the site's #f23030 is 4.01:1) */
 
   --font-*: initial;
   --font-sans: var(--font-figtree), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;

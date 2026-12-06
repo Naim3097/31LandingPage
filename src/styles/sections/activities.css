@@ -170,3 +170,17 @@
   top: calc(50% - 22px);
   bottom: calc(50% - 22px);
 }
+
+/* Card 04's link to the Guess the Pokémon section ("Send your guess below.") is its line's only
+   link, so it gets the same 44px tall target, centred on its line */
+#guess-the-pokemon .act-take .link-inline {
+  position: relative;
+}
+
+#guess-the-pokemon .act-take .link-inline::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: calc(50% - 22px);
+  bottom: calc(50% - 22px);
+}

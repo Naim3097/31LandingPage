@@ -1,7 +1,6 @@
 import { ButtonLink } from "@/components/ui/Button";
 import { RichText } from "@/components/ui/RichText";
 import { contentsMenu, contentsEntries } from "@/content/contents";
-import { nav } from "@/content/nav";
 
 /** The popover's id: SiteHeader's Menu button opens it with popoverTarget. */
 export const MENU_ID = "menu";
@@ -16,7 +15,9 @@ export const MENU_ID = "menu";
  * - The section links, in page order: each section's headline (16px 500 navy, as the site's titles)
  *   with its one-line description under it (14px #606882). The descriptions are approved copy
  *   that appears nowhere else on the page, so they stay. No numerals, no rules, no photo.
- *   Offers leaves the list after the launch (.until-after).
+ *   Offers and Guess the Pokémon leave the list after the launch (an entry's `phase`,
+ *   .until-after). Find us mentions the RSVP until doors open (`descriptionUntilOpen`, swapped
+ *   with .until-open / .from-open).
  * - Then the Google Maps (yellow) and Waze (navy) buttons, the site's button pair. The old
  *   dialog's date and place lines are not repeated here: the footer and the Space section carry
  *   them.
@@ -30,11 +31,22 @@ export function MenuPanel() {
         <nav aria-label={contentsMenu.label}>
           <ul className="menu-list">
             {contentsEntries.map((entry) => (
-              <li key={entry.href} className={entry.href === nav.items.offers.href ? "until-after" : undefined}>
+              <li key={entry.href} className={entry.phase}>
                 <a href={entry.href} className="menu-link">
                   <span className="menu-link-title type-title">{entry.headline}</span>
                   <span className="menu-link-desc type-small">
-                    <RichText value={entry.description} />
+                    {entry.descriptionUntilOpen ? (
+                      <>
+                        <span className="until-open">
+                          <RichText value={entry.descriptionUntilOpen} />
+                        </span>
+                        <span className="from-open">
+                          <RichText value={entry.description} />
+                        </span>
+                      </>
+                    ) : (
+                      <RichText value={entry.description} />
+                    )}
                   </span>
                 </a>
               </li>

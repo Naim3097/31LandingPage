@@ -62,3 +62,15 @@ export const clock = {
 } as const;
 
 export type ClockVariant = keyof typeof clock;
+
+/**
+ * The Find us countdown (components/time/Countdown.tsx), before doors open: the lead over the
+ * figures, and the unit beside each figure. 1 reads `one`, every other number `other`.
+ */
+export const countdown = {
+  lead: "Doors open in",
+  day: { one: "day", other: "days" },
+  hour: { one: "hour", other: "hours" },
+  minute: "min",
+  second: "sec",
+} as const;

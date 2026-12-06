@@ -1,9 +1,13 @@
 import { PhotoSlot } from "@/components/PhotoSlot";
 import { Unbroken } from "@/components/prizes/Unbroken";
+import { Countdown } from "@/components/time/Countdown";
 import { EventClock } from "@/components/time/EventClock";
 import { ButtonLink } from "@/components/ui/Button";
 import { backCover } from "@/content/backcover";
+import { countdown } from "@/content/cover";
+import { guessesOpen } from "@/content/guess";
 import { EventDetails } from "./EventDetails";
+import { RsvpForm } from "./RsvpForm";
 
 /**
  * Find us (#find-us), brief section 9: the site's newsletter banner, larger. A rounded 12px panel
@@ -11,9 +15,16 @@ import { EventDetails } from "./EventDetails";
  *
  * Left: the white h2, the EventClock standfirst and, at the bottom, the closing '12.12' (yellow,
  * Figtree 600, shown whole). Right: the details, the yellow Google Maps button, the Waze outline
- * button, 'Add to calendar' (a white text link) and the recap. Phone and tablet: one column in
- * the same panel, the closing '12.12' last. After 10pm on 12 December (html[data-phase="after"])
- * 'Add to calendar' and the recap are hidden (.until-after). Layout: event.css.
+ * button, 'Add to calendar' (a white text link), the recap and the RSVP (#rsvp, RsvpForm.tsx,
+ * after a hairline).
+ * Phone and tablet: one column in the same panel, the closing '12.12' last.
+ *
+ * Until doors open (before and today) the standfirst reads "Doors open in" over the live
+ * countdown (Countdown.tsx); the EventClock line stays in it, visually hidden, as the countdown's
+ * screen-reader summary. From 10am on 12 December the countdown and the RSVP go (.until-open) and
+ * the EventClock line shows ("We’re open now, until 10pm."); an RSVP being filled in at that
+ * moment stays until it is sent. After 10pm (html[data-phase="after"])
+ * 'Add to calendar' and the recap are hidden too (.until-after). Layout: event.css.
  */
 export function BackCover() {
   const [maps, waze] = backCover.buttons;
@@ -35,7 +46,11 @@ export function BackCover() {
               </h2>
               <p className="event-standfirst type-body">
                 <EventClock variant="event" />
+                <span className="count-lead" aria-hidden="true">
+                  {countdown.lead}
+                </span>
               </p>
+              <Countdown />
             </div>
 
             <div className="event-info">
@@ -54,6 +69,7 @@ export function BackCover() {
               <p className="event-recap type-small until-after">
                 <Unbroken text={backCover.recap} separator=", " />
               </p>
+              <RsvpForm guessOpen={guessesOpen} />
             </div>
 
             <p aria-hidden="true" className="event-close type-figure">

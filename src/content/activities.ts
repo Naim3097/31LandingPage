@@ -69,7 +69,8 @@ export const guessThePokemon = {
   title: "Guess the Pokémon",
   line: "Who’s that Pokémon?",
   prizes: "Prizes: 5 Delta Packs and 7 random model blocks.",
-  takePart: "Enter the same way as Binder Appreciation.",
+  /** Links to the Guess the Pokémon section (#guess), right after the Activities band. Gone after 10pm on 12 December */
+  takePart: [{ text: "Send your guess", href: "#guess" }, " below."] satisfies Rich,
   photo: activityPhotos.guess as ImageSlot,
 } as const;
 

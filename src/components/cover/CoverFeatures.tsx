@@ -1,5 +1,5 @@
 import { Fragment, type ReactElement, type ReactNode } from "react";
-import { backCover } from "@/content/backcover";
+import { backCover, type DetailRow } from "@/content/backcover";
 import { event } from "@/content/event";
 
 /**
@@ -9,15 +9,18 @@ import { event } from "@/content/event";
  *
  * The four event facts already on the page, with the Find us panel's own terms as the titles:
  * Date, Hours, Where, Entry. "Where" is the short address (street and locality, without the
- * postcode) so it stays a two-line feature line, as the brief lists it.
+ * postcode) so it stays a two-line feature line, as the brief lists it. Entry has a before-doors
+ * version ("Walk in. RSVP if you can.") that gives way to its value at 10am (.until-open /
+ * .from-open), as in the Find us panel.
  */
 
-type Fact = { term: string; value: string; icon: ReactElement };
-type Draft = { term?: string; value?: string; icon: ReactElement };
+type Fact = { term: string; value: string; valueUntilOpen?: string; icon: ReactElement };
+type Draft = { term?: string; value?: string; valueUntilOpen?: string; icon: ReactElement };
 
 /** A row of the Find us details, by its term. */
-function detail(term: string) {
-  return backCover.details.find((row) => row.term === term);
+function detail(term: string): DetailRow | undefined {
+  const rows: readonly DetailRow[] = backCover.details;
+  return rows.find((row) => row.term === term);
 }
 
 const drafts: Draft[] = [
@@ -28,7 +31,12 @@ const drafts: Draft[] = [
     value: `${event.venue.streetAddress}, ${event.venue.locality}`,
     icon: <PinIcon />,
   },
-  { term: detail("Entry")?.term, value: detail("Entry")?.value, icon: <DoorIcon /> },
+  {
+    term: detail("Entry")?.term,
+    value: detail("Entry")?.value,
+    valueUntilOpen: detail("Entry")?.valueUntilOpen,
+    icon: <DoorIcon />,
+  },
 ];
 
 /** Only the facts whose term and value exist in content */
@@ -43,7 +51,18 @@ export function CoverFeatures() {
           <div className="cover-feature-text">
             <p className="type-h3 text-navy">{fact.term}</p>
             <p className="type-small">
-              <Phrases text={fact.value} />
+              {fact.valueUntilOpen ? (
+                <>
+                  <span className="until-open">
+                    <Phrases text={fact.valueUntilOpen} />
+                  </span>
+                  <span className="from-open">
+                    <Phrases text={fact.value} />
+                  </span>
+                </>
+              ) : (
+                <Phrases text={fact.value} />
+              )}
             </p>
           </div>
         </li>

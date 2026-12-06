@@ -284,6 +284,21 @@ export const activityPhotos = {
   },
 } as const satisfies Record<string, ImageSlot>;
 
+/* ------------------------------------------------------------------ guess the pokémon */
+
+/**
+ * The Guess the Pokémon picture (#guess), shown whole in the section's tile (contained, any
+ * aspect). null shows the "?" placeholder tile, on localhost, previews and the live site alike,
+ * and the guess form waits for the picture (guessesBeforePicture in guess.ts).
+ * To add it: put the file at public/media/guess/pokemon.png (never name the file after the
+ * answer), then set e.g.
+ *   { src: "/media/guess/pokemon.png", alt: "The Pokémon to guess", width: 1200, height: 1200 }
+ * with the file's real pixel size. Keep the alt as it is: it must not give the answer away.
+ * Export the file without metadata (e.g. Export As with Metadata: None, or exiftool -all=), and
+ * never name a layer or the document after the answer: the original is public at its URL.
+ */
+export const guessImage: RenderAsset | null = null;
+
 /* ------------------------------------------------------------------ event (back cover) */
 
 /** Decorative: blur and darkening are baked in. Serve small (540w phone, 1280w desktop) at quality 60, lazy. */

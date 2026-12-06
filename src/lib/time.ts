@@ -1,4 +1,5 @@
 import { event } from "@/content/event";
+import { DEVICE_STORAGE_KEY } from "@/lib/submissions/storage-key";
 
 /**
  * Launch timing, as absolute instants. Malaysia (Asia/Kuala_Lumpur) is UTC+8 all year with
@@ -41,14 +42,42 @@ export function daysToLaunch(ms: number): number {
   return Math.round((LAUNCH_DAY_START - startOfDay) / DAY);
 }
 
+export type CountdownParts = { days: number; hours: number; minutes: number; seconds: number };
+
 /**
- * Inline <head> script, runs before first paint: <html data-phase="before|today|open|after">
- * from the current time, so CSS can swap time-aware text (.when-* classes, styles/phase.css)
- * with no hydration mismatch. Without JS there is no attribute, which reads as "before".
- * Once event.launchOver is set, the server renders data-phase="after" and the script keeps it.
+ * The time left from `ms` until `target` (both absolute instants), in whole seconds split into
+ * days (24-hour blocks, not calendar days), hours, minutes and seconds. Zero once it has passed.
+ * The Find us countdown (components/time/Countdown.tsx) uses it with DOORS_OPEN, so the visitor's
+ * own time zone never matters.
+ */
+export function partsUntil(target: number, ms: number): CountdownParts {
+  let left = Math.max(0, Math.floor((target - ms) / 1000));
+  const days = Math.floor(left / 86_400);
+  left -= days * 86_400;
+  const hours = Math.floor(left / 3_600);
+  left -= hours * 3_600;
+  const minutes = Math.floor(left / 60);
+  return { days, hours, minutes, seconds: left - minutes * 60 };
+}
+
+/**
+ * Inline <head> script, runs before first paint:
+ * - <html data-phase="before|today|open|after"> from the current time, so CSS can swap
+ *   time-aware text (.when-*, .until-after, .until-open, .from-open; styles/phase.css) with no
+ *   hydration mismatch. Without JS there is no attribute, which reads as "before". Once
+ *   event.launchOver is set, the server renders data-phase="after" and the script keeps it.
+ * - <html data-rsvp="done"> and <html data-guess="done"> when this device remembers an RSVP or a
+ *   guess (lib/submissions/device.ts, one localStorage entry). The forms' server HTML then shows
+ *   a reserved, invisible box instead of the form until the confirmation replaces it right after
+ *   hydration, so a returning visitor never sees the form flash. Blocked storage is ignored.
  */
 const phaseExpression = event.launchOver
   ? `"after"`
   : `t<${LAUNCH_DAY_START}?"before":t<${DOORS_OPEN}?"today":t<${DOORS_CLOSE}?"open":"after"`;
 
-export const headScript = `(function(){var t=Date.now();document.documentElement.setAttribute("data-phase",${phaseExpression})})();`;
+const storageKey = JSON.stringify(DEVICE_STORAGE_KEY);
+
+export const headScript =
+  `(function(){var d=document.documentElement,t=Date.now();d.setAttribute("data-phase",${phaseExpression});` +
+  `try{var s=JSON.parse(localStorage.getItem(${storageKey})||"null");` +
+  `if(s&&s.rsvp)d.setAttribute("data-rsvp","done");if(s&&s.guess)d.setAttribute("data-guess","done")}catch(e){}})();`;

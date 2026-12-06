@@ -1,7 +1,7 @@
 /* ==========================================================================
    Shared UI in the site's component language: buttons, links, tag, product tile, rounded
    frame, card, hairline rows and rules, the dark-panel helper, skip link, image slots,
-   renders, figures, tallies and the clock. Flat: no shadows except the card's 1px one,
+   renders, figures, tallies, the clock and the forms. Flat: no shadows except the card's 1px one,
    no icons, no arrows, no underlines. Hovers are colour changes over 200ms.
    ========================================================================== */
 
@@ -403,5 +403,178 @@
     content: attr(data-reserve);
     visibility: hidden;
     pointer-events: none;
+  }
+
+  /* ---------- Forms (the site's contact form) ----------
+     RSVP (Find us) and Guess the Pokémon (components/forms). .form-grid: one column, gap 20px;
+     .form-grid-2 is two columns from 640px (.field-full spans both). .field: the label (16/24
+     #606882, 8px above the input; white on the dark panel) over the 48px input (#F8F9FB, 1px
+     #E5E7EB border, radius 6px, 16/24 navy text, 11px 19px) and the message under it (14/20 500,
+     the error red on white, white on the dark panel). Invalid: a 2px red ring inside. Focus: the
+     site's own ring (2px yellow inside plus a 20% yellow halo). .form-foot: the button and the
+     privacy line, stacked and full width on phones, side by side from 640px. A "couldn't send"
+     alert is the error red on white and the yellow on the dark panel, so it never reads like the
+     white privacy line under it. */
+  .form-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  @media (width >= 40rem) {
+    .form-grid-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 20px;
+    }
+    .form-grid-2 > .field-full {
+      grid-column: 1 / -1;
+    }
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    /* After a submit with errors the first one is scrolled into view: a little room under the header */
+    scroll-margin-top: 16px;
+  }
+  .field-label {
+    margin-bottom: 8px;
+    font-size: 16px;
+    line-height: 24px;
+    color: var(--color-body);
+  }
+  .on-dark .field-label {
+    color: var(--color-white);
+  }
+  .input {
+    display: block;
+    width: 100%;
+    height: 48px;
+    padding: 11px 19px;
+    border: 1px solid var(--color-line);
+    border-radius: 6px;
+    background: var(--color-surface);
+    color: var(--color-navy);
+    font: inherit;
+    /* 16px: no zoom on focus in iOS Safari */
+    font-size: 16px;
+    line-height: 24px;
+    transition:
+      border-color var(--dur) var(--ease-out),
+      box-shadow var(--dur) var(--ease-out);
+  }
+  select.input {
+    appearance: none;
+    padding-right: 47px;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23606882' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 19px center;
+  }
+  .input[aria-invalid="true"] {
+    border-color: transparent;
+    box-shadow: inset 0 0 0 2px var(--color-red);
+  }
+  .input:focus-visible {
+    outline: none;
+    border-color: transparent;
+    box-shadow:
+      0 0 0 2px rgb(249 184 9 / 0.2),
+      inset 0 0 0 2px var(--color-yellow);
+  }
+  .field-error {
+    margin-top: 8px;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--color-red-ink);
+  }
+  .on-dark .field-error {
+    color: var(--color-white);
+  }
+  .form-alert {
+    margin-top: 20px;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--color-red-ink);
+  }
+  .on-dark .form-alert {
+    color: var(--color-yellow);
+  }
+  .form-foot {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    margin-top: 24px;
+  }
+  .form-foot .btn {
+    width: 100%;
+  }
+  .form-note {
+    max-width: 34rem;
+    text-wrap: pretty;
+  }
+  @media (width >= 40rem) {
+    .form-foot {
+      flex-direction: row;
+      align-items: center;
+      gap: 20px;
+    }
+    .form-foot .btn {
+      width: auto;
+      flex: none;
+    }
+  }
+  /* The submit button: both labels in one cell, so "Sending…" never changes its size */
+  .btn-label {
+    display: grid;
+  }
+  .btn-label > * {
+    grid-area: 1 / 1;
+  }
+  .btn-label > [aria-hidden="true"] {
+    visibility: hidden;
+  }
+  .btn[aria-disabled="true"] {
+    cursor: progress;
+  }
+  /* The honeypot: off-screen, never seen */
+  .form-trap {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  /* The confirmation (DonePanel) in the form's place: its title takes focus after a submit,
+     with no ring (it is not a control) */
+  .form-box [tabindex="-1"]:focus {
+    outline: none;
+  }
+  .done-title {
+    text-wrap: pretty;
+  }
+  .done-line {
+    margin-top: 8px;
+    max-width: 34rem;
+    text-wrap: pretty;
+  }
+  .done-more {
+    margin-top: 16px;
+  }
+  /* The reset text button (44px) keeps clear of the cross-link above it */
+  .done-reset {
+    display: flex;
+    margin-top: 16px;
+  }
+  /* On the dark panel an inline link is the panel's yellow, white on hover */
+  .on-dark .link-inline {
+    color: var(--color-yellow);
+  }
+  @media (hover: hover) {
+    .on-dark .link-inline:hover {
+      color: var(--color-white);
+    }
   }
 }

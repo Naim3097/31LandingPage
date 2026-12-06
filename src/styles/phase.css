@@ -4,8 +4,18 @@
    HTML and tag each with the phase it belongs to:
      .when-before  .when-today  .when-open  .when-after   shown only in that phase
      .until-after                                         shown in every phase but "after"
+     .until-open                                          before and today only (gone from 10am
+                                                          on 12 December): the RSVP, the header's
+                                                          RSVP button, "RSVP if you can."
+     .from-open                                           open and after only: what they give
+                                                          way to
    Unlayered and !important so no display utility can bring a hidden variant back.
    Without JS there is no data-phase, which reads as "before".
+
+   The head script also writes html[data-rsvp="done"] and html[data-guess="done"] when this
+   device remembers an RSVP or a guess (lib/submissions/device.ts), so the forms' server HTML
+   shows a reserved, invisible box instead of the form until the confirmation takes over right
+   after hydration: a returning visitor never sees the form flash.
    ========================================================================== */
 
 html:is([data-phase="today"], [data-phase="open"], [data-phase="after"]) .when-before,
@@ -14,4 +24,46 @@ html:not([data-phase="open"]) .when-open,
 html:not([data-phase="after"]) .when-after,
 html[data-phase="after"] .until-after {
   display: none !important;
+}
+
+html:is([data-phase="open"], [data-phase="after"]) .until-open,
+html:not(:is([data-phase="open"], [data-phase="after"])) .from-open {
+  display: none !important;
+}
+
+/* ---------- The forms' first paint (components/forms, data-view="auto" until hydration) ---------- */
+
+.form-reserve {
+  display: none;
+}
+
+html[data-rsvp="done"] .form-box[data-form="rsvp"][data-view="auto"] .form-main,
+html[data-guess="done"] .form-box[data-form="guess"][data-view="auto"] .form-main {
+  display: none;
+}
+
+html[data-rsvp="done"] .form-box[data-form="rsvp"][data-view="auto"] .form-reserve,
+html[data-guess="done"] .form-box[data-form="guess"][data-view="auto"] .form-reserve {
+  display: block;
+  visibility: hidden;
+}
+
+/* Each confirmation's cross-link points to the other form, so it is not there when the device
+   remembers both: the reserve drops its line too and keeps the confirmation's height */
+html[data-rsvp="done"][data-guess="done"] .form-reserve .done-more {
+  display: none;
+}
+
+/* No JS: the forms cannot send (their action runs in the browser), so they say so instead */
+.form-nojs {
+  display: none;
+}
+
+html:not([data-phase]) .form-box form {
+  display: none;
+}
+
+html:not([data-phase]) .form-nojs {
+  display: block;
+  margin-top: 16px;
 }

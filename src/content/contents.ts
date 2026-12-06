@@ -9,11 +9,15 @@ import type { Rich } from "./types";
  */
 
 export type ContentsEntry = {
-  /** The entry's place in the page order (01 to 07). The site's plain menu shows no numbers. */
+  /** The entry's place in the page order (01 to 08). The site's plain menu shows no numbers. */
   numeral: string;
   headline: string;
   description: Rich;
+  /** Shown instead of `description` until doors open (10am on 12 December) */
+  descriptionUntilOpen?: Rich;
   href: `#${string}`;
+  /** "until-after": the entry leaves the menu at 10pm on 12 December (styles/phase.css) */
+  phase?: "until-after";
 };
 
 export const contentsEntries: readonly ContentsEntry[] = [
@@ -25,10 +29,24 @@ export const contentsEntries: readonly ContentsEntry[] = [
     headline: "Sixty ETBs. One day.",
     description: ["Launch-day prices ", { text: "from RM279", tone: "sun" }, "."],
     href: "#offers",
+    phase: "until-after",
   },
   { numeral: "05", headline: "Your move.", description: ["Live Bidding, prizes to win and casual play."], href: "#activities" },
-  { numeral: "06", headline: "What’s on the table.", description: ["Every prize confirmed so far."], href: "#prizes" },
-  { numeral: "07", headline: "Twelve hours of cards.", description: ["Saturday 12.12, 10am to 10pm, and directions."], href: "#find-us" },
+  {
+    numeral: "06",
+    headline: "Who’s that Pokémon?",
+    description: ["Guess the Pokémon. Winners on 12.12."],
+    href: "#guess",
+    phase: "until-after",
+  },
+  { numeral: "07", headline: "What’s on the table.", description: ["Every prize confirmed so far."], href: "#prizes" },
+  {
+    numeral: "08",
+    headline: "Twelve hours of cards.",
+    description: ["Saturday 12.12, 10am to 10pm, and directions."],
+    descriptionUntilOpen: ["Saturday 12.12, 10am to 10pm, directions and RSVP."],
+    href: "#find-us",
+  },
 ];
 
 export const contentsMenu = {

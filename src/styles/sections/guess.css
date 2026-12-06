@@ -1,0 +1,86 @@
+/* guess.css: Guess the Pokémon (#guess, components/guess), right after the Activities band and
+   before Prizes. Unlayered and imported after the foundation, so it overrides it.
+
+   The site's product-detail layout: the image tile beside the heading and the action.
+   - Phones: the head (h2, sub, prizes), the tile (1:1, full width), then the form.
+   - 768 to 1023px: the tile left (5fr, 1:1, top-aligned), the head and a one-column form right
+     (7fr: too narrow for the Mobile number and Email pair).
+   - From 1024px: two equal columns, the tile 606 x 511 at 1440 (the site's product image).
+   The tile is the product tile (#F6F7FB, radius 8px); until the picture is set it holds a navy
+   "?" in Figtree 600, 160px (240px from 1024px). The form is the shared Forms block (ui.css). */
+
+.guess-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "head"
+    "tile"
+    "body";
+  row-gap: 28px;
+}
+
+.guess-head {
+  grid-area: head;
+}
+
+.guess-head :is(h2, p) {
+  text-wrap: pretty;
+}
+
+.guess-prizes {
+  margin-top: 12px;
+}
+
+.guess-tile {
+  grid-area: tile;
+  aspect-ratio: 1 / 1;
+  padding: 24px;
+}
+
+.guess-mark {
+  color: var(--color-navy);
+  font-size: 160px;
+  user-select: none;
+}
+
+.guess-body {
+  grid-area: body;
+  min-width: 0;
+}
+
+@media (width >= 48rem) {
+  .guess-grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "tile head"
+      "tile body";
+    column-gap: 32px;
+  }
+
+  .guess-tile {
+    align-self: start;
+  }
+}
+
+/* The 7fr column is too narrow for a pair */
+@media (width >= 48rem) and (width < 64rem) {
+  .guess .form-grid-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (width >= 64rem) {
+  .guess-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 64px;
+  }
+
+  .guess-tile {
+    aspect-ratio: 606 / 511;
+  }
+
+  .guess-mark {
+    font-size: 240px;
+  }
+}

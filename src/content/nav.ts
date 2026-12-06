@@ -2,6 +2,8 @@ import { event } from "./event";
 
 /**
  * Nav, skip link and the fixed header. The phone menu's entries live in contents.ts.
+ * phase "until-after": the link leaves the header's text nav after 10pm on 12 December, as the
+ * matching menu entry does (styles/phase.css).
  */
 export const nav = {
   /** First element in <body>, links to Find us */
@@ -9,12 +11,16 @@ export const nav = {
   /** aria-label of the wordmark link (#top) */
   homeLabel: "Back to top: 31 Cafe and Collectibles",
   items: {
-    offers: { label: "Offers", href: "#offers" },
+    offers: { label: "Offers", href: "#offers", phase: "until-after" },
+    /** The header's yellow button from 10am on 12 December (and the last text nav link) */
     findUs: { label: "Find us", href: "#find-us" },
+    /** The header's yellow button until doors open (10am on 12 December): the RSVP in Find us */
+    rsvp: { label: "RSVP", href: "#rsvp" },
     /** Text button that opens the phone menu panel (a popover); it reads contentsMenu.close while open */
     menu: { label: "Menu" },
     /** Header text nav from 1024px (structural labels, as the site's text nav) */
     activities: { label: "Activities", href: "#activities" },
+    guess: { label: "Guess the Pokémon", href: "#guess", phase: "until-after" },
     prizes: { label: "Prizes", href: "#prizes" },
     space: { label: "The space", href: "#space" },
   },
