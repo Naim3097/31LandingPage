@@ -48,7 +48,10 @@ export type HeroMedia = { portrait: HeroOrientation; landscape: HeroOrientation 
 
 /* ------------------------------------------------------------------ cover */
 
-/** The cover film (M1). Posters are frame 0 of each master, served through getImageProps. */
+/**
+ * The cover film (M1): three slides of the BICO mascot, dissolving one into the next. Posters are
+ * frame 0 of each film (the first slide), served through getImageProps.
+ */
 export const heroMedia: HeroMedia = {
   portrait: {
     sources: [
@@ -89,21 +92,21 @@ export const illustrativePhotos = true;
 
 /* ------------------------------------------------------------------ intro: the five items */
 
-const plate = (n: number, name: string, alt: string): ImageSlot => ({
-  src: `/media/intro/plate-${n}-${name}.jpg`,
+const plate = (name: string, alt: string): ImageSlot => ({
+  src: `/media/intro/${name}.jpg`,
   alt,
-  aspect: { phone: "63 / 88" },
+  aspect: { phone: "1 / 1" },
   focal: { phone: "50% 50%" },
-  standIn: true,
+  standIn: false,
 });
 
-/** Five card-shaped photos, in the items' order, cropped round in the intro. Exported at 1260x1760 (63:88). */
+/** 31's five illustrations (black and yellow), in the items' order, cropped round in the intro. Exported square at 800x800. */
 export const introPlates: readonly ImageSlot[] = [
-  plate(1, "collect", "A Japanese Dark Blastoise card on a stand in a lit display cabinet"),
-  plate(2, "play", "Hands gripping blue-sleeved cards mid-match"),
-  plate(3, "trade", "A vintage Lapras card in a toploader, held out on an open palm"),
-  plate(4, "discover", "A Giratina V alternate-art card catching the light"),
-  plate(5, "stay", "A layered iced matcha on a dark wooden bar"),
+  plate("collect", "Illustration: a card, a graded slab and a sealed box"),
+  plate("play", "Illustration: two players holding cards across a playmat marked 31"),
+  plate("trade", "Illustration: two hands swapping cards"),
+  plate("discover", "Illustration: cards fanning out of a torn-open booster pack"),
+  plate("stay", "Illustration: a takeaway coffee cup marked 31 on a café table"),
 ];
 
 /* ------------------------------------------------------------------ space: the photo essay */
@@ -117,10 +120,41 @@ export type SpaceSlots = {
 };
 
 /**
- * 31's own interior photos, slot for slot (shot list in the spec, 4.4). While this is null the
- * section never claims a stand-in as 31's. Set it, with captions, to switch the section to `real`.
+ * 31's own photos, slot for slot (supplied 6 Dec 2026). No captions yet: add a `caption` to a
+ * slot once 31 approves one. Set this back to null to fall back to the stand-ins below.
  */
-const spaceReal: SpaceSlots | null = null;
+const spaceReal: SpaceSlots | null = {
+  aperture: {
+    src: "/media/space/main-phone.jpg",
+    desktopSrc: "/media/space/main-desktop.jpg",
+    alt: "Charmander, Gengar and Squirtle figures in a mossy display by the shop window",
+    aspect: { phone: "35 / 33", desktop: "851 / 536" },
+    focal: { phone: "52% 58%", desktop: "50% 55%" },
+    standIn: false,
+  },
+  pairBack: {
+    src: "/media/space/pair-bag-phone.jpg",
+    desktopSrc: "/media/space/pair-bag-desktop.jpg",
+    alt: "A 31 Cafe & Collectibles paper bag on the counter",
+    aspect: { phone: "3 / 2", desktop: "4 / 5" },
+    focal: { phone: "61% 50%", desktop: "50% 50%" },
+    standIn: false,
+  },
+  pairFront: {
+    src: "/media/space/pair-pastry.jpg",
+    alt: "A croissant on a steel plate in the café's pastry case",
+    aspect: { phone: "4 / 5" },
+    focal: { phone: "50% 35%" },
+    standIn: false,
+  },
+  cafe: {
+    src: "/media/space/cafe-drinks.jpg",
+    alt: "Chocolate sauce being poured into a row of iced drinks in 31 cups",
+    aspect: { phone: "3 / 2" },
+    focal: { phone: "50% 60%" },
+    standIn: false,
+  },
+};
 
 const spaceStandIns: SpaceSlots = {
   aperture: {
@@ -246,41 +280,40 @@ export const renders = {
 
 export const activityPhotos = {
   liveBidding: {
-    src: "/media/activities/live-bidding.jpg",
-    alt: "A single trading card raised between fingertips against black",
-    aspect: { phone: "4 / 5" },
-    focal: { phone: "44% 46%" },
-    standIn: true,
+    src: "/media/activities/bidding.jpg",
+    alt: "Booster boxes and a mystery box on gold podiums, bidding paddles raised in front",
+    aspect: { phone: "3 / 2" },
+    focal: { phone: "50% 50%" },
+    standIn: false,
   },
   binder: {
-    src: "/media/activities/binder-phone.jpg",
-    desktopSrc: "/media/activities/binder-desktop.jpg",
-    alt: "Rows of vintage holographic Pokémon cards in hard holders",
-    aspect: { phone: "4 / 5", desktop: "3 / 2" },
-    focal: { phone: "50% 38%", desktop: "50% 38%" },
-    standIn: true,
+    src: "/media/activities/binder-open.jpg",
+    alt: "An open binder of Pokémon cards standing on a wooden table, against yellow",
+    aspect: { phone: "3 / 2" },
+    focal: { phone: "50% 50%" },
+    standIn: false,
   },
   sipFlip: {
-    src: "/media/activities/sip-flip.jpg",
-    alt: "A latte on a dark slate table",
-    aspect: { phone: "4 / 5" },
-    focal: { phone: "45% 42%" },
-    standIn: true,
+    src: "/media/activities/sip-flip-cups.jpg",
+    alt: "Four hands raising iced drinks in 31 cups, two with an X marked under the cup",
+    aspect: { phone: "3 / 2" },
+    focal: { phone: "52% 50%" },
+    standIn: false,
   },
   guess: {
-    src: "/media/activities/guess.jpg",
-    alt: "A gold metal Pikachu card catching the light",
-    aspect: { phone: "1 / 1" },
-    focal: { phone: "50% 52%" },
-    standIn: true,
+    // The same file as the Guess the Pokémon picture (guessImage). The alt must not give the answer away
+    src: "/media/guess/pokemon.jpg",
+    alt: "Three Pokémon silhouettes on yellow, each marked with a question mark",
+    aspect: { phone: "3 / 2" },
+    focal: { phone: "50% 50%" },
+    standIn: false,
   },
   battles: {
-    src: "/media/activities/battles-phone.jpg",
-    desktopSrc: "/media/activities/battles-desktop.jpg",
-    alt: "Two players facing each other across a long table with decks and dice",
-    aspect: { phone: "3 / 2", desktop: "16 / 9" },
-    focal: { phone: "50% 55%", desktop: "50% 55%" },
-    standIn: true,
+    src: "/media/activities/battles-tables.jpg",
+    alt: "Players at café tables with yellow chairs, mid-game under a 31 Cafe & Collectibles screen",
+    aspect: { phone: "3 / 2" },
+    focal: { phone: "50% 50%" },
+    standIn: false,
   },
 } as const satisfies Record<string, ImageSlot>;
 
@@ -297,7 +330,12 @@ export const activityPhotos = {
  * Export the file without metadata (e.g. Export As with Metadata: None, or exiftool -all=), and
  * never name a layer or the document after the answer: the original is public at its URL.
  */
-export const guessImage: RenderAsset | null = null;
+export const guessImage: RenderAsset | null = {
+  src: "/media/guess/pokemon.jpg",
+  alt: "The Pokémon to guess",
+  width: 1785,
+  height: 1350,
+};
 
 /* ------------------------------------------------------------------ event (back cover) */
 

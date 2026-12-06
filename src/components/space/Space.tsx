@@ -10,7 +10,7 @@ import { SpaceGrid } from "./SpaceGrid";
  *
  * The h2 and the body (16/24 #606882), then the photos in the site's rounded image style:
  * - real: 31's photos in all four slots, with their captions (SpaceGrid).
- * - standIn: the stand-ins, no captions (previews and local only; production never runs it).
+ * - standIn: the stand-ins, no captions (while spaceReal in assets.ts is null).
  * - noPhoto: the aperture (hero_seq_4) alone, full width. No pair, no café line.
  */
 export function Space() {

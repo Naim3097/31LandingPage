@@ -11,7 +11,7 @@ export const guessSection = {
   /** The approved Activity 04 line, as the section's h2: "Who’s that Pokémon?" */
   title: { text: guessThePokemon.line },
   sub: "Name the Pokémon in the picture. Only your first guess counts. Winners are picked and announced at the launch on 12.12.",
-  /** Activity 04's prize line: "Prizes: 5 Delta Packs and 7 random model blocks." */
+  /** Activity 04's prize line: "Prizes: 5 Delta Packs and 7 selected model blokees." */
   prizes: guessThePokemon.prizes,
   /** The "?" tile's accessible name while `guessImage` (assets.ts) is null. Never name the Pokémon */
   placeholderLabel: "The Pokémon to guess (picture to come)",

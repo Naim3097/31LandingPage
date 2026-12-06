@@ -318,8 +318,8 @@ never graded or mirrored.
 
 | Mode | When | What shows |
 | --- | --- | --- |
-| `real` | as soon as `spaceReal` is set | 31's photos in all four slots, with captions |
-| `standIn` | until then, everywhere, the live site included (`standInsLive = true`, the agency's call on 4 Dec 2026) | stock photos with no captions; the footer's "Some photographs are illustrative." covers them |
+| `real` | as soon as `spaceReal` is set (now, since 6 Dec 2026) | 31's photos in all four slots; a caption shows under a photo once its slot has one |
+| `standIn` | while `spaceReal` is `null`, everywhere, the live site included (`standInsLive = true`, the agency's call on 4 Dec 2026) | stock photos with no captions; the footer's "Some photographs are illustrative." covers them |
 | `noPhoto` | only if `standInsLive` is switched off: production (`VERCEL_ENV=production`) then runs it until `real` | headline, body and one full-width rounded photo (fingertips on yellow sleeves) |
 
 To go `real`, fill `spaceReal` in `assets.ts` with four slots: the main room (the large photo
@@ -330,8 +330,14 @@ side), and the café bar (the photo above the café line).
 an AV1 WebM, an H.264 MP4 and a poster (frame 0 as PNG). Replace the files in
 `public/media/hero/` (same names) and nothing else changes. What the page expects:
 
-- 14s loop at 24fps, no audio. Portrait 720x1280 (WebM 1.0MB or less, MP4 1.2MB or less),
-  landscape 1280x720 (1.1MB / 1.3MB). Export clean, without grain.
+- A loop at 24fps, no audio. Portrait 720x1280 (WebM about 0.4MB, MP4 about 0.9MB), landscape
+  1280x720 (about 0.5MB / 1.2MB). Export clean, without grain.
+- Now 10.5s, three slides of the BICO mascot (supplied 6 Dec 2026): the mascot waving, at the card
+  table, then with a coffee. Each holds 2.75s with a slow push-in and dissolves into the next
+  over 0.75s; the last dissolves back into the first, so the loop has no cut. The posters are
+  the first slide, at 1920x1080 and 1080x1920. Each portrait slide holds the whole mascot in its
+  middle 4:5, which is what the phone banner shows; above and below it is a blurred close-up of
+  the same picture. The old card footage is gone from the film.
 - The banner crops the film from its centre (`object-fit: cover`): the landscape version at 3:2
   to 16:10 from 480px wide (a little off the sides), the portrait version at 4:5 below 480px (the
   middle 70% of its height). The copy sits on the left of the banner over a dark left-to-right
@@ -348,8 +354,7 @@ ffmpeg -i film-portrait.mp4 -frames:v 1 poster-portrait.png
   (the same for landscape at 1280x720). The film loads after the page, never for reduced motion,
   Save-Data or 2G, pauses off screen, and has a Pause control.
 
-Replace hero shot 3 and the Live Bidding photo first: both show Yu-Gi-Oh cards, a game 31 does
-not list. The Find us backdrop also shows another game's cards, but it is blurred to texture.
+The Find us backdrop shows another game's cards, but it is blurred to texture.
 
 **The Guess the Pokémon picture** is `guessImage` in `assets.ts`. Put the file at
 `public/media/guess/pokemon.png` (any name that does not give the answer away; PNG or JPG; square
@@ -385,9 +390,9 @@ guess." until the picture is set.
 
 | Flag | File | Now | Turn it when |
 | --- | --- | --- | --- |
-| `standIn` (per slot) | `src/content/assets.ts` | `true` everywhere | that slot holds 31's own photo |
+| `standIn` (per slot) | `src/content/assets.ts` | `false` for the Intro illustrations, the Space photos and all five Activities cards (31's own, 6 Dec 2026); `true` for the Discover singles photo and the Find us backdrop | that slot holds 31's own photo |
 | `illustrativePhotos` | `src/content/assets.ts` | `true` | 31's photos have replaced the stock; it removes "Some photographs are illustrative." from the footer |
-| `guessImage` | `src/content/assets.ts` | `null`: a "?" tile in the Guess the Pokémon section | 31 supplies the picture (see Swapping in); it replaces the "?" |
+| `guessImage` | `src/content/assets.ts` | set (`/media/guess/pokemon.jpg`, 6 Dec 2026): the picture shows in the Guess the Pokémon section | `null` brings back the "?" tile |
 | `guessesBeforePicture` | `src/content/guess.ts` | `true`: the guess form is open before the picture is up | `false` makes the form wait for the picture (a guess at the "?" uses up that person's one guess) |
 | `binderPrizeImage` | `src/content/assets.ts` | `false` | 31 confirms the Binder Appreciation prize is the 30th Celebration Binder Collection; it shows the render in the Prizes ledger |
 | `prizeTotalConfirmed` | `src/content/prizes.ts` | `false` | 31 confirms the Sip & Flip and Guess the Pokémon totals; the Prizes sub becomes "88 prizes across three activities, plus 15 lots to bid on." |
@@ -409,21 +414,19 @@ These stay off the page until 31 answers:
    The exact name and edition of the OP-18 Box.
 5. Does 31 buy cards from walk-ins? If yes, the Intro's Trade item (`intro.ts`) can say "Buy, sell
    or swap."
-6. 31's interior photos for the Space section (the live site shows stock stand-ins until then) and 31's own
-   footage (replace hero shot 3 and the Live Bidding photo first: both show Yu-Gi-Oh cards).
+6. Captions for the
+   Space photos (31's photos are in since 6 Dec 2026, without captions).
 7. 31's official logo file for `brandLogo` (the SVG wordmark stands in for it), and whether the
    page may use the site's licensed face, Euclid Circular A (Figtree stands in; swap it in
    `layout.tsx` and `--font-sans` in `tokens.css`).
 
 About the RSVP and Guess the Pokémon:
 
-8. The picture: when will it be supplied? Guesses are open now beside the "?" tile, and only a
-   person's first guess counts, so anyone who guesses before the picture is up has used their
-   guess. To close the form until the picture is in, set `guessesBeforePicture` to `false` in
-   `src/content/guess.ts`.
-9. Card 04's photo is a stand-in gold Pikachu card ("A gold metal Pikachu card catching the
-   light"), right above the challenge. It reads as a hint or a red herring. Replace it with a
-   neutral photo?
+8. The picture is in (6 Dec 2026) and shows three silhouettes, while the sub reads "Name the
+   Pokémon in the picture." and the form has one "Your guess" field. Which one is to be named, or
+   all three? Anyone who guessed at the "?" tile before the picture went up has used their guess.
+9. Resolved 6 Dec 2026: card 04 now shows the picture to guess itself (the same file as
+   `guessImage`).
 10. When do guesses close? Set `submissionWindows.guess` to the draw time. For now it is 10pm on
     12 December.
 11. Winners: are they drawn from correct answers only? Must they be at the launch, and how are
@@ -443,5 +446,3 @@ Also to decide before 12 December:
 - After 10pm on 12 December the Activities sub still reads "All five run on 12.12. Times and
   details to follow on @31.collectibles." It needs an after version (for example the spec's "All
   five ran on 12.12."), added to `activities.ts` with the `.when-after` / `.until-after` classes.
-- The Space section's stock stand-ins, live since 4 Dec 2026, include framed Yu-Gi-Oh cards (the
-  large photo from 768px), a game 31 does not list. Replace that slot first when 31's photos arrive.

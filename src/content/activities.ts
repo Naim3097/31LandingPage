@@ -29,7 +29,7 @@ export const liveBidding = {
     rows: [
       { name: "UPC Celebration", count: 4 },
       { name: "Storm Emeralda Box", count: 5 },
-      { name: "Random Booster Boxes", count: 6 },
+      { name: "Selected Booster Boxes", count: 6 },
     ] satisfies LotRow[],
     /** Total row, below a strong rule */
     total: { label: "Total", value: "15 lots", count: 15 },
@@ -68,7 +68,7 @@ export const guessThePokemon = {
   numeral: "04",
   title: "Guess the Pokémon",
   line: "Who’s that Pokémon?",
-  prizes: "Prizes: 5 Delta Packs and 7 random model blocks.",
+  prizes: "Prizes: 5 Delta Packs and 7 selected model blokees.",
   /** Links to the Guess the Pokémon section (#guess), right after the Activities band. Gone after 10pm on 12 December */
   takePart: [{ text: "Send your guess", href: "#guess" }, " below."] satisfies Rich,
   photo: activityPhotos.guess as ImageSlot,

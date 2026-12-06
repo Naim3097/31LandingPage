@@ -38,7 +38,7 @@
   text-align: center;
 }
 
-/* The circle: the slot is square here (its card-shaped 63:88 photo is cropped round at the
+/* The circle: the slot is square here (its square illustration is cropped round at the
    slot's focal point). It never grows wider than its column, so nothing overflows at 320px. */
 .intro-circle {
   width: min(var(--intro-circle), 100%);

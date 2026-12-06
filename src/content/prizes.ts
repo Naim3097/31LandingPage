@@ -26,7 +26,7 @@ export const ledger: readonly LedgerRow[] = [
   { figure: "50", value: 50, item: "Funpacks", source: "Sip & Flip" },
   { figure: "18", value: 18, item: "Delta Packs", source: "Binder Appreciation 10 · Sip & Flip 3 · Guess the Pokémon 5" },
   { figure: "10", value: 10, item: "Pitch Black Packs", source: "Binder Appreciation" },
-  { figure: "7", value: 7, item: "Random model blocks", source: "Guess the Pokémon" },
+  { figure: "7", value: 7, item: "Selected model blokees", source: "Guess the Pokémon" },
 ];
 
 /** The row where words replace the figure */
