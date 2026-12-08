@@ -26,10 +26,21 @@ const subscribeSecond = (onTick: () => void) => {
   return () => window.clearTimeout(id);
 };
 
-/** Minute ticks (as EventClock's): the snapshot is the current minute */
+/**
+ * Minute ticks aligned just after the clock's minute boundary (as subscribeSecond), so a window
+ * that closes on the minute (submissionWindows.guess, midnight going into 12 December) closes the
+ * forms within milliseconds of it, not up to a minute late depending on when the page loaded.
+ * The snapshot is the current minute.
+ */
 const subscribeMinute = (onTick: () => void) => {
-  const id = window.setInterval(onTick, MINUTE);
-  return () => window.clearInterval(id);
+  let id = 0;
+  const delay = () => MINUTE + 10 - (Date.now() % MINUTE);
+  const next = () => {
+    onTick();
+    id = window.setTimeout(next, delay());
+  };
+  id = window.setTimeout(next, delay());
+  return () => window.clearTimeout(id);
 };
 
 const noSubscription = () => () => {};

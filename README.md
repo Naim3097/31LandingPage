@@ -1,17 +1,26 @@
-# 31 Collectibles Official Launch: landing page
+# 31 Cafe & Collectibles Official Launch: landing page
 
-One page for the **31 Collectibles Official Launch**, Saturday 12 December 2026, 10am to 10pm
-(Malaysia time), at Level 1, Menara 8trium, Bandar Sri Damansara, 52200 Kuala Lumpur.
+One page for the **31 Cafe & Collectibles Official Launch**, Saturday 12 December 2026, 10am to
+10pm (Malaysia time), at Level 1, Menara 8trium, Bandar Sri Damansara, 52200 Kuala Lumpur.
 
-The page tells people what is on and how to get there. It also takes two kinds of entry: an RSVP
-(in the Find us panel, until doors open at 10am) and Guess the Pokémon (its own section after
-Activities). Walking in is still fine. Entries go to a Google Sheet; see
+The page tells people what is on and how to get there, and ends with the terms and conditions for
+every offer and activity on the day. It also takes two kinds of entry: an RSVP (in the Find us
+panel, until doors open at 10am) and Guess the Pokémon (its own section after Activities, until
+11:59pm on Friday 11 December). Walking in is still fine. Entries go to a Google Sheet; see
 [Submissions](#submissions-rsvp-and-guess-the-pokémon).
 
 It is presented in the UI language of the main website, **31collectibles.com**, so it reads as
 part of that site: the same header and footer, the same container, type, colours, buttons, cards
 and image tiles (see [Design](#design)). The words, photos, renders, the film and the big figures
-(12.12, RM279 and RM299, 50 and 10 units, 21 winners, the prize ledger) are the approved ones.
+(12.12, RM279 and RM299, 50 and 10 units, 31, 55 and 12 winners, the prize ledger) are the
+approved ones. The launch-day content follows 31's brief of 8 December 2026 (the brand name, the
+activity names Bid Battle, Binder Flex and Sip & Flip: Lucky Cup, four more offers, and the terms
+and conditions). The brief changes no post-launch content: the cover's after line, the clock
+lines, the Prizes coda, the closed RSVP and the after meta description read word for word as
+before. What the after-10pm page still shows of the launch day (the activity cards, card 03's
+photo, the prize ledger and the menu's Activities and Prizes lines) follows the brief like the
+rest of the page, as does the brand name, and the Activities sub there now ends at "All five
+run on 12.12."
 
 Two client revisions from 4 December still hold: Discover shows its six products on one even grid
 (`ProductGrid.tsx`), and the closing "12.12" in Find us is shown whole.
@@ -82,11 +91,12 @@ The main website is the only reference. Values were measured from the live site 
 | Intro (`#intro`) | `src/components/intro/` | `intro.css` |
 | Space (`#space`) | `src/components/space/` | `space.css` |
 | Discover (`#discover`) | `src/components/discover/` | `discover.css` |
-| Offers (`#offers`) | `src/components/offers/` | `offers.css` |
+| Offers (`#offers`) | `src/components/offers/` (`OfferPage` for the two ETBs, `DealCard` for the four deals) | `offers.css` |
 | Activities (`#activities`) | `src/components/activities/` | `activities.css` |
 | Guess the Pokémon (`#guess`) | `src/components/guess/` (`GuessSection`, `GuessTile`, `GuessForm`) | `guess.css` |
 | Prizes (`#prizes`) | `src/components/prizes/` | `prizes.css` |
 | Find us (`#find-us`) | `src/components/event/` (the RSVP is `RsvpForm.tsx`) | `event.css` |
+| Terms and conditions (`#terms`) | `src/components/terms/` | `terms.css` |
 | Footer | `src/components/footer/` | `footer.css` |
 
 Shared pieces: `src/app/layout.tsx` (the font, metadata, JSON-LD, the inline head script),
@@ -111,17 +121,18 @@ content file and the page follows. Apostrophes are typographic (’) on purpose.
 | --- | --- |
 | Page title, meta description (and its after-the-launch version), share image alt | `src/content/meta.ts` |
 | Event facts: name, date, hours, venue, address parts, Google Maps, Waze, website, Instagram, TikTok, calendar link, `launchOver` | `src/content/event.ts` |
-| Skip link, header nav labels (the Guess the Pokémon link among them; `phase: "until-after"` takes a link out of the nav after 10pm on 12 December), Menu, Explore Products, the header's yellow button (RSVP until 10am on 12 December, then Find us), wordmark label, desktop running line | `src/content/nav.ts` |
-| Menu panel: the eight entries (Find us has a before-doors description), Close and the two buttons (the old dialog's foot lines stay in the file but are not shown: the footer and the Space section carry them) | `src/content/contents.ts` |
+| Skip link, header nav labels (Guess the Pokémon and T&C among them; `phase: "until-after"` takes a link out of the nav after 10pm on 12 December), Menu, Explore Products, the header's yellow button (RSVP until 10am on 12 December, then Find us), wordmark label, desktop running line | `src/content/nav.ts` |
+| Menu panel: the nine entries (Find us has a before-doors description), Close and the two buttons (the old dialog's foot lines stay in the file but are not shown: the footer and the Space section carry them) | `src/content/contents.ts` |
 | Hero: label, date, h1, cover lines (and after version), side card titles, buttons, film Pause/Play; the time-aware lines for the hero meta and the Find us standfirst (`clock`); the Find us countdown (`countdown`) | `src/content/cover.ts` |
 | Intro: headline, lead, paragraph, the five items | `src/content/intro.ts` |
 | Space: headline, body, café line | `src/content/space.ts` |
 | Discover: headline, Shop online, lead, the six product names, closing, pull line | `src/content/discover.ts` |
-| Offers: headline, sub, tag, both offers (prices, savings, details, units, feet), closing | `src/content/offers.ts` |
-| Activities: sub, the five listings, lot table, prizes, take-part lines (card 04's links to the Guess section) | `src/content/activities.ts` |
+| Offers: headline, sub, tag, both ETB offers (prices, savings, details, units, feet), the four deals (`deals`), the deal foot and the Terms link label, closing | `src/content/offers.ts` |
+| Activities: the sub (its T&C link leaves at 10pm), the five listings, lot table, prizes, take-part lines (card 04's links to the Guess section), Terms link label | `src/content/activities.ts` |
 | Guess the Pokémon section: h2, sub, prizes line, the label of the "?" tile, the "The picture isn’t up yet." panel (shown in the form's place only while `guessesBeforePicture` is `false`), and that flag | `src/content/guess.ts` |
-| Prizes: sub, ledger rows, lots, footnote, coda | `src/content/prizes.ts` |
+| Prizes: sub, ledger rows, lots, coda | `src/content/prizes.ts` |
 | Find us: headline, details (Entry has a before-doors version), buttons, recap, closing figure | `src/content/backcover.ts` |
+| Terms and conditions: h2, intro line, General terms, Offer terms, Activity terms (31's approved wording, 8 December 2026) | `src/content/terms.ts` |
 | Footer: column headings, event line, address, links, fine print, Back to top | `src/content/colophon.ts` |
 | Alt text, captions, image flags, the Guess the Pokémon picture (`guessImage`) | `src/content/assets.ts` |
 | Calendar file (the "Add to calendar" links in Find us and the footer; the RSVP confirmation sits under the Find us one). If you change it, raise `SEQUENCE` and update `DTSTAMP`, so calendars that already have it take the change | `public/launch.ics` |
@@ -131,10 +142,15 @@ Headlines wrap on their own, as on the site. If you change a line of copy, check
 and 390px wide.
 
 Rules the copy keeps (spec section 5): numerals everywhere except headlines; no em dashes; no
-hype words; no auction words (lot, bid, hammer) near the offers; no "exclusive", "free",
-"contests", "while units last" or per-customer limits; never instagram.com/31collectibles
-(without the dot), which is an unrelated account. Never add timings, rules, prizes or contents
-that 31 has not confirmed.
+hype words; no "exclusive", "free" or "contests"; never instagram.com/31collectibles (without
+the dot), which is an unrelated account. Never add timings, rules, prizes or contents that 31
+has not confirmed.
+
+Limits and stock: the terms and conditions (`src/content/terms.ts`) carry 31's approved wording
+(8 December 2026), including "while stocks last" and the per-person limits, and stay word for
+word as approved. Everywhere else, the Offers section included, there are still no limits and no
+"while units last" or "while stocks last"; each of the six offers links to its own terms
+instead ("Terms" in its foot). The Offers section still has no auction words (lot, bid, hammer).
 
 ## Time-aware text and the after state
 
@@ -145,7 +161,16 @@ Malaysia time (`Asia/Kuala_Lumpur`), whatever the visitor's own time zone.
   `MotionDirector` switches it live at each boundary. CSS classes `.when-before`, `.when-today`,
   `.when-open`, `.when-after` and `.until-after` show the right version of a line with no layout
   shift, and so do `.until-open` (shown until 10am on 12 December: `before` and `today`) and
-  `.from-open` (from 10am on: `open` and `after`). Without JS the page shows the `before` state.
+  `.from-open` (from 10am on: `open` and `after`), and `.until-guess-close` (shown until guesses
+  close at midnight going into 12 December: `before`) and `.from-guess-close` (from then on:
+  `today`, `open` and `after`). The last two hang on `submissionWindows.guess` being the start of
+  `today`: if the guess window ever moves off midnight, their rules in `phase.css` move with it.
+  Without JS the page shows the `before` state.
+- From midnight going into 12 December (11:59pm on Friday 11 December is the last minute), Guess
+  the Pokémon stops taking guesses. The form gives way to "Guesses are closed." / "Winners are
+  announced at the launch on 12.12." at first paint, with no flash of the form
+  (`.until-guess-close` / `.from-guess-close`), and card 04's "Send your guess below." goes. The
+  section itself stays until 10pm.
 - `EventClock` writes the hero's meta line and the Find us standfirst ("Doors open in 8 days.",
   "Doors open tomorrow at 10am.", and so on).
 - Until 10am on 12 December the Find us standfirst shows a countdown to the doors opening (days,
@@ -157,12 +182,16 @@ Malaysia time (`Asia/Kuala_Lumpur`), whatever the visitor's own time zone.
   Find us goes (people just walk in; an RSVP someone is filling in at that moment stays until they
   send it, and the server takes it until 10pm), the header's yellow button changes from RSVP to Find us, the
   Entry lines (hero and Find us) change from "Walk in. RSVP if you can." to "Walk in. Nothing to
-  book.", and the menu's Find us entry drops "and RSVP" from its description.
+  book.", the menu's Find us entry drops "and RSVP" from its description, and "RSVP if you can."
+  goes from the General terms with the other RSVP lines.
 - From 10pm on 12 December the page stops selling the deal: the Offers section, the header's
   Offers link and the menu's Offers entry disappear, the hero's side cards go (the banner takes
   the full width), the cover line and the hero buttons switch to their after versions, and the
   recap and "Add to calendar" (Find us and the footer) go. The Guess the Pokémon section, its
-  header link, its menu entry and card 04's link to it go too.
+  header link and its menu entry go too. So do the terms and conditions section, its T&C link in
+  the header, its menu entry and every Terms link (the six offers and cards 01 to 04), and the
+  Activities sub ends after "All five run on 12.12.", so nothing points at the hidden section.
+  The page then ends with Find us and the footer, as before.
 - The head script also reads what this device remembers (see Submissions) and sets
   `html[data-rsvp="done"]` and `html[data-guess="done"]` for a visitor who has already RSVP'd or
   guessed. Until the page's JS takes over, such a form shows as a blank box the size of its
@@ -186,8 +215,10 @@ The site posts each one to a small Apps Script web app bound to that sheet
 - The server also checks the hidden honeypot field (filled by bots: it pretends all went well and
   stores nothing) and the submission window (`submissionWindows` in `src/content/forms.ts`).
   RSVPs close when the doors close, 10pm on 12 December (the page itself stops showing the RSVP
-  at 10am, when the doors open). Guesses close at
-  `submissionWindows.guess` (10pm on 12 December for now). After that a submission gets the
+  at 10am, when the doors open). Guesses close at `submissionWindows.guess`,
+  `2026-12-12T00:00:00+08:00`: midnight going into Saturday 12 December, so the last guesses
+  come in at 11:59pm on Friday 11 December. That is the start of the `today` phase, so the page
+  shows "Guesses are closed." from the same moment. After its window a submission gets the
   closed message, and once `launchOver` is set nothing is accepted.
 - Mobile numbers are stored as `+60123456789` (Malaysian numbers typed as `012-345 6789`,
   `+60 12-345 6789` and so on, or any international number starting with `+`). Emails are
@@ -199,7 +230,7 @@ The site posts each one to a small Apps Script web app bound to that sheet
 - A page left open across a new deployment can no longer reach the server's form handling (each
   build has its own). Its visitors see "This page has been updated since you opened it. Reload the
   page to send your RSVP." (or guess) instead of the retry message. Expect this after every
-  redeploy in launch week (the picture, the draw time, the variables, `launchOver`). If the Vercel
+  redeploy in launch week (the picture, the variables, `launchOver`). If the Vercel
   plan has Skew Protection (Settings > Advanced), turning it on lets those open pages keep working. One entry per person: a second RSVP or guess with the
   same mobile number or email is recognised. RSVP then says "You’re already on the list", and
   Guess says "You’ve already entered" (the first guess stands).
@@ -260,20 +291,52 @@ setup to see it).
 - **Check answers** writes Yes or No in Correct for every guess. Guesses that arrive once A2 is
   set get it straight away. To accept another spelling later, add it to B2 and run Check answers
   again (it rewrites the Correct column, so do not edit Correct by hand).
-- **Draw a winner** checks the answers, then picks one correct guess at random that has not won
-  yet, writes "Draw 1, 2026-12-12 20:15" in its Winner cell and shows the name. Run it once per
-  winner.
-- **When guesses close:** set `submissionWindows.guess` in `src/content/forms.ts` to the draw time
-  once 31 confirms it (for example `"2026-12-12T20:00:00+08:00"`) and redeploy.
+- **Before you pick:** delete the test guesses (Name ends "(delete me)"), as with the test RSVP.
+  Guesses with a Submitted at between about 9:45am and 2:35pm on Sunday 6 December were sent
+  while the page showed the "?" tile, before the picture was up. For the exact end time, see
+  Vercel > Deployments: the time "Swap in 31's own photos and the BICO mascot hero slides" went
+  live. If one of those guesses is correct, Pick the 12 winners ranks it ahead of everyone who
+  saw the picture. If 31 decides those guesses can't win, type Before picture in their Winner
+  cells before running Pick the 12 winners (anything typed in a Winner cell keeps that guess out).
+- **Pick the 12 winners** (once guesses have closed, at midnight going into 12 December) checks
+  the answers, asks, then marks the 12 fastest correct guesses sent by 11:59pm on Friday
+  11 December: "Winner 1" to "Winner 12" in the Winner column, in order of Submitted at (equal
+  times: the row nearer the top first). It shows each winner's name, mobile and row. Running it
+  again never marks anyone twice: anyone already marked keeps their place, and only free places
+  are filled (if fewer than 12 guesses are correct, the other places stay free).
+- **Next in line**, for a winner who isn’t in store at the launch: type Not in store in their
+  Winner cell, then run Next in line. It checks the answers, gives that place (Winner 3, say) to
+  the next fastest correct guess with no Winner value, and shows the name and mobile. Anything
+  typed in a Winner cell keeps that guess out; only "Winner 1" to "Winner 12" hold a place.
+- **Changed A2 or B2 after picking?** The winners already marked stay as they are, so they may no
+  longer be the 12 fastest correct answers; Pick the 12 winners and Next in line say so when that
+  happens. Clear every "Winner 1" to "Winner 12" cell in the Winner column (keep Not in store),
+  then run Pick the 12 winners again.
+- The Settings tab's how-to lines say the same in short.
+- **The deadline is in two places:** `submissionWindows.guess` in `src/content/forms.ts` (the
+  website stops taking guesses) and `GUESS_DEADLINE` in `Code.gs` (only guesses sent before it
+  can win; the sheet allows a minute past it, because Submitted at is when the sheet wrote the
+  row, a few seconds after the website took the guess). If 31 ever moves it, change both, the
+  Guess the Pokémon sub, the T&C line, the 11:59pm wording in `Code.gs` (its header and the
+  Settings how-to line; then run Set up sheet), and the `.until-guess-close` /
+  `.from-guess-close` rules in `phase.css`.
 
 **Changing `Code.gs` later:** paste the new version, Save, then Deploy > Manage deployments > Edit
 (pencil) > Version: New version > Deploy. The URL stays the same. A new deployment would make a
 new URL, which Vercel would then need.
 
+**The 8 December update to `Code.gs`** (Pick the 12 winners and Next in line replace the random
+draw, and the Settings tab gets new how-to lines) changes only the menu and the Settings tab:
+`doPost` and `doGet` are as they were. In the sheet: Extensions > Apps Script, paste the new
+`Code.gs` over the old one, Save, reload the sheet, then 31 Launch > Set up sheet (it rewrites
+the how-to lines in Settings and keeps A2, B2 and every entry). No redeploy: the web app keeps
+its deployment and URL, and Vercel needs nothing.
+
 **After the launch**
 
-- From 10pm on 12 December the forms stop taking entries (the server checks the time), and the
-  page's after state hides them. Setting `launchOver: true` on 13 December closes both for good.
+- Guesses stop at midnight going into 12 December and RSVPs at 10pm on 12 December (the server
+  checks the time), and the page hides both forms by then. Setting `launchOver: true` on
+  13 December closes both for good.
 - Once the winners have their prizes, archive the web app (Deploy > Manage deployments > Archive)
   so its URL stops accepting posts, and remove the two variables from Vercel.
 - The sheet holds people's contact details. Keep it private, and delete the entries when 31 no
@@ -291,7 +354,7 @@ new URL, which Vercel would then need.
 | `src/lib/submissions/store.ts` | Picks the sheet or the local file from the environment |
 | `src/lib/submissions/device.ts` | What this browser remembers (localStorage) |
 | `src/lib/submissions/windows.ts`, `types.ts` | When each form closes; the shared types |
-| `apps-script/Code.gs` | The Google Sheet side: saving, duplicates, the 31 Launch menu |
+| `apps-script/Code.gs` | The Google Sheet side: saving, duplicates, the 31 Launch menu (Set up sheet, Check answers, Pick the 12 winners, Next in line) |
 
 ## Swapping in 31's own photos and footage
 
@@ -356,6 +419,12 @@ ffmpeg -i film-portrait.mp4 -frames:v 1 poster-portrait.png
 
 The Find us backdrop shows another game's cards, but it is blurred to texture.
 
+**Activities card 03 (Sip & Flip: Lucky Cup)** shows a stock photo of a hot latte
+(`public/media/activities/sip-flip-hot.jpg`, `activityPhotos.sipFlip` with `standIn: true`) until
+31 supplies a photo of its own hot drink: the activity is for hot drinks only, and 31's own photo
+of the game shows iced drinks. Swap it in with steps 1 to 4 above (keep the 3:2 frame and set
+`focal` so the cup sits in the middle).
+
 **The Guess the Pokémon picture** is `guessImage` in `assets.ts`. Put the file at
 `public/media/guess/pokemon.png` (any name that does not give the answer away; PNG or JPG; square
 or landscape, at least 1200px on the long side). Then set `guessImage` to
@@ -376,73 +445,89 @@ guess." until the picture is set.
 - Logo: set `brandLogo` in `assets.ts` to 31's official logo file (the one in the main site's
   header: black words on white) to replace the SVG wordmark in `Logo.tsx`. It shows at the same
   width (140px; the header uses the site's 154px on phones and 172px on tablets).
-- Share image: `public/og/launch.jpg`, 1200x630, under 150KB: the film's poster under the hero
-  banner's gradient, with the wordmark, "Official Launch", the h1, 12.12 2026 and the address in
-  Figtree, as on the hero.
+- Share image: `public/og/launch-2.jpg` (`ogImage` in `meta.ts`), 1200x630, under 150KB: the
+  first cover film's poster (a graded Charizard card) under the hero banner's gradient, with the
+  wordmark, "Official Launch", the h1 ("The official launch of / 31 Cafe & Collectibles"),
+  12.12 2026 and the address in Figtree, as on the hero. It replaced `launch.jpg`, whose h1 still
+  read "31 Collectibles", on 8 December 2026. It does not use the BICO poster, whose hoodie reads
+  "31 COLLECTIBLES" (question 8 below). Save a changed image under a new name and update
+  `ogImage.url`: WhatsApp, Facebook and the rest cache a preview by the image's URL.
 - Favicon: `src/app/icon.svg`, the yellow "31" on a clear background, as the site's.
 - Product renders (`renders` in `assets.ts`): 31's own shop renders. Each has a `box` (the
   product's rectangle inside the file, in pixels) that the Offers tiles and the hero cards size
   the product by; measure it again if you swap a file.
-- No longer shown, kept in `public/media/`: `contents.jpg` (the old Contents dialog's photo) and
-  `grain.png` (the old cover grain).
+- No longer shown, kept in `public/media/`: `contents.jpg` (the old Contents dialog's photo),
+  `grain.png` (the old cover grain) and `activities/sip-flip-cups.jpg` (31's own photo of iced
+  drinks in 31 cups, card 03's photo until 8 December 2026; Sip & Flip: Lucky Cup is hot drinks
+  only).
 
 ## Flags
 
 | Flag | File | Now | Turn it when |
 | --- | --- | --- | --- |
-| `standIn` (per slot) | `src/content/assets.ts` | `false` for the Intro illustrations, the Space photos and all five Activities cards (31's own, 6 Dec 2026); `true` for the Discover singles photo and the Find us backdrop | that slot holds 31's own photo |
+| `standIn` (per slot) | `src/content/assets.ts` | `false` for the Intro illustrations, the Space photos and Activities cards 01, 02, 04 and 05 (31's own, 6 Dec 2026); `true` for card 03's hot latte (8 Dec 2026), the Discover singles photo and the Find us backdrop | that slot holds 31's own photo |
 | `illustrativePhotos` | `src/content/assets.ts` | `true` | 31's photos have replaced the stock; it removes "Some photographs are illustrative." from the footer |
 | `guessImage` | `src/content/assets.ts` | set (`/media/guess/pokemon.jpg`, 6 Dec 2026): the picture shows in the Guess the Pokémon section | `null` brings back the "?" tile |
 | `guessesBeforePicture` | `src/content/guess.ts` | `true`: the guess form is open before the picture is up | `false` makes the form wait for the picture (a guess at the "?" uses up that person's one guess) |
-| `binderPrizeImage` | `src/content/assets.ts` | `false` | 31 confirms the Binder Appreciation prize is the 30th Celebration Binder Collection; it shows the render in the Prizes ledger |
-| `prizeTotalConfirmed` | `src/content/prizes.ts` | `false` | 31 confirms the Sip & Flip and Guess the Pokémon totals; the Prizes sub becomes "88 prizes across three activities, plus 15 lots to bid on." |
+| `binderPrizeImage` | `src/content/assets.ts` | `true` since 8 Dec 2026, when 31 confirmed the Binder Flex prize is the 30th Celebration Binder Collection: its render shows in the Prizes ledger's "One of each" row | `false` takes the render out |
+| `prizeTotalConfirmed` | `src/content/prizes.ts` | `false`: the Prizes sub reads "Every prize, added up.", 31's choice (8 Dec 2026) | `true` swaps in its held line, "98 prizes across three activities, plus 15 lots to bid on." (correct for the confirmed totals) |
 | `launchOver` | `src/content/event.ts` | `false` | Sunday 13 December, then redeploy |
 | `space.mode` | `src/content/assets.ts` | automatic | see the Space section above |
-| `submissionWindows.guess` | `src/content/forms.ts` | `2026-12-12T22:00:00+08:00` | 31 confirms the draw time: guesses close then (redeploy) |
+| `submissionWindows.guess` | `src/content/forms.ts` | `2026-12-12T00:00:00+08:00`: midnight going into 12 December, so guesses run up to 11:59pm on Friday 11 December (8 Dec 2026) | only if 31 moves the deadline: change `GUESS_DEADLINE` in `Code.gs`, the Guess the Pokémon sub, the T&C line and the `.until-guess-close` / `.from-guess-close` rules with it, then redeploy |
 | `SHEETS_WEBHOOK_URL`, `SHEETS_WEBHOOK_SECRET` | Vercel (Production and Preview), `web/.env.local` | not set: localhost saves to `.data/submissions.json`, deployments save nothing | the Google Sheet is set up (see Submissions) |
 
 ## Open questions for 31
 
 These stay off the page until 31 answers:
 
-1. 30th Celebration ETB normal price: the brief says RM399, 31's shop lists RM649. "You save
-   RM120, or 30%" depends on it.
-2. Which product "UPC Celebration" is (its official full name).
-3. Sip & Flip: how it works, and the total prize count. Guess the Pokémon total. The "88" line
-   stays off until both are confirmed.
-4. Is the Binder Appreciation prize the 30th Celebration Binder Collection shown in the render?
-   The exact name and edition of the OP-18 Box.
-5. Does 31 buy cards from walk-ins? If yes, the Intro's Trade item (`intro.ts`) can say "Buy, sell
+1. The usual prices. Are RM399 (30th Celebration ETB), RM349 (Delta Reign ETB), RM25 (a sleeved
+   booster pack) and RM330 (a One Piece booster box) the in-store usual prices? The online shop
+   lists different ones (the 30th Celebration ETB at RM649, for example), and the ETB tiles'
+   "You save" lines depend on the first two.
+2. "ETB 30th Celebration", 31's heading for the ETB offer terms, also heads the Delta Reign box's
+   terms. Should it read "Elite Trainer Boxes"? (The terms keep 31's words until then.)
+3. The exact name and edition of the OP-18 box among the Sip & Flip: Lucky Cup prizes.
+4. Does 31 buy cards from walk-ins? If yes, the Intro's Trade item (`intro.ts`) can say "Buy, sell
    or swap."
-6. Captions for the
-   Space photos (31's photos are in since 6 Dec 2026, without captions).
-7. 31's official logo file for `brandLogo` (the SVG wordmark stands in for it), and whether the
+5. Captions for the Space photos (31's photos are in since 6 Dec 2026, without captions).
+6. 31's official logo file for `brandLogo` (the SVG wordmark stands in for it), and whether the
    page may use the site's licensed face, Euclid Circular A (Figtree stands in; swap it in
    `layout.tsx` and `--font-sans` in `tokens.css`).
+7. A photo of 31's own hot drink for card 03 (a stock latte stands in; see the photos section).
+8. The BICO mascot slides in the hero film and its posters (`public/media/hero/`, supplied
+   6 Dec 2026) show "31 COLLECTIBLES" on the mascot's hoodie in all three slides, plainly
+   readable on desktop right beside the new "31 Cafe & Collectibles" headline. Will 31 send
+   slides with the new name, or keep these, for example because they match the real merch? New
+   files drop into `public/media/hero/` under the same names (see "The cover film").
 
 About the RSVP and Guess the Pokémon:
 
-8. The picture is in (6 Dec 2026) and shows three silhouettes, while the sub reads "Name the
+9. The picture is in (6 Dec 2026) and shows three silhouettes, while the sub reads "Name the
    Pokémon in the picture." and the form has one "Your guess" field. Which one is to be named, or
    all three? Anyone who guessed at the "?" tile before the picture went up has used their guess.
-9. Resolved 6 Dec 2026: card 04 now shows the picture to guess itself (the same file as
-   `guessImage`).
-10. When do guesses close? Set `submissionWindows.guess` to the draw time. For now it is 10pm on
-    12 December.
-11. Winners: are they drawn from correct answers only? Must they be at the launch, and how are
-    they contacted (call, WhatsApp, email)?
-12. Instagram and TikTok entries: card 04 used to say "Enter the same way as Binder
-    Appreciation." (follow, post, tag). Is the page form now the only way to enter, or do social
-    entries still count?
-13. "All five run on 12.12." (the Activities sub): is that still right now that guesses open
-    online before the day?
-14. PDPA: is there a privacy policy URL to link from the two privacy lines, and what is the data
-    user's legal name (31 Collectibles or the company)?
-15. RSVPs stop at 10am on the day (the page hides the form, except for someone filling it in at
+   Now that the 12 fastest correct answers win, a correct guess sent at the "?" (6 December,
+   about 9:45am until the picture went up at about 2:35pm) would rank ahead of everyone who saw
+   the picture. Can those guesses win? If not, type Before picture in their Winner cells before
+   Pick the 12 winners.
+10. PDPA: is there a privacy policy URL to link from the two privacy lines, and what is the data
+    user's legal name (31 Cafe & Collectibles or the company)?
+11. RSVPs stop at 10am on the day (the page hides the form, except for someone filling it in at
     that moment; the server still accepts until 10pm). Is that acceptable?
 
-Also to decide before 12 December:
+Answered:
 
-- After 10pm on 12 December the Activities sub still reads "All five run on 12.12. Times and
-  details to follow on @31.collectibles." It needs an after version (for example the spec's "All
-  five ran on 12.12."), added to `activities.ts` with the `.when-after` / `.until-after` classes.
+- 6 Dec 2026: card 04 shows the picture to guess itself (the same file as `guessImage`).
+- 8 Dec 2026, in 31's launch-day brief:
+  - UPC's full name: Ultra Premium Collection (30th Celebration), 4 of the 15 Bid Battle lots.
+  - Sip & Flip: Lucky Cup: buy any hot drink and check under the cup for a winner tag. 55 winners:
+    50 Pokémon fun packs, 3 Delta Reign packs, 1 OP-18 box and 1 Pokémon 30th Celebration pack.
+  - Guess the Pokémon: 12 winners (5 Delta Reign packs and 7 selected Blokees models). The 12
+    fastest correct answers win; guesses close at 11:59pm on Friday 11 December; winners are
+    announced in store at the launch, and if a winner isn’t in store the prize goes to the next
+    correct answer in line (the sheet's Pick the 12 winners and Next in line). Guesses are sent on
+    this page (the terms: "Send your guess on this page").
+  - The Binder Flex prizes include the 30th Celebration Binder Collection (`binderPrizeImage` is
+    on). The prize total is now 98 prizes across three activities, plus 15 lots to bid on.
+  - "All five run on 12.12." stays as the Activities sub. After 10pm it is the whole sub: the old
+    after line ("Times and details to follow on @31.collectibles.") is gone, and the T&C link
+    leaves with the section.

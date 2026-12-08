@@ -128,11 +128,12 @@
   align-items: center;
   gap: 26px;
 }
-/* Each link's target reaches 4px into the gaps on both sides, so the short ones ("Offers",
-   "Prizes") are at least 44px wide too; the text does not move */
+/* Each link's target reaches 9px into the gaps on both sides, so the short ones ("Offers",
+   "Prizes", "T&C") are at least 44px wide too; 8px of each 26px gap stays clear and the text
+   does not move */
 .header-nav-list .link {
-  padding-inline: 4px;
-  margin-inline: -4px;
+  padding-inline: 9px;
+  margin-inline: -9px;
 }
 
 @media (width >= 64rem) {
@@ -214,11 +215,9 @@
     color: var(--color-yellow);
   }
 }
-/* The content's yellow tone ("from RM279") in navy 500 here: yellow text on the white panel
-   would read at 1.77:1 */
-.menu-link-desc .text-yellow {
-  color: var(--color-navy);
-  font-weight: 500;
+/* A description that wraps (the narrowest phones) never leaves one word on its last line */
+.menu-link-desc {
+  text-wrap: pretty;
 }
 
 /* Then the two buttons (the site's button pair), side by side */

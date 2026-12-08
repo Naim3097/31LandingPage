@@ -3,7 +3,10 @@ import type { PhasedText } from "./types";
 
 /**
  * Offers (#offers): the price page. Launch day only. No auction words (lot, bid, hammer)
- * anywhere in this section, no "while units last", no per-customer limits.
+ * anywhere in this section, no "while units last", no per-customer limits. Limits and "while
+ * stocks last" live only in the T&C (#terms), which each offer's foot links to ("Terms").
+ *
+ * Two Elite Trainer Boxes (`offers`, with renders), then four text-led deals (`deals`).
  */
 
 export type Offer = {
@@ -25,11 +28,44 @@ export type Offer = {
   render: RenderAsset;
 };
 
+/**
+ * One of the four deals under the ETBs: no image, no tag, no tally, no saving line. Its foot
+ * links to its own T&C entry, `#terms-{id}`.
+ */
+export type Deal = {
+  id: "binder-filler" | "bico" | "rip-rush" | "pirates-haul";
+  /** The h3 */
+  name: string;
+  /**
+   * The deal as the figure: a percentage with its unit ("12%" "off"), or a price set whole
+   * ("RM20") with the struck normal price beside it. A price is aria-hidden and `srPrices`, a
+   * visually hidden sentence, carries both prices (the ETBs' pattern); a percentage reads as it is.
+   */
+  figure:
+    | { kind: "percent"; value: string; unit: string }
+    | {
+        kind: "price";
+        currency: "RM";
+        figure: string;
+        value: number;
+        normalPrice: { text: string; value: number };
+        srPrices: string;
+      };
+  /** What the deal covers */
+  detail: string;
+  /** The sets it covers, a second line under the detail */
+  sets?: string;
+};
+
 export const offersSection = {
   title: { text: "Sixty ETBs. One day." },
-  sub: "Two Elite Trainer Boxes, marked down for the launch.",
+  sub: "Two Elite Trainer Boxes and four more offers, marked down for the launch.",
   /** The pill tag over each offer's name, as the product page's set tag (the foot line's own words) */
   tag: "Launch day only",
+  /** The deals' foot line, under a hairline (the ETBs keep their own, longer foot) */
+  dealFoot: "Launch day only",
+  /** The link at the right of every foot row to that offer's T&C entry. Both ETBs share one entry */
+  terms: { label: "Terms", hiddenFor: " for ", etbHref: "#terms-etb" },
   closing: { during: "Doors open at 10am.", after: "Launch-day prices ended on 12.12.2026." } satisfies PhasedText,
   button: { label: "Find us", href: "#find-us" },
 } as const;
@@ -60,5 +96,49 @@ export const offers: readonly Offer[] = [
     units: { figure: "10", line: "units at this price.", count: 10, perRow: 10 },
     foot,
     render: renders.deltaEtb,
+  },
+];
+
+/** The four deals, in this order: cards, food, packs, boxes (the T&C's Offer terms follow it) */
+export const deals: readonly Deal[] = [
+  {
+    id: "binder-filler",
+    name: "Binder Filler",
+    figure: { kind: "percent", value: "12%", unit: "off" },
+    detail: "All raw (ungraded) Pokémon single cards.",
+  },
+  {
+    id: "bico",
+    name: "BICO’s Half-Price Menu",
+    figure: { kind: "percent", value: "50%", unit: "off" },
+    detail: "All food and drinks.",
+  },
+  {
+    id: "rip-rush",
+    name: "RM20 Rip Rush",
+    figure: {
+      kind: "price",
+      currency: "RM",
+      figure: "20",
+      value: 20,
+      normalPrice: { text: "RM25", value: 25 },
+      srPrices: "Normal price RM25, launch-day price RM20.",
+    },
+    detail: "Each sleeved booster pack.",
+    sets: "Sets: Perfect Order, Chaos Rising, Pitch Black and Delta Reign.",
+  },
+  {
+    id: "pirates-haul",
+    name: "Pirate’s Haul",
+    figure: {
+      kind: "price",
+      currency: "RM",
+      figure: "269",
+      value: 269,
+      normalPrice: { text: "RM330", value: 330 },
+      srPrices: "Normal price RM330, launch-day price RM269.",
+    },
+    detail: "Each One Piece Card Game Japanese booster box.",
+    sets: "Sets: EB-05 and OP-18.",
   },
 ];

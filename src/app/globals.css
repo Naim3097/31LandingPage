@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   31 Collectibles Official Launch, in the design language of 31collectibles.com.
+   31 Cafe & Collectibles Official Launch, in the design language of 31collectibles.com.
    Shared foundation (tokens, base, type, layout, UI, phases), then one file per area.
    The foundation API is documented in scratchpad/build/foundation-api-v2.md.
    ========================================================================== */
@@ -24,4 +24,5 @@
 @import "../styles/sections/guess.css";
 @import "../styles/sections/prizes.css";
 @import "../styles/sections/event.css";
+@import "../styles/sections/terms.css";
 @import "../styles/sections/footer.css";

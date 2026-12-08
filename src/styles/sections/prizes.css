@@ -8,7 +8,8 @@
      items sit under it in the item column; the binder tile (binderPrizeImage) sits at its right.
    - From 1024px: three columns, figure (240px, wide enough for 'One of each' on one line) |
      item | source, on the figure's baseline. The binder tile sits under 'One of each'.
-   - The lots row under a #D1D5DB rule, then the footnote 16px below.
+   - The lots row under a #D1D5DB rule, with the line that closes the table. No footnote: every
+     prize is in ("Every prize, added up.").
    Coda: a rounded #F8F9FB card; the h3 and copy, then the two "View All" style links. */
 
 /* ==========================================================================
@@ -95,11 +96,6 @@
 .ledger-lots {
   border-top: 1px solid var(--color-line-strong);
   border-bottom: 1px solid var(--color-line);
-}
-
-.ledger-note {
-  margin-top: 16px;
-  text-wrap: pretty;
 }
 
 /* ---------- Tablet: the same two columns with the desktop figure size ---------- */

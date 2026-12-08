@@ -1,8 +1,11 @@
 import { Fragment } from "react";
 import { activityIndex } from "@/content/activities";
 
-/** Activity names short enough to keep on one line (all five but 'Card battles and casual play') */
-const NAMES = activityIndex.map((activity) => activity.title).filter((title) => title.length <= 20);
+/**
+ * The names of the four activities with prizes or lots, kept on one line (all five but 'Card
+ * battles and casual play', which is never named in a prize line)
+ */
+const NAMES = activityIndex.filter((activity) => activity.id !== "card-battles").map((activity) => activity.title);
 const NAME_PATTERN = new RegExp(`(${NAMES.map((name) => name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`);
 
 type UnbrokenProps = {
@@ -14,9 +17,9 @@ type UnbrokenProps = {
 /**
  * Plain content text with better line breaks; the words themselves are unchanged.
  * - With a separator: each part stays whole and lines break only after a mark, which stays with
- *   the part before it ("Binder Appreciation 10 ·" / "Sip & Flip 3 · Guess the Pokémon 5";
+ *   the part before it ("Binder Flex 10 ·" / "Sip & Flip: Lucky Cup 3 · Guess the Pokémon 5";
  *   "Level 1, Menara 8trium," / "Bandar Sri Damansara," / "52200 Kuala Lumpur").
- * - Without: activity names never break across lines ("Sip & Flip", "Guess the Pokémon").
+ * - Without: activity names never break across lines ("Sip & Flip: Lucky Cup", "Bid Battle").
  */
 export function Unbroken({ text, separator }: UnbrokenProps) {
   if (separator && text.includes(separator)) {

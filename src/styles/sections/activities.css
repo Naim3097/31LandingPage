@@ -8,7 +8,9 @@
    Card rhythm, measured on the News page: the photo (3:2, 6px frame), 16px, the meta line
    (14/22 500 yellow), 12px, the title (type-card-title), 8px, the line (type-note: 14/22
    #606882, the site's card excerpt), then the facts 20px under it. The prizes and take-part
-   lines share that one text size. No motion: the page is static, as the site is. */
+   lines share that one text size. Cards 01 to 04 end on a "Terms" line (their entry in the T&C)
+   pinned to the card's bottom, so in a grid row those links share one line. No motion: the page
+   is static, as the site is. */
 
 /* ==========================================================================
    Card
@@ -25,6 +27,13 @@
   text-wrap: pretty;
 }
 
+/* The lot names and the prize labels: balanced, so no word is left alone on a last line and
+   "(30th Celebration)" stays whole ("Ultra Premium Collection / (30th Celebration)") */
+.act-table tbody th,
+.act-prizes li {
+  text-wrap: balance;
+}
+
 /* Every card photo at the site's 3:2 (the slot's focal point still sets the crop) */
 .act-photo {
   flex: none;
@@ -37,17 +46,13 @@
   margin-bottom: 12px;
 }
 
-/* Sip & Flip's "Under the Cup", in the title's heading group */
-.act-subtitle {
-  margin-top: 4px;
-}
-
 .act-line {
   margin-top: 8px;
 }
 
 /* ==========================================================================
-   Facts: 20px under the line; the take-part lines 16px under a list, 8px under a prizes line
+   Facts: 20px under the line; a list or a prizes line 16px under a figure; the take-part lines
+   16px under a list, 8px under a prizes line
    ========================================================================== */
 
 .act-table,
@@ -62,11 +67,15 @@
   margin-top: 16px;
 }
 
+.act-figure + .act-prize-line {
+  margin-top: 16px;
+}
+
 .act-prize-line + .act-take {
   margin-top: 8px;
 }
 
-/* "21 winners": a large navy figure, "winners" on its baseline */
+/* The winners (31, 55 and 12): a large navy figure, "winners" on its baseline */
 .act-figure .figure-num {
   font-size: 48px;
 }
@@ -152,15 +161,16 @@
 }
 
 /* ==========================================================================
-   Inline links. The handle in the sub is the sub's only link, so it keeps its place in the text
-   but gets a 44px tall target, centred on its line. The two handles in Binder Appreciation's
-   take-part line can fall on consecutive lines, where a taller target would cover the other
-   handle, so they keep their own line box (links inside a sentence are exempt from the target
-   size rule).
+   Inline links. The T&C link in the sub is the sub's only link, so it keeps its place in the
+   text but gets a 44px tall target, centred on its line; it never splits across two lines, so
+   the target stays one box. The two handles in Binder Flex's take-part line can fall on
+   consecutive lines, where a taller target would cover the other handle, so they keep their own
+   line box (links inside a sentence are exempt from the target size rule).
    ========================================================================== */
 
 .activities .section-sub .link-inline {
   position: relative;
+  white-space: nowrap;
 }
 
 .activities .section-sub .link-inline::after {
@@ -181,6 +191,30 @@
   content: "";
   position: absolute;
   inset-inline: 0;
+  top: calc(50% - 22px);
+  bottom: calc(50% - 22px);
+}
+
+/* ==========================================================================
+   The "Terms" line (cards 01 to 04): the card's last line, pinned to its bottom (the cards in a
+   grid row share its height, so their links share one line), at least 24px under the facts.
+   That clears card 04's 44px guess-link target. The link's own target is 44px tall and reaches
+   8px past the word on each side. Gone at 10pm on 12 December with the T&C (.until-after).
+   ========================================================================== */
+
+.act-terms {
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+.act-terms .link-inline {
+  position: relative;
+}
+
+.act-terms .link-inline::after {
+  content: "";
+  position: absolute;
+  inset-inline: -8px;
   top: calc(50% - 22px);
   bottom: calc(50% - 22px);
 }

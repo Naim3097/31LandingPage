@@ -17,7 +17,7 @@ export type DetailRow = {
 export const backCover = {
   title: { text: "Twelve hours of cards." },
   details: [
-    { term: "Event", value: "31 Collectibles Official Launch" },
+    { term: "Event", value: "31 Cafe & Collectibles Official Launch" },
     { term: "Date", value: "Saturday, 12 December 2026" },
     { term: "Hours", value: "10am to 10pm" },
     { term: "Where", value: "Level 1, Menara 8trium, Bandar Sri Damansara, 52200 Kuala Lumpur" },

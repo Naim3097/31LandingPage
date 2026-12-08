@@ -24,7 +24,9 @@ type DonePanelProps = {
  * that takes focus after a submit, tabIndex -1), the line under it, the cross-link to the other
  * form and the reset text button. It takes its natural height. The RSVP's confirmation has no
  * calendar button of its own: it sits in the Find us panel, under the panel's "Add to calendar"
- * link. The guess's cross-link to the RSVP goes at 10am with the RSVP itself (.until-open).
+ * link. Both forms pass their cross-link only while guesses are open (until midnight going into
+ * 12 December, `submissionWindows.guess`); the guess's also carries .until-open, the RSVP's own
+ * limit.
  */
 export function DonePanel({ kind, dark = false, title, body, crossLink, again, onReset, titleRef }: DonePanelProps) {
   return (

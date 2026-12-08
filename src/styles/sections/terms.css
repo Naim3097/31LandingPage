@@ -1,0 +1,170 @@
+/* terms.css: Terms and conditions (#terms, components/terms), after Find us and before the
+   footer. Unlayered and imported after the foundation, so it overrides it.
+
+   A standard white section: the h2 and the intro line (SectionHead), then two categories told
+   apart by their surface:
+   - General terms in the coda's #F8F9FB panel (radius 10px, 20px padding, 30px from 640px):
+     each lead-in (16/24 500 navy) over its text (type-note), hairlines between the items.
+   - Offer terms and Activity terms as hairline rows on white, in the prize ledger's language
+     (a line above the first row and below the last): each entry's name over its lines.
+   - From 768px a left rail holds the lead-ins and the names, and every text sits in one shared
+     column: General's texts and the entries' lines start at the same x.
+   The entry a "Terms" link lands on (:target) gets a #F8F9FB fill. Static: no motion. */
+
+/* ==========================================================================
+   Phones (< 768px): one column
+   ========================================================================== */
+
+/* ---------- General terms: the panel, a lead-in over each text ---------- */
+
+.terms-general {
+  padding: 20px;
+  border-radius: var(--radius-frame);
+  background: var(--color-surface);
+  scroll-margin-top: 16px;
+}
+
+.terms-items {
+  margin-top: 4px;
+}
+
+.terms-item {
+  padding-block: 12px;
+}
+
+.terms-item:last-child {
+  padding-bottom: 0;
+}
+
+.terms-lead {
+  display: block;
+  font-weight: 500;
+  color: var(--color-navy);
+}
+
+.terms-text {
+  max-width: 40rem;
+  margin-top: 2px;
+  text-wrap: pretty;
+}
+
+/* The two items with no lead-in */
+.terms-item > .terms-text:first-child {
+  margin-top: 0;
+}
+
+/* ---------- Offer terms and Activity terms: hairline rows on white ---------- */
+
+.terms-group {
+  margin-top: 48px;
+  scroll-margin-top: 16px;
+}
+
+.terms-entries {
+  margin-top: 12px;
+  border-block: 1px solid var(--color-line);
+}
+
+.terms-entry {
+  position: relative;
+  isolation: isolate;
+  padding-block: 16px;
+  scroll-margin-top: 16px;
+}
+
+.terms-lines {
+  display: grid;
+  row-gap: 8px;
+  max-width: 40rem;
+  margin-top: 8px;
+}
+
+.terms-lines li {
+  text-wrap: pretty;
+}
+
+/* The Guess the Pokémon entry's "Send your guess" is its line's only link, as on card 04, so it
+   gets the same 44px tall target, centred on its line. It opens the line and never wraps, so the
+   target stays one box. The handles in "Follow to claim." and Binder Flex can fall on consecutive
+   lines, so they keep their own line box (links inside a sentence are exempt). */
+#terms-guess-the-pokemon .link-inline {
+  position: relative;
+  white-space: nowrap;
+}
+
+#terms-guess-the-pokemon .link-inline::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: calc(50% - 22px);
+  bottom: calc(50% - 22px);
+}
+
+/* The entry a Terms link landed on: a #F8F9FB fill reaching 12px past the text, under the
+   hairlines (a state, no motion) */
+.terms-entry:target::before {
+  content: "";
+  position: absolute;
+  inset: 0 -12px;
+  z-index: -1;
+  border-radius: 6px;
+  background: var(--color-surface);
+}
+
+@media (width >= 40rem) {
+  .terms-general {
+    padding: 30px;
+  }
+}
+
+/* ==========================================================================
+   768px up: a left rail for the lead-ins and names, one shared text column. The panel's 30px
+   padding is taken off its rail, so General's texts and the entries' lines start at the same x
+   (30 + 170 + 30 = 200 + 30; from 1024px 30 + 210 + 30 = 240 + 30).
+   ========================================================================== */
+
+@media (width >= 48rem) {
+  .terms-item {
+    display: grid;
+    grid-template-columns: 170px minmax(0, 1fr);
+    column-gap: 30px;
+    align-items: first baseline;
+    padding-block: 16px;
+  }
+
+  .terms-item:first-child {
+    padding-top: 12px;
+  }
+
+  .terms-lead {
+    grid-column: 1;
+  }
+
+  .terms-text {
+    grid-column: 2;
+    margin-top: 0;
+  }
+
+  .terms-entry {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    column-gap: 30px;
+    align-items: first baseline;
+  }
+
+  .terms-lines {
+    margin-top: 0;
+  }
+}
+
+/* From 1024px the entries' rail is the ledger's 240px figure column */
+@media (width >= 64rem) {
+  .terms-item {
+    grid-template-columns: 210px minmax(0, 1fr);
+  }
+
+  .terms-entry {
+    grid-template-columns: 240px minmax(0, 1fr);
+    padding-block: 20px;
+  }
+}

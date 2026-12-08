@@ -20,12 +20,22 @@ import type { Rich } from "./types";
  * enforces both; after them a submission gets the `closed` message below.
  * - rsvp: when the doors close, 10pm on 12 December (event.endsAt). The page itself hides the
  *   RSVP at 10am, when the doors open (the .until-open phase class).
- * - guess: 10pm on 12 December for now. Set it to the draw time once 31 confirms it, e.g.
- *   "2026-12-12T20:00:00+08:00" for 8pm. The page then shows "Guesses are closed." from that time.
+ * - guess: midnight going into 12 December, so guesses run up to 11:59pm on Friday 11 December
+ *   (as the Guess section's sub and the T&C say); the server rejects anything after. The time is
+ *   exactly the start of the `today` phase, which the .until-guess-close and .from-guess-close
+ *   phase classes rely on (styles/phase.css): the form gives way to "Guesses are closed." at first
+ *   paint and card 04's link to it goes. If this ever moves off midnight, those two rules must
+ *   move with it.
+ *   The deadline is written in these places; change them together: this value; GUESS_DEADLINE in
+ *   apps-script/Code.gs (only guesses sent before it can win: paste the new Code.gs into the
+ *   sheet's Apps Script, Save, then 31 Launch > Set up sheet); the "11:59pm on Friday 11 December"
+ *   wording in Code.gs (its header and the Settings how-to line); guessSection.sub in guess.ts; the
+ *   Guess the Pokémon line in terms.ts; and the two phase.css rules above if it moves off midnight.
+ *   The README's "The deadline is in two places" has the same list.
  */
 export const submissionWindows = {
   rsvp: event.endsAt,
-  guess: "2026-12-12T22:00:00+08:00",
+  guess: "2026-12-12T00:00:00+08:00",
 } as const;
 
 /** Labels and errors for each field. Both forms share name, mobile and email. */
@@ -106,7 +116,7 @@ export const rsvpForm = {
     title: "RSVPs are closed.",
     body: "The launch ended at 10pm on 12.12.",
   },
-  /** Under a confirmation, while this device has not guessed yet */
+  /** Under a confirmation, while this device has not guessed yet and guesses are open (to 11:59pm on 11 December) */
   crossLink: ["Made your guess yet? ", { text: "Guess the Pokémon", href: "#guess" }, "."] satisfies Rich,
   /** A text button under a confirmation: it clears the form (and the remembered details) for another person */
   again: "RSVP for someone else",
@@ -134,7 +144,7 @@ export const guessForm = {
     title: "Guesses are closed.",
     body: "Winners are announced at the launch on 12.12.",
   },
-  /** Under a confirmation, while this device has not RSVP'd (and until doors open) */
+  /** Under a confirmation, while this device has not RSVP'd and guesses are open (to 11:59pm on 11 December) */
   crossLink: ["Coming on 12.12? ", { text: "RSVP for the launch", href: "#rsvp" }, "."] satisfies Rich,
   again: "Enter for someone else",
   noScript: "To send a guess, turn on JavaScript in your browser.",

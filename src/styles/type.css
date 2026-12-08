@@ -87,7 +87,7 @@
   font-weight: 400;
 }
 
-/* The impactful numbers ("12.12", RM279, 50, 21, the ledger): Figtree 600, lining figures,
+/* The impactful numbers ("12.12", RM279, 50, 31, the ledger): Figtree 600, lining figures,
    line height 1. Size and colour are set where it is used. */
 @utility type-figure {
   font-weight: 600;

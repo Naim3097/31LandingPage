@@ -15,9 +15,9 @@ export const MENU_ID = "menu";
  * - The section links, in page order: each section's headline (16px 500 navy, as the site's titles)
  *   with its one-line description under it (14px #606882). The descriptions are approved copy
  *   that appears nowhere else on the page, so they stay. No numerals, no rules, no photo.
- *   Offers and Guess the Pokémon leave the list after the launch (an entry's `phase`,
- *   .until-after). Find us mentions the RSVP until doors open (`descriptionUntilOpen`, swapped
- *   with .until-open / .from-open).
+ *   Offers, Guess the Pokémon and Terms and conditions leave the list after the launch (an
+ *   entry's `phase`, .until-after). Find us mentions the RSVP until doors open
+ *   (`descriptionUntilOpen`, swapped with .until-open / .from-open).
  * - Then the Google Maps (yellow) and Waze (navy) buttons, the site's button pair. The old
  *   dialog's date and place lines are not repeated here: the footer and the Space section carry
  *   them.

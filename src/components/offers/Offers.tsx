@@ -1,15 +1,18 @@
 import { ButtonLink } from "@/components/ui/Button";
 import { SectionHead } from "@/components/ui/SectionHead";
-import { offers, offersSection } from "@/content/offers";
+import { deals, offers, offersSection } from "@/content/offers";
+import { DealCard } from "./DealCard";
 import { OfferPage } from "./OfferPage";
 
 /**
  * Offers (#offers), the price section (brief section 6): a white section, as the site's product
- * page, with Activities' grey band after it. The h2 and its sub, the two offers in the product
+ * page, with Activities' grey band after it. The h2 and its sub, the two ETBs in the product
  * page's language (#F6F7FB image tiles; side by side from 768px, stacked on phones), then the
- * closing line and Find us. No auction words anywhere in this section.
+ * four deals, text-led on the same grey (stacked on phones, 2 x 2 from 768px, 4 across from
+ * 1280px), then the closing line and Find us. Each of the six links to its own T&C entry
+ * ("Terms" in its foot). No auction words anywhere in this section.
  *
- * After 10pm on 12 December the whole section is hidden (.until-after).
+ * After 10pm on 12 December the whole section is hidden (.until-after), Terms links and all.
  * Layout lives in offers.css.
  */
 export function Offers() {
@@ -23,6 +26,12 @@ export function Offers() {
         <div className="offers-grid">
           {offers.map((offer) => (
             <OfferPage key={offer.id} offer={offer} />
+          ))}
+        </div>
+
+        <div className="deals">
+          {deals.map((deal) => (
+            <DealCard key={deal.id} deal={deal} />
           ))}
         </div>
 

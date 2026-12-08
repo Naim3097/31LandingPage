@@ -2,40 +2,45 @@ import { binderPrizeImage, renders } from "./assets";
 import { event } from "./event";
 
 /**
- * Prizes (#prizes): the prize ledger and the coda. Totals from the prize lists confirmed so far.
- * The 15 lots are never counted as prizes. No grand total until 31 confirms (`prizeTotalConfirmed`).
+ * Prizes (#prizes): the prize ledger and the coda. Every prize on the activity cards, added up:
+ * Binder Flex 31, Sip & Flip: Lucky Cup 55 and Guess the Pokémon 12, so 98 in the ledger
+ * (60 + 18 + 10 + 7, and one each of three). The 15 lots are never counted as prizes. No grand
+ * total on the page (`prizeTotalConfirmed`).
  */
 
 export type LedgerRow = { figure: string; value: number; item: string; source: string };
 export type LedgerItem = { item: string; source: string };
 
-/** Flip to true only when 31 confirms the Sip & Flip and Guess the Pokémon totals. */
+/**
+ * Off: 31 chose "Every prize, added up." as the sub (8 Dec 2026). true shows the held grand total
+ * (`subConfirmed`, which matches the ledger) instead.
+ */
 export const prizeTotalConfirmed = false;
 
 export const prizesSection = {
   title: { text: "What’s on the table." },
-  sub: "Every prize confirmed so far, added up.",
+  sub: "Every prize, added up.",
   /** Held, off by default. Replaces `sub` only when prizeTotalConfirmed is true */
-  subConfirmed: "88 prizes across three activities, plus 15 lots to bid on.",
+  subConfirmed: "98 prizes across three activities, plus 15 lots to bid on.",
 } as const;
 
 /** Use this, not prizesSection.sub, so the held line follows the flag */
 export const prizesSub = prizeTotalConfirmed ? prizesSection.subConfirmed : prizesSection.sub;
 
 export const ledger: readonly LedgerRow[] = [
-  { figure: "50", value: 50, item: "Funpacks", source: "Sip & Flip" },
-  { figure: "18", value: 18, item: "Delta Packs", source: "Binder Appreciation 10 · Sip & Flip 3 · Guess the Pokémon 5" },
-  { figure: "10", value: 10, item: "Pitch Black Packs", source: "Binder Appreciation" },
-  { figure: "7", value: 7, item: "Selected model blokees", source: "Guess the Pokémon" },
+  { figure: "60", value: 60, item: "Funpacks", source: "Sip & Flip: Lucky Cup 50 · Binder Flex 10" },
+  { figure: "18", value: 18, item: "Delta Packs", source: "Binder Flex 10 · Sip & Flip: Lucky Cup 3 · Guess the Pokémon 5" },
+  { figure: "10", value: 10, item: "Pitch Black Packs", source: "Binder Flex" },
+  { figure: "7", value: 7, item: "Selected model Blokees", source: "Guess the Pokémon" },
 ];
 
 /** The row where words replace the figure */
 export const oneOfEach = {
   words: "One of each",
   items: [
-    { item: "Celebration Binder Collection", source: "Binder Appreciation" },
-    { item: "OP-18 Box", source: "Sip & Flip" },
-    { item: "Celebration Pack", source: "Sip & Flip" },
+    { item: "30th Celebration Binder Collection", source: "Binder Flex" },
+    { item: "OP-18 Box", source: "Sip & Flip: Lucky Cup" },
+    { item: "Celebration Pack", source: "Sip & Flip: Lucky Cup" },
   ] satisfies LedgerItem[],
   /** The binder render beside the row, or null when binderPrizeImage is off */
   render: binderPrizeImage ? renders.binderCollection : null,
@@ -43,9 +48,6 @@ export const oneOfEach = {
 
 /** Below the strong rule. No breakdown. */
 export const lots = { figure: "15", value: 15, item: "Lots up for live bidding." } as const;
-
-export const prizesFootnote =
-  "Totals from the prize lists confirmed so far. Sip & Flip and Guess the Pokémon totals are still being finalised.";
 
 export const coda = {
   title: { text: "The next lot is a mystery." },

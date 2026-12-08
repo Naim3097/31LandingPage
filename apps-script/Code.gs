@@ -1,12 +1,13 @@
 /** @OnlyCurrentDoc */
 
 /*
- * 31 Collectibles Official Launch: RSVPs and Guess the Pokémon entries
- * ====================================================================
+ * 31 Cafe & Collectibles Official Launch: RSVPs and Guess the Pokémon entries
+ * ===========================================================================
  *
  * The launch page sends every RSVP and every guess here, and this script writes each one as a
  * row in this Google Sheet. It also adds a "31 Launch" menu to the sheet: Set up sheet, Check
- * answers and Draw a winner. Only people you share the sheet with can see the entries.
+ * answers, Pick the 12 winners and Next in line. Only people you share the sheet with can see
+ * the entries.
  *
  * SET UP (once, about 5 minutes)
  *
@@ -44,10 +45,24 @@
  *    separated by commas. Capitals, accents, spaces and punctuation never matter.
  *  - 31 Launch > Check answers writes Yes or No in the Correct column of every guess. Guesses
  *    that arrive once A2 is set get Yes or No straight away.
- *  - 31 Launch > Draw a winner picks a random correct guess that has not won yet, writes
- *    "Draw 1, <time>" in its Winner cell and shows the name. Run it once per winner.
+ *  - Before picking: delete the test guesses (Name ends "(delete me)"). Guesses sent on
+ *    6 December before the picture went up (about 9:45am to 2:35pm) were made at a "?" tile.
+ *    If 31 says they can't win, type Before picture in their Winner cells first.
+ *  - 31 Launch > Pick the 12 winners marks the 12 fastest correct guesses sent by 11:59pm on
+ *    Friday 11 December: Winner 1 to Winner 12 in the Winner column, in order of Submitted at
+ *    (when two times are equal, the row nearer the top goes first). It checks the answers
+ *    first and asks before it writes. Running it again never marks anyone twice: anyone already
+ *    marked keeps their place, and only places still free are filled.
+ *  - If a winner isn't in store, type Not in store in their Winner cell, then run 31 Launch >
+ *    Next in line. It gives that place (Winner 3, say) to the next fastest correct guess and
+ *    shows the name and mobile. Anything typed in a Winner cell keeps that guess out of the
+ *    winners; only "Winner 1" to "Winner 12" hold a place.
  *  - To accept another spelling later, add it to B2 and run Check answers again. Check answers
  *    rewrites the whole Correct column, so change B2 rather than a Correct cell.
+ *  - If you change A2 or B2 after picking, the winners already marked stay as they are, so they
+ *    may no longer be the 12 fastest correct guesses (Pick and Next in line say so). Clear every
+ *    "Winner 1" to "Winner 12" cell in the Winner column (keep Not in store), then run Pick the
+ *    12 winners again.
  *  - Sorting or filtering the tabs is fine. Keep the header row (row 1) as it is; extra columns
  *    of your own to the right are fine too.
  *
@@ -55,6 +70,9 @@
  *   Paste the new version and Save, then Deploy > Manage deployments > the pencil (Edit) >
  *   Version: New version > Deploy. The URL stays the same. (Deploy > New deployment would make
  *   a new URL, and Vercel would need it.)
+ *   A change to the menu or the Settings tab only (as in the 8 December update) needs only
+ *   Save, then reload the sheet and run 31 Launch > Set up sheet. The web app keeps its
+ *   deployment.
  *
  * HOW IT WORKS (for developers)
  *   doPost(e) takes JSON { secret, kind: "rsvp" | "guess", submissionId, name, phone, email,
@@ -66,14 +84,37 @@
  *   Values that a spreadsheet would read as a formula (= + - @ at the start) are stored with a
  *   leading apostrophe; Mobile and Submission ID cells are plain text, so +60... stays as typed.
  *   doGet() answers a small health check with no entries in it.
+ *   Pick the 12 winners and Next in line check the answers first, then write only Winner cells.
+ *   A guess can win when its Correct cell is Yes, its Winner cell is empty and its Submitted at
+ *   is a date before GUESS_DEADLINE plus STAMP_GRACE_MS (Submitted at is when this script wrote
+ *   the row, a few seconds after the website took the guess; GUESS_DEADLINE is the website's
+ *   submissionWindows.guess in src/content/forms.ts: keep the two the same).
  */
 
 var VERSION = 1;
 var TIME_ZONE = 'Asia/Kuala_Lumpur';
 /** How "Submitted at" shows in the sheet (spreadsheet number format) */
 var STAMP_FORMAT = 'yyyy-mm-dd hh:mm:ss';
-/** The time written in a Winner cell (Utilities.formatDate pattern) */
-var DRAW_FORMAT = 'yyyy-MM-dd HH:mm';
+/**
+ * Guesses close at midnight going into Saturday 12 December, Malaysia time: a guess sent up to
+ * 11:59pm on Friday 11 December can win. The same time as submissionWindows.guess on the
+ * website, which takes no guess from this moment on. See STAMP_GRACE_MS for how the sheet's own
+ * time is read.
+ */
+var GUESS_DEADLINE = Date.parse('2026-12-12T00:00:00+08:00');
+/**
+ * Submitted at is written when this script saves a guess, a few seconds after the website took it
+ * (the trip to Google, the wait for the lock, the duplicate check). The website takes no guess at
+ * or after GUESS_DEADLINE, so a guess it took at 11:59:59pm can still be stamped just after
+ * midnight. A guess stamped less than this long after GUESS_DEADLINE can still win. (The website
+ * gives up on the sheet after 10s: SHEETS_TIMEOUT_MS in src/lib/submissions/sheets.ts.)
+ */
+var STAMP_GRACE_MS = 60 * 1000;
+/**
+ * How many guesses win: the 12 fastest correct answers, "Winner 1" to "Winner 12". The menu, its
+ * dialogs and the Settings lines have the 12 in their text as well: change them together.
+ */
+var WINNER_PLACES = 12;
 /** How long a post waits for another post to finish writing, in ms */
 var LOCK_WAIT_MS = 8000;
 
@@ -98,10 +139,19 @@ var SETTINGS = {
     'A2: the correct answer. B2: other names or spellings to accept, separated by commas.',
     'Capitals, accents, spaces and punctuation never matter.',
     '31 Launch > Check answers writes Yes or No in the Correct column of the Guesses tab.',
-    '31 Launch > Draw a winner picks a random correct guess that has not won yet. Run it once per winner.',
+    '31 Launch > Pick the 12 winners marks the 12 fastest correct guesses sent by 11:59pm on Friday 11 December: Winner 1 to Winner 12 in the Winner column. Running it again never marks anyone twice.',
+    'If a winner isn’t in store, type Not in store in their Winner cell, then run 31 Launch > Next in line. It marks the next fastest correct guess and shows the name and mobile.',
     'Keep this spreadsheet private: it holds people’s contact details.',
   ],
 };
+
+/**
+ * How-to lines an earlier version wrote that the current block no longer has (5bc02ab), so Set up
+ * sheet can tell them from the team's notes
+ */
+var OLD_HOW_TO = [
+  '31 Launch > Draw a winner picks a random correct guess that has not won yet. Run it once per winner.',
+];
 
 /** Columns kept as plain text, so +60123456789 is never read as a number or a formula */
 var TEXT_COLUMNS = ['Mobile', 'Submission ID'];
@@ -269,8 +319,10 @@ function setup() {
     ss.deleteSheet(blank);
   }
   var secretSet = !!PropertiesService.getScriptProperties().getProperty('SHARED_SECRET');
+  // Also run after pasting a new version (to refresh the Settings lines): a deployed web app then
+  // needs nothing more, so the message does not send anyone to make a second deployment
   var message = secretSet
-    ? 'The RSVPs, Guesses and Settings tabs are ready. Next: Deploy > New deployment (see the top of Code.gs).'
+    ? 'The RSVPs, Guesses and Settings tabs are ready. If the web app is not deployed yet, the next step is Deploy > New deployment (see the top of Code.gs). If it is, there is nothing else to do.'
     : 'The tabs are ready. Next: add the SHARED_SECRET script property (step 3 at the top of Code.gs).';
   notify_('Sheet set up', message);
 }
@@ -311,21 +363,58 @@ function ensureTab_(ss, spec) {
   return { sheet: sheet, columns: columns };
 }
 
+/**
+ * Adds the Settings tab if it is missing, and keeps its how-to lines (A4 down) current. The answer
+ * cells A2:B2, the header row and anything else the team typed are never overwritten.
+ */
 function ensureSettings_(ss) {
   var sheet = ss.getSheetByName(SETTINGS.name);
-  if (sheet) return sheet; // never overwrite what the team typed
-  sheet = ss.insertSheet(SETTINGS.name);
-  sheet.getRange(1, 1, 1, SETTINGS.headers.length).setValues([SETTINGS.headers]).setFontWeight('bold');
-  sheet.setFrozenRows(1);
-  sheet.getRange(2, 1, 1, SETTINGS.headers.length).setNumberFormat('@');
-  var lines = SETTINGS.howTo.map(function (line) {
+  if (!sheet) {
+    sheet = ss.insertSheet(SETTINGS.name);
+    sheet.getRange(1, 1, 1, SETTINGS.headers.length).setValues([SETTINGS.headers]).setFontWeight('bold');
+    sheet.setFrozenRows(1);
+    sheet.getRange(2, 1, 1, SETTINGS.headers.length).setNumberFormat('@');
+    sheet.setColumnWidth(1, 260);
+    sheet.setColumnWidth(2, 320);
+  }
+  writeHowTo_(sheet);
+  return sheet;
+}
+
+/**
+ * Writes SETTINGS.howTo from A4 down, first line bold, when it differs from what is there (so an
+ * older script's lines are replaced the next time Set up sheet runs). Only lines this or an
+ * earlier version wrote (SETTINGS.howTo, OLD_HOW_TO) are replaced or cleared: a note the team
+ * typed where a new line would go moves down with its row (rows are inserted), and one under the
+ * block stays where it is. Writes nothing when the lines are current.
+ */
+function writeHowTo_(sheet) {
+  var lines = SETTINGS.howTo;
+  var known = lines.concat(OLD_HOW_TO);
+  var ours = function (value) {
+    return known.indexOf(String(value)) >= 0;
+  };
+  var read = function () {
+    return sheet.getRange(4, 1, Math.max(sheet.getLastRow(), 3 + lines.length) - 3, 1).getValues();
+  };
+  var current = read();
+  for (var r = 0; r < lines.length; r++) {
+    if (plain_(current[r][0]) && !ours(current[r][0])) {
+      sheet.insertRowsBefore(4 + r, lines.length - r); // a team note where a new line goes: move it down
+      current = read();
+      break;
+    }
+  }
+  var rows = lines.map(function (line) {
     return [line];
   });
-  sheet.getRange(4, 1, lines.length, 1).setValues(lines);
+  for (var i = lines.length; i < current.length && ours(current[i][0]); i++) rows.push(['']); // an earlier version's line
+  var same = rows.every(function (row, k) {
+    return String(current[k][0]) === row[0];
+  });
+  if (same) return;
+  sheet.getRange(4, 1, rows.length, 1).setValues(rows).setFontWeight('normal');
   sheet.getRange(4, 1).setFontWeight('bold');
-  sheet.setColumnWidth(1, 260);
-  sheet.setColumnWidth(2, 320);
-  return sheet;
 }
 
 /** { 'Header text': column number } from row 1 */
@@ -341,7 +430,7 @@ function headerColumns_(sheet) {
   return columns;
 }
 
-/* ------------------------------------------------------------------------- menu: answers */
+/* ------------------------------------------------------------ menu: answers and winners */
 
 function onOpen() {
   SpreadsheetApp.getUi()
@@ -349,7 +438,8 @@ function onOpen() {
     .addItem('Set up sheet', 'setup')
     .addSeparator()
     .addItem('Check answers', 'checkAnswers')
-    .addItem('Draw a winner', 'drawWinner')
+    .addItem('Pick the 12 winners', 'pickWinners')
+    .addItem('Next in line', 'nextInLine')
     .addToUi();
 }
 
@@ -367,65 +457,205 @@ function checkAnswers() {
   notify_('Answers checked', result.correct + ' of ' + result.total + ' guesses are correct.');
 }
 
-/** Menu "Draw a winner": one random correct guess that has not won yet. */
-function drawWinner() {
+/**
+ * Menu "Pick the 12 winners": checks the answers, then gives every free place, lowest first, to
+ * the fastest correct guess not yet marked. Places already taken stay as they are, so running it
+ * again never marks anyone twice; it only fills places that are still free.
+ */
+function pickWinners() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var ui = SpreadsheetApp.getUi();
 
   var before = withLock_(function () {
     ensureSetup_(ss);
     var marked = markAnswers_(ss);
-    return { answerSet: marked.answerSet, pool: drawPool_(ss) };
+    return { answerSet: marked.answerSet, pool: winnerPool_(ss) };
   });
   if (!before) return notify_('Busy', 'Entries are being saved right now. Try again in a moment.');
-  if (!before.answerSet) {
-    return notify_('No answer yet', 'Type the correct answer in the Settings tab, cell A2, then draw again.');
-  }
-  if (!before.pool.candidates.length) {
-    return notify_('No one left to draw', 'Every correct guess has already won, or there are no correct guesses yet.');
-  }
+  if (!before.answerSet) return noAnswer_();
+  if (!before.pool.free.length) return allMarked_(recheckNote_(before.pool));
+  if (!before.pool.eligible.length) return noneLeft_(before.pool.correct, recheckNote_(before.pool));
 
   // Ask before taking the lock, so an open dialog never holds up entries
-  var count = before.pool.candidates.length;
-  var question = count === 1 ? '1 correct guess has not won yet. Draw it now?' : count + ' correct guesses have not won yet. Draw one now?';
-  if (ui.alert('Draw a winner?', question, ui.ButtonSet.OK_CANCEL) !== ui.Button.OK) return;
+  var count = before.pool.eligible.length;
+  var question =
+    (count === 1 ? '1 correct guess can win.' : count + ' correct guesses can win.') +
+    ' This marks the fastest ones Winner 1 to Winner 12. Anyone already marked keeps their place.';
+  if (ui.alert('Pick the 12 winners?', question, ui.ButtonSet.OK_CANCEL) !== ui.Button.OK) return;
 
-  var won = withLock_(function () {
-    var pool = drawPool_(ss); // again: the sheet may have changed while the dialog was open
-    if (!pool.candidates.length) return null;
-    var pick = pool.candidates[Math.floor(Math.random() * pool.candidates.length)];
-    var number = pool.drawn + 1;
-    var stamp = Utilities.formatDate(new Date(), TIME_ZONE, DRAW_FORMAT);
-    pool.sheet.getRange(pick.row, pool.columns['Winner']).setValue('Draw ' + number + ', ' + stamp);
-    SpreadsheetApp.flush();
-    return { number: number, pick: pick };
+  var done = withLock_(function () {
+    var pool = winnerPool_(ss); // again: the sheet may have changed while the dialog was open
+    var picks = [];
+    for (var i = 0; i < pool.free.length && i < pool.eligible.length; i++) {
+      picks.push(markWinner_(pool, pool.free[i], pool.eligible[i]));
+    }
+    if (picks.length) SpreadsheetApp.flush();
+    return {
+      picks: picks,
+      wasFull: !pool.free.length,
+      stillFree: pool.free.length - picks.length,
+      correct: pool.correct,
+      note: recheckNote_(picks.length ? winnerPool_(ss) : pool), // read after marking
+    };
   });
-  if (!won) return notify_('No one left to draw', 'Every correct guess has already won.');
-  notify_('Winner ' + won.number, won.pick.name + '\n' + won.pick.phone + '\nRow ' + won.pick.row + ' in Guesses.');
+  if (!done) return notify_('Busy', 'Entries are being saved right now. Try again in a moment.');
+  if (!done.picks.length) return done.wasFull ? allMarked_(done.note) : noneLeft_(done.correct, done.note);
+
+  var lines = done.picks.map(function (pick) {
+    return 'Winner ' + pick.place + ': ' + pick.name + ', ' + pick.phone + ' (row ' + pick.row + ')';
+  });
+  if (done.stillFree) {
+    var free = done.stillFree === 1 ? '1 place is' : done.stillFree + ' places are';
+    lines.push('', free + ' still free: every correct guess sent before the deadline is now marked.');
+  }
+  notify_(done.picks.length === 1 ? '1 winner marked' : done.picks.length + ' winners marked', lines.join('\n') + done.note);
 }
 
-/** Correct guesses without a Winner value, and how many draws there have been. */
-function drawPool_(ss) {
+/**
+ * Menu "Next in line", for a winner who isn't in store: once the team has typed Not in store (or
+ * anything else) in that winner's Winner cell, their place is free again. This checks the answers,
+ * gives the lowest free place to the fastest correct guess not yet marked, and shows who it is.
+ */
+function nextInLine() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var result = withLock_(function () {
+    ensureSetup_(ss);
+    if (!markAnswers_(ss).answerSet) return { answerSet: false };
+    var pool = winnerPool_(ss);
+    if (!pool.free.length) return { answerSet: true, full: true, note: recheckNote_(pool) };
+    if (!pool.eligible.length) return { answerSet: true, correct: pool.correct, note: recheckNote_(pool) };
+    var pick = markWinner_(pool, pool.free[0], pool.eligible[0]);
+    SpreadsheetApp.flush();
+    return { answerSet: true, pick: pick, note: recheckNote_(winnerPool_(ss)) };
+  });
+  if (!result) return notify_('Busy', 'Entries are being saved right now. Try again in a moment.');
+  if (!result.answerSet) return noAnswer_();
+  if (result.full) {
+    return notify_('All 12 places are filled', 'Type Not in store in the Winner cell of the winner who isn’t here, then run Next in line again.' + result.note);
+  }
+  if (!result.pick) return noneLeft_(result.correct, result.note);
+  notify_('Winner ' + result.pick.place, result.pick.name + '\n' + result.pick.phone + '\nRow ' + result.pick.row + ' in Guesses.' + result.note);
+}
+
+/**
+ * The Guesses tab as winner places and the guesses that can still take one:
+ * - free: the places 1 to 12 that no row holds, lowest first. A row holds place N when its
+ *   Winner cell reads exactly "Winner N".
+ * - eligible: rows whose Correct is Yes, whose Winner cell is empty and whose Submitted at is a
+ *   date before GUESS_DEADLINE + STAMP_GRACE_MS (a guess the website took by 11:59pm can be
+ *   stamped a few seconds after midnight), fastest first (equal times: the row nearer the top
+ *   first).
+ * - correct: the number of correct guesses in time (as for eligible), whatever their Winner cell
+ *   says. 0 means no guess matches A2 or B2 yet.
+ * - stale: the places held by a row whose Correct is no longer Yes; passedOver: the eligible
+ *   guesses sent before the slowest marked winner. Either means A2 or B2 changed after a pick
+ *   (see recheckNote_).
+ * Any other Winner value, such as Not in store, holds no place but keeps that row out.
+ */
+function winnerPool_(ss) {
   var sheet = ss.getSheetByName(TABS.guess.name);
   var columns = headerColumns_(sheet);
+  var pool = { sheet: sheet, columns: columns, free: [], eligible: [], correct: 0, stale: [], passedOver: [] };
+  var taken = {};
+  var slowest = -Infinity; // Submitted at of the slowest winner whose answer is still correct
   var lastRow = sheet.getLastRow();
-  var pool = { sheet: sheet, columns: columns, candidates: [], drawn: 0 };
-  if (lastRow < 2) return pool;
-  var rows = sheet.getRange(2, 1, lastRow - 1, sheet.getLastColumn()).getValues();
+  var rows = lastRow < 2 ? [] : sheet.getRange(2, 1, lastRow - 1, sheet.getLastColumn()).getValues();
   for (var i = 0; i < rows.length; i++) {
     var row = rows[i];
+    var at = row[columns['Submitted at'] - 1];
+    var correct = plain_(row[columns['Correct'] - 1]) === 'Yes';
+    var counts = correct && isDate_(at) && at.getTime() < GUESS_DEADLINE + STAMP_GRACE_MS;
+    if (counts) pool.correct++;
     var winner = plain_(row[columns['Winner'] - 1]);
     if (winner) {
-      pool.drawn++;
-    } else if (plain_(row[columns['Correct'] - 1]) === 'Yes') {
-      pool.candidates.push({
-        row: i + 2,
-        name: plain_(row[columns['Name'] - 1]),
-        phone: plain_(row[columns['Mobile'] - 1]),
-      });
+      var place = placeOf_(winner);
+      if (place) taken[place] = true;
+      if (place && place <= WINNER_PLACES) {
+        if (!correct) pool.stale.push({ row: i + 2, place: place });
+        else if (isDate_(at)) slowest = Math.max(slowest, at.getTime());
+      }
+      continue;
     }
+    if (!counts) continue;
+    pool.eligible.push({
+      row: i + 2,
+      at: at.getTime(),
+      name: plain_(row[columns['Name'] - 1]),
+      phone: plain_(row[columns['Mobile'] - 1]),
+    });
   }
+  pool.eligible.sort(function (a, b) {
+    return a.at - b.at || a.row - b.row;
+  });
+  for (var n = 1; n <= WINNER_PLACES; n++) {
+    if (!taken[n]) pool.free.push(n);
+  }
+  pool.passedOver = pool.eligible.filter(function (guess) {
+    return guess.at < slowest;
+  });
   return pool;
+}
+
+/**
+ * '' when the marked winners still match the answers. Otherwise a paragraph for the end of a
+ * dialog: a winner whose answer is no longer correct, or a correct guess sent before a marked
+ * winner that holds no place (A2 or B2 changed after the pick, or a Winner cell was cleared).
+ */
+function recheckNote_(pool) {
+  var lines = [];
+  var stale = pool.stale.length;
+  if (stale === 1) {
+    lines.push('Winner ' + pool.stale[0].place + ' (row ' + pool.stale[0].row + ') is no longer a correct answer.');
+  } else if (stale) {
+    var staleRows = pool.stale.map(function (winner) {
+      return winner.row;
+    });
+    lines.push(stale + ' winners (rows ' + staleRows.join(', ') + ') are no longer correct answers.');
+  }
+  var count = pool.passedOver.length;
+  if (count) {
+    var rows = pool.passedOver.map(function (guess) {
+      return guess.row;
+    });
+    var guesses = count === 1 ? '1 correct guess (row ' : count + ' correct guesses (rows ';
+    lines.push(guesses + rows.join(', ') + ') sent before a marked winner ' + (count === 1 ? 'has' : 'have') + ' no place.');
+  }
+  if (!lines.length) return '';
+  lines.push('If A2 or B2 changed after the pick: clear every Winner 1 to Winner 12 cell (keep Not in store), then run Pick the 12 winners again.');
+  return '\n\n' + lines.join('\n');
+}
+
+/** 3 for exactly "Winner 3", 0 for anything else (a number past 12 matches no place either) */
+function placeOf_(winner) {
+  var match = /^Winner ([1-9][0-9]*)$/.exec(winner);
+  return match ? Number(match[1]) : 0;
+}
+
+/** Writes "Winner N" in the guess's Winner cell, and returns the guess with its place. */
+function markWinner_(pool, place, guess) {
+  pool.sheet.getRange(guess.row, pool.columns['Winner']).setValue('Winner ' + place);
+  guess.place = place;
+  return guess;
+}
+
+function noAnswer_() {
+  notify_('No answer yet', 'Type the correct answer in the Settings tab, cell A2, then try again.');
+}
+
+/** note: recheckNote_'s paragraph, or '' */
+function allMarked_(note) {
+  notify_('All 12 winners are marked', 'To replace a winner who isn’t in store, type Not in store in their Winner cell, then run Next in line.' + (note || ''));
+}
+
+/**
+ * No guess can take a free place. correct (winnerPool_'s count) tells the two cases apart: no
+ * guess matches the answer at all (a typo in A2, say), or every correct guess is already marked.
+ */
+function noneLeft_(correct, note) {
+  if (!correct) {
+    return notify_('No correct guesses yet', 'No guess sent before the deadline matches the answer in Settings A2 or B2. Check the spelling there, then try again.' + (note || ''));
+  }
+  notify_('No correct guesses left', 'Every correct guess sent before the deadline is already marked.' + (note || ''));
 }
 
 /** Writes Yes or No in Correct for every guess. { answerSet, total, correct } */
@@ -488,6 +718,11 @@ function plain_(value) {
 
 function digits_(value) {
   return String(value == null ? '' : value).replace(/[^0-9]/g, '');
+}
+
+/** True for a real date (a cell Sheets reads as a date and time), false for text or a number */
+function isDate_(value) {
+  return Object.prototype.toString.call(value) === '[object Date]' && !isNaN(value.getTime());
 }
 
 /** Trim, control characters and line breaks to spaces, spaces collapsed */

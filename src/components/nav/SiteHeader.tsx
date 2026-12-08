@@ -6,7 +6,15 @@ import { nav } from "@/content/nav";
 import { MENU_ID, MenuPanel } from "./MenuPanel";
 
 /** The header's text nav (from 1024px), in this order, as the site's "Trading Cards, Popular, ..." */
-const SECTIONS = [nav.items.offers, nav.items.activities, nav.items.guess, nav.items.prizes, nav.items.space, nav.items.findUs];
+const SECTIONS = [
+  nav.items.offers,
+  nav.items.activities,
+  nav.items.guess,
+  nav.items.prizes,
+  nav.items.space,
+  nav.items.findUs,
+  nav.items.terms,
+];
 
 /**
  * The site's header (brief section 1): white, fixed, no shadow, never hides. Layout: nav.css.
@@ -17,11 +25,11 @@ const SECTIONS = [nav.items.offers, nav.items.activities, nav.items.guess, nav.i
  *   button right. The yellow button reads RSVP (#rsvp, in Find us) until doors open at 10am on
  *   12 December (.until-open), then Find us (.from-open).
  * - Row 2 (47px, 71px from 1024px) between #EEEEEE hairlines: from 1024px the text nav (Offers,
- *   Activities, Guess the Pokémon, Prizes, The space, Find us); Explore Products at the far right
- *   at every width.
+ *   Activities, Guess the Pokémon, Prizes, The space, Find us, T&C); Explore Products at the far
+ *   right at every width.
  * - The Menu button opens MenuPanel (a native popover) and reads "Close" while it is open.
- * - After 10pm on 12 December (html[data-phase="after"]) Offers and Guess the Pokémon leave the
- *   nav (their `phase` in nav.ts, .until-after).
+ * - After 10pm on 12 December (html[data-phase="after"]) Offers, Guess the Pokémon and T&C leave
+ *   the nav (their `phase` in nav.ts, .until-after).
  *
  * The rows add up to --header-h (111px / 161px, tokens.css): main is padded by it and in-page
  * links stop under it.

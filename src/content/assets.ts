@@ -81,11 +81,11 @@ export const brandLogo: { src: string; width: number; height: number } | null = 
 /* ------------------------------------------------------------------ flags */
 
 /**
- * Show the 30th Celebration Binder Collection render in Prizes (the 'One of each' row).
- * Ships false (spec 4.8 and section 5): switch it on only once 31 confirms the Binder Appreciation
- * prize is this product.
+ * Show the 30th Celebration Binder Collection render in Prizes (the 'One of each' row). On since
+ * 8 Dec 2026, when 31 confirmed the Binder Flex prize is this product (spec 4.8 and section 5 kept
+ * it off until then). false takes the render out again.
  */
-export const binderPrizeImage = false;
+export const binderPrizeImage = true;
 
 /** Footer fine print "Some photographs are illustrative." Switch off once 31's own photos replace the stock. */
 export const illustrativePhotos = true;
@@ -279,7 +279,7 @@ export const renders = {
 /* ------------------------------------------------------------------ activities */
 
 export const activityPhotos = {
-  liveBidding: {
+  bidBattle: {
     src: "/media/activities/bidding.jpg",
     alt: "Booster boxes and a mystery box on gold podiums, bidding paddles raised in front",
     aspect: { phone: "3 / 2" },
@@ -293,12 +293,14 @@ export const activityPhotos = {
     focal: { phone: "50% 50%" },
     standIn: false,
   },
+  // Stock: Sip & Flip: Lucky Cup is hot drinks only, and 31's own sip-flip-cups.jpg (iced drinks,
+  // kept on disk) shows the wrong drink. Swap in 31's photo of its own hot drink when it comes
   sipFlip: {
-    src: "/media/activities/sip-flip-cups.jpg",
-    alt: "Four hands raising iced drinks in 31 cups, two with an X marked under the cup",
+    src: "/media/activities/sip-flip-hot.jpg",
+    alt: "A latte with heart latte art in a white cup on a dark table",
     aspect: { phone: "3 / 2" },
-    focal: { phone: "52% 50%" },
-    standIn: false,
+    focal: { phone: "50% 40%" },
+    standIn: true,
   },
   guess: {
     // The same file as the Guess the Pokémon picture (guessImage). The alt must not give the answer away

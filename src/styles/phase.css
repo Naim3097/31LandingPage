@@ -9,6 +9,20 @@
                                                           RSVP button, "RSVP if you can."
      .from-open                                           open and after only: what they give
                                                           way to
+     .until-guess-close                                   before only (gone from midnight going
+                                                          into 12 December, when guesses close):
+                                                          card 04's "Send your guess below.",
+                                                          the T&C's "Send your guess" link,
+                                                          the reserved cross-link lines and
+                                                          the guess's reserved reset button
+                                                          (forms/DoneReserve.tsx)
+     .from-guess-close                                    today, open and after: the Guess the
+                                                          Pokémon form's "Guesses are closed."
+                                                          and the T&C link's plain-text
+                                                          stand-in
+   The guess pair is tied to `submissionWindows.guess` (content/forms.ts), which is exactly the
+   start of `today` (2026-12-12T00:00:00+08:00). If the guess window ever moves off midnight,
+   these two rules must move with it.
    Unlayered and !important so no display utility can bring a hidden variant back.
    Without JS there is no data-phase, which reads as "before".
 
@@ -28,6 +42,11 @@ html[data-phase="after"] .until-after {
 
 html:is([data-phase="open"], [data-phase="after"]) .until-open,
 html:not(:is([data-phase="open"], [data-phase="after"])) .from-open {
+  display: none !important;
+}
+
+html:is([data-phase="today"], [data-phase="open"], [data-phase="after"]) .until-guess-close,
+html:not(:is([data-phase="today"], [data-phase="open"], [data-phase="after"])) .from-guess-close {
   display: none !important;
 }
 
@@ -51,6 +70,16 @@ html[data-guess="done"] .form-box[data-form="guess"][data-view="auto"] .form-res
 /* Each confirmation's cross-link points to the other form, so it is not there when the device
    remembers both: the reserve drops its line too and keeps the confirmation's height */
 html[data-rsvp="done"][data-guess="done"] .form-reserve .done-more {
+  display: none;
+}
+
+/* Guess the Pokémon once guesses have closed (.from-guess-close: today, open and after). The
+   server HTML still renders the form, so the form never paints: the static "Guesses are closed."
+   panel (.form-closed) stands in its place, exactly where the form's own closed view takes over
+   after hydration. A device that remembers its guess keeps the reserve instead, then its
+   confirmation, as before the deadline. */
+html:is([data-phase="today"], [data-phase="open"], [data-phase="after"]) .form-box[data-form="guess"][data-view="auto"] .form-main,
+html[data-guess="done"] .form-closed {
   display: none;
 }
 

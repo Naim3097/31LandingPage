@@ -26,7 +26,7 @@ const RENDER_SIZES: Record<Offer["id"], string> = {
  *   the detail line
  *   50 units at this price.
  *   the tally (static, aria-hidden)
- *   the foot line, under a hairline
+ *   the foot line, under a hairline; Terms at its right goes to #terms-etb (both ETBs' entry)
  *
  * The DOM leads with the h3 and the hidden price sentence, so assistive tech hears the name
  * first; grid rows put the tile and the tag back above it (offers.css).
@@ -79,6 +79,13 @@ export function OfferPage({ offer }: { offer: Offer }) {
       <p className="offer-foot type-small">
         <span className="until-after">{offer.foot.during}</span>
         <span className="when-after">{offer.foot.after}</span>
+        <a href={offersSection.terms.etbHref} className="link-inline offer-terms">
+          {offersSection.terms.label}
+          <span className="sr-only">
+            {offersSection.terms.hiddenFor}
+            {offer.name}
+          </span>
+        </a>
       </p>
     </article>
   );

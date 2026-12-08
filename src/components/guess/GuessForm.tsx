@@ -16,7 +16,13 @@ import { fillName, idleGuessState, INPUT_MAX_LENGTH } from "@/lib/submissions/va
  * The Guess the Pokémon form, beside the tile (GuessSection.tsx): Your guess and Name full width,
  * Mobile number and Email side by side from 640px (one column at 768 to 1023px), then the yellow
  * button with the privacy line beside it. It is labelled by the section's h2. A confirmation
- * replaces it in place (DonePanel); after `submissionWindows.guess` it reads "Guesses are closed."
+ * replaces it in place (DonePanel); after `submissionWindows.guess` (11:59pm on Friday 11
+ * December) it reads "Guesses are closed."
+ *
+ * The server HTML (view "auto") is the form, so it also carries that closed message as a static
+ * panel (.form-closed .from-guess-close), which takes the form's place at first paint from the
+ * deadline on (styles/phase.css). Hydration then swaps in the same panel. A device that remembers
+ * its guess gets the invisible reserve instead (DoneReserve), then its confirmation.
  *
  * "Enter for someone else" forgets this device's guess and contact details, then remounts a clean
  * form with Your guess focused. GuessSection renders this only once the form takes guesses (the
@@ -138,7 +144,14 @@ function GuessBox({ focusFirst, onReset }: { focusFirst: boolean; onReset: () =>
         </form>
         <p className="form-nojs type-small">{guessForm.noScript}</p>
       </div>
-      {view === "auto" ? <DoneReserve kind="guess" line={guessForm.ok.body} /> : null}
+      {view === "auto" ? (
+        <>
+          <div className="form-closed from-guess-close">
+            <DonePanel kind="guess" title={guessForm.closed.title} body={guessForm.closed.body} />
+          </div>
+          <DoneReserve kind="guess" line={guessForm.ok.body} />
+        </>
+      ) : null}
     </div>
   );
 }

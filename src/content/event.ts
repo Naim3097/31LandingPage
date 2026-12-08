@@ -9,8 +9,8 @@ export type ExternalLink = { label: string; url: string };
 export type SocialLink = { label: "Instagram" | "TikTok"; handle: string; url: string };
 
 export const event = {
-  brand: "31 Collectibles",
-  name: "31 Collectibles Official Launch",
+  brand: "31 Cafe & Collectibles",
+  name: "31 Cafe & Collectibles Official Launch",
   /** ISO calendar date, Malaysia time */
   date: "2026-12-12",
   /** Start and end with the Malaysia offset (UTC+8, no daylight saving) */

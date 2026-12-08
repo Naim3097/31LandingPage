@@ -1,14 +1,14 @@
 import { Tally } from "@/components/ui/Tally";
-import { liveBidding } from "@/content/activities";
+import { bidBattle } from "@/content/activities";
 
 /**
- * The Live Bidding lot table, in the site's table language: 14px rows with #E5E7EB hairlines,
+ * The Bid Battle lot table, in the site's table language: 14px rows with #E5E7EB hairlines,
  * each a small static tick group (aria-hidden, one tick per lot), the name and the count
  * right-aligned; then the total row under a slightly stronger rule. The caption is visually
  * hidden.
  */
 export function LotTable() {
-  const { table } = liveBidding;
+  const { table } = bidBattle;
   return (
     <table className="act-table type-small">
       <caption className="sr-only">{table.caption}</caption>

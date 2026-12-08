@@ -7,7 +7,8 @@ export const cover = {
   date: "12.12",
   year: "2026",
   h1: {
-    text: "The official launch of 31 Collectibles",
+    /** The no-break space ( ) keeps "31" on the line of "Cafe" */
+    text: "The official launch of 31 Cafe & Collectibles",
     /** Visually hidden suffix inside the h1 */
     srSuffix: ", Saturday 12 December 2026",
   },

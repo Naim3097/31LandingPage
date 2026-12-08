@@ -10,12 +10,14 @@ import { SiteHeader } from "@/components/nav/SiteHeader";
 import { Offers } from "@/components/offers/Offers";
 import { Prizes } from "@/components/prizes/Prizes";
 import { Space } from "@/components/space/Space";
+import { Terms } from "@/components/terms/Terms";
 import { nav } from "@/content/nav";
 
 /**
  * The launch page, in the order of the page: the skip link, the fixed header, then
  * hero (#top), intro, the space, discover, offers, activities, Guess the Pokémon (#guess),
- * prizes and Find us (#find-us, with the countdown and the RSVP, #rsvp), then the footer.
+ * prizes, Find us (#find-us, with the countdown and the RSVP, #rsvp), the terms and conditions
+ * (#terms), then the footer.
  * MotionDirector (the phase clock and the menu's link handling) mounts last inside <main>.
  */
 export default function LaunchPage() {
@@ -35,6 +37,7 @@ export default function LaunchPage() {
         <GuessSection />
         <Prizes />
         <BackCover />
+        <Terms />
         <MotionDirector />
       </main>
       <Colophon />

@@ -1,11 +1,13 @@
 /* offers.css: Offers (#offers) in 31collectibles.com's language (brief section 6): a white
    section, as the site's product page (its product section is white with a #F6F7FB image tile,
-   and the grey band follows it, as Activities' band follows here), the two offers in the
-   product page's language, the closing row.
+   and the grey band follows it, as Activities' band follows here), the two ETBs in the
+   product page's language, the four deals (text-led panels on the ETB tile's grey, the deal as
+   the figure: stacked on phones, 2 x 2 from 768px, 4 across from 1280px as the site's product
+   grid), the closing row. Every foot row ends in a "Terms" link to that offer's T&C entry.
    Imported after the foundation (unlayered), so it overrides the shared layers. No motion: the
    site has none. */
 
-/* ---------- The two offers: stacked on phones, side by side from 768px (30px apart) ----------
+/* ---------- The two ETBs: stacked on phones, side by side from 768px (30px apart) ----------
    Each offer is a grid of nine rows: tile, tag, name, price, saving, detail, units, tally, foot.
    The DOM leads with the name (OfferPage.tsx); the rows put each piece in place. Side by side,
    both offers share the nine rows (subgrid, below), so every row lines up across the two.
@@ -136,6 +138,138 @@
   margin-top: 24px;
   padding-top: 16px;
   border-top: 1px solid var(--color-line);
+}
+
+/* ---------- Both foot rows (ETBs and deals): the words left, Terms right ----------
+   Terms (.link-inline: navy 500, yellow on hover) is pushed to the row's right edge; where the
+   row is too narrow it wraps under the words, still at the right edge. Its target is 44px tall
+   (and 8px wider each side) through ::after, without changing the row's height. */
+.offer-foot,
+.deal-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 16px;
+  row-gap: 4px;
+}
+.offer-terms {
+  position: relative;
+  margin-left: auto;
+}
+.offer-terms::after {
+  content: "";
+  position: absolute;
+  inset-inline: -8px;
+  top: calc(50% - 22px);
+  bottom: calc(50% - 22px);
+}
+
+/* ---------- The four deals: text-led, on the ETB tile's grey and radius ----------
+   Each deal is a grid of four rows: name, figure, body (detail and sets), foot. 60px under the
+   ETBs; stacked 20px apart on phones. The figure is 44px at every width: the ETBs keep the lead
+   at 64px from 1024px. Side by side, every deal in a grid row shares its four rows (subgrid),
+   so the deals stand the same height and their foot hairlines line up. */
+.deals {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 20px;
+  margin-top: 60px;
+}
+.deal {
+  /* Contains the visually hidden price sentence */
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: repeat(4, auto);
+  align-content: start;
+  justify-items: start;
+  padding: 20px;
+  border-radius: var(--radius-frame);
+  background: var(--color-tile);
+}
+/* The name in the ETB title's weight and colour, a step smaller (20/28) */
+.deal-name {
+  grid-row: 1;
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+  color: var(--color-body);
+  text-wrap: balance;
+}
+.deal-price {
+  grid-row: 2;
+  margin-top: 16px;
+}
+.deal-now {
+  font-size: 44px;
+}
+/* "off", or the struck normal price, in the ETBs' normal-price style */
+.deal-unit {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+}
+.deal-unit s {
+  text-decoration-thickness: 2px;
+}
+.deal-body {
+  grid-row: 3;
+  margin-top: 12px;
+}
+.deal-detail,
+.deal-sets {
+  text-wrap: pretty;
+}
+.deal-sets {
+  margin-top: 4px;
+}
+/* The foot sits at the bottom of its row, so a row's hairlines line up */
+.deal-foot {
+  grid-row: 4;
+  align-self: end;
+  justify-self: stretch;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-line);
+}
+
+/* 640px up: the cards' 30px padding */
+@media (width >= 40rem) {
+  .deal {
+    padding: 30px;
+  }
+}
+
+/* 768px up: 2 x 2 on the ETBs' two columns, 30px apart both ways */
+@media (width >= 48rem) {
+  .deals {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 30px;
+    row-gap: 0;
+  }
+  .deal {
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+  }
+  .deal:nth-child(n + 3) {
+    margin-top: 30px;
+  }
+}
+
+/* 1280px up: 4 across, the site's product grid. At 1280px a deal is 221px wide inside (217px
+   beside a classic 17px scrollbar) and "RM269" with its struck "RM330" needs 218px, so the
+   figure keeps to one line: at worst it reaches a pixel into the 30px padding, where a wrap
+   would drop the struck price under the figure and push the whole row down. */
+@media (width >= 80rem) {
+  .deals {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .deal:nth-child(n + 3) {
+    margin-top: 0;
+  }
+  .deal-price .figure {
+    flex-wrap: nowrap;
+  }
 }
 
 /* ---------- Closing: the line, then Find us, on one row where they fit ---------- */
