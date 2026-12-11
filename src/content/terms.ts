@@ -68,7 +68,7 @@ export const offerTerms: TermsGroup = {
       name: "ETB 30th Celebration",
       lines: [
         ["30th Celebration Elite Trainer Box at RM279 (usual RM399). 50 units."],
-        ["Delta Reign Elite Trainer Box at RM299 (usual RM349). 10 units."],
+        ["Delta Reign Elite Trainer Box at RM259 (usual RM349). 20 units."],
         ["Limit: 1 of each per person."],
         ["Sold in drops at random times throughout the day."],
         ["12.12 only, in store, while stocks last."],
@@ -103,7 +103,7 @@ export const offerTerms: TermsGroup = {
       name: "Pirate’s Haul",
       lines: [
         ["One Piece Card Game Japanese booster boxes, EB-05 and OP-18, at RM269 per box (usual RM330)."],
-        ["Limit: up to 2 per box type per person."],
+        ["Limit: 2 boxes per set per person, so up to 4 boxes: 2 EB-05 and 2 OP-18."],
         ["12.12 only, in store, while stocks last."],
       ],
     },

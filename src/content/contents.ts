@@ -26,7 +26,7 @@ export const contentsEntries: readonly ContentsEntry[] = [
   { numeral: "03", headline: "Raw, graded, sealed.", description: ["Pokémon, One Piece and Disney Lorcana."], href: "#discover" },
   {
     numeral: "04",
-    headline: "Sixty ETBs. One day.",
+    headline: "Seventy ETBs. One day.",
     description: ["Plus deals on singles, the café, packs and boxes."],
     href: "#offers",
     phase: "until-after",

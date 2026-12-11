@@ -13,7 +13,7 @@ export const cover = {
     srSuffix: ", Saturday 12 December 2026",
   },
   /** The cover line below 1024px */
-  linePhone: "ETBs from RM279. 15 lots to bid on.",
+  linePhone: "ETBs from RM259. 15 lots to bid on.",
   /** The cover line from 1024px */
   lineDesktop: "15 lots up for live bidding, and prizes to win.",
   /** After 10pm on 12 December both cover lines become this */
@@ -22,7 +22,7 @@ export const cover = {
   label: "Official Launch",
   /**
    * The hero's two side cards, one per offer, by offer id (rework brief, section 2). The first
-   * card's title is the old desktop callout's text, with the offer's RM279 under it; the second
+   * card's title is the old desktop callout's text, with the offer's price under it; the second
    * names its offer the same way. Each card's price and render come from its offer (offers.ts).
    */
   cards: { celebration: "30th Celebration ETB.", delta: "Delta Reign ETB." },

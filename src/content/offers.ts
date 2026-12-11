@@ -58,7 +58,7 @@ export type Deal = {
 };
 
 export const offersSection = {
-  title: { text: "Sixty ETBs. One day." },
+  title: { text: "Seventy ETBs. One day." },
   sub: "Two Elite Trainer Boxes and four more offers, marked down for the launch.",
   /** The pill tag over each offer's name, as the product page's set tag (the foot line's own words) */
   tag: "Launch day only",
@@ -88,12 +88,13 @@ export const offers: readonly Offer[] = [
   {
     id: "delta",
     name: "Delta Reign Elite Trainer Box",
-    srPrices: "Normal price RM349, launch-day price RM299.",
-    price: { currency: "RM", figure: "299", value: 299 },
+    srPrices: "Normal price RM349, launch-day price RM259.",
+    price: { currency: "RM", figure: "259", value: 259 },
     normalPrice: { text: "RM349", value: 349 },
-    saving: { text: "You save RM50, or 14%", amount: 50, percent: 14 },
+    /** RM90 off RM349 is 25.8%: rounded down, so the saving is never overstated */
+    saving: { text: "You save RM90, or 25%", amount: 90, percent: 25 },
     detail: "The Mega Rayquaza box from Mega Evolution: Delta Reign.",
-    units: { figure: "10", line: "units at this price.", count: 10, perRow: 10 },
+    units: { figure: "20", line: "units at this price.", count: 20, perRow: 10 },
     foot,
     render: renders.deltaEtb,
   },

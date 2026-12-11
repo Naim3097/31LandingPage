@@ -12,7 +12,7 @@ panel, until doors open at 10am) and Guess the Pokémon (its own section after A
 It is presented in the UI language of the main website, **31collectibles.com**, so it reads as
 part of that site: the same header and footer, the same container, type, colours, buttons, cards
 and image tiles (see [Design](#design)). The words, photos, renders, the film and the big figures
-(12.12, RM279 and RM299, 50 and 10 units, 31, 55 and 12 winners, the prize ledger) are the
+(12.12, RM279 and RM259, 50 and 20 units, 31, 55 and 12 winners, the prize ledger) are the
 approved ones. The launch-day content follows 31's brief of 8 December 2026 (the brand name, the
 activity names Bid Battle, Binder Flex and Sip & Flip: Lucky Cup, four more offers, and the terms
 and conditions). The brief changes no post-launch content: the cover's after line, the clock

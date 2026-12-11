@@ -28,7 +28,7 @@ export const backCover = {
   buttons: [event.maps, event.waze],
   /** A white text link after the buttons */
   calendar: event.calendar,
-  recap: "On the day: ETBs from RM279, 15 lots to bid on, prizes to win and tables to play at.",
+  recap: "On the day: ETBs from RM259, 15 lots to bid on, prizes to win and tables to play at.",
   /** The closing figure, aria-hidden, in yellow */
   closingDate: "12.12",
   backdrop: eventBackdrop,
